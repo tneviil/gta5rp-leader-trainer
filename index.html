@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр лидера · GTA 5 RP Blaine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0b0718;--deep:#140c2b;--panel:rgba(26,16,52,.72);--line:rgba(255,255,255,.09);
+  --txt:#f3eefc;--mut:#a99cc6;--sun1:#ffb547;--sun2:#ff4f7b;--sun3:#7a3cff;
+  --ok:#27e08a;--bad:#ff4d6a;--link:#7cc8ff;
+  --a1:#2d8cff;--a2:#00e1ff;--glow:rgba(0,170,255,.35)
+}
+body[data-cat="m"]{--a1:#d4123a;--a2:#f0b955;--glow:rgba(230,60,70,.35)}
+body[data-cat="h"]{--a1:#1fd36a;--a2:#b04bff;--glow:rgba(120,90,255,.35)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--txt);font:16px/1.55 Manrope,system-ui,sans-serif;min-height:100vh;background:var(--night);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--a1) 35%,transparent),transparent 70%),
+  radial-gradient(800px 600px at -10% 30%,rgba(122,60,255,.28),transparent 70%),
+  radial-gradient(700px 500px at 60% 110%,rgba(255,79,123,.22),transparent 70%),
+  linear-gradient(180deg,#0b0718,#120a26 60%,#0b0718);transition:background .6s}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;
+  mask-image:linear-gradient(180deg,transparent,#000 40%,transparent)}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px 60px}
+h1,h2,h3,.disp{font-family:"Russo One",Manrope,sans-serif;font-weight:400;letter-spacing:.01em}
+
+/* HERO */
+.hero{position:relative;margin:18px 0 26px;border-radius:26px;overflow:hidden;min-height:300px;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(255,79,123,.45)}
+.hero svg.city{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,7,24,.7),rgba(11,7,24,.15) 55%,transparent)}
+.hero .inner{z-index:1;position:relative;padding:34px 34px 120px;max-width:560px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 12px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--sun1),var(--sun2) 55%,#c86bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:#e6dcff;max-width:440px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.hero .pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(10,6,24,.55);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(6px);margin-bottom:16px}
+.hero .pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+
+/* PANELS */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:18px;backdrop-filter:blur(14px)}
+.step{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:19px}
+.step b{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font:800 14px Manrope,system-ui,sans-serif;color:#160b2a;background:linear-gradient(135deg,var(--sun1),var(--sun2))}
+
+/* FACTION CARDS */
+.facs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:720px){.facs{grid-template-columns:1fr}}
+.fac{--c1:#2d8cff;--c2:#00e1ff;position:relative;overflow:hidden;border-radius:20px;padding:18px 18px 16px;min-height:200px;cursor:pointer;text-align:left;color:var(--txt);font:inherit;border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c1) 38%,#140c2b) 0%,#140c2b 75%);transition:transform .2s,box-shadow .2s,border-color .2s}
+.fac[data-c="m"]{--c1:#d4123a;--c2:#f0b955}
+.fac[data-c="h"]{--c1:#1fd36a;--c2:#b04bff}
+.fac:hover{transform:translateY(-3px)}
+.fac.sel{border-color:var(--c2);box-shadow:0 0 0 2px var(--c2),0 20px 50px -15px var(--c1)}
+.fac svg{position:absolute;right:-14px;bottom:-10px;width:150px;height:150px;opacity:.95;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+.fac h3{margin:0 0 4px;font-size:22px}
+.fac .who{font-size:13px;color:#d9cff2;max-width:62%}
+.fac .cnt{position:absolute;left:18px;bottom:16px;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)}
+.fac .tick{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--c2);color:#140c2b;font-weight:900;opacity:0;transform:scale(.6);transition:.2s}
+.fac.sel .tick{opacity:1;transform:none}
+
+/* MODES */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.modes{grid-template-columns:1fr}}
+.mode{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;color:var(--txt);font:inherit;text-align:left;transition:.2s}
+.mode:hover{background:rgba(255,255,255,.06)}
+.mode.sel{border-color:var(--a2);background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 22%,transparent),transparent);box-shadow:0 0 0 1px var(--a2)}
+.mode .mi{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.mode .mi svg{width:28px;height:28px}
+.mode b{display:block;font-size:16.5px}
+.mode small{color:var(--mut);font-size:13.5px}
+
+/* COUNTS + ACTIONS */
+.counts{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);border-radius:12px;padding:9px 16px;font:700 14.5px Manrope,system-ui,sans-serif;cursor:pointer;transition:.15s}
+.chip:hover{border-color:rgba(255,255,255,.25)}
+.chip.sel{background:linear-gradient(135deg,var(--a1),var(--a2));color:#0b0718;border-color:transparent}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.meta div{flex:1 1 180px;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.meta b{display:block;font:20px "Russo One",system-ui,sans-serif;color:var(--txt);margin-top:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{position:relative;border:0;border-radius:14px;padding:14px 24px;font:800 15.5px Manrope,system-ui,sans-serif;cursor:pointer;color:#170a20;background:linear-gradient(90deg,var(--sun1),var(--sun2));box-shadow:0 10px 30px -10px var(--sun2);transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.ghost{background:rgba(255,255,255,.05);color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:rgba(255,255,255,.3)}
+.btn:disabled{opacity:.35;cursor:default;transform:none}
+.btn:focus-visible,.chip:focus-visible,.fac:focus-visible,.mode:focus-visible,.a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.help{font-size:14px;color:var(--mut)}
+.help b{color:var(--txt)}
+kbd{font:700 12px Manrope,system-ui,sans-serif;background:rgba(255,255,255,.1);border-radius:6px;padding:2px 7px;color:var(--txt)}
+
+/* QUIZ */
+.qhead{display:flex;align-items:center;gap:14px;margin:22px 0 14px}
+.qhead .emb{flex:0 0 58px;height:58px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 10px 30px -8px var(--glow)}
+.qhead .emb svg{width:42px;height:42px}
+.qhead .t{flex:1}
+.qhead .t b{display:block;font:20px "Russo One",system-ui,sans-serif}
+.qhead .t span{font-size:13.5px;color:var(--mut)}
+.qhead .sc{text-align:right;font-size:13px;color:var(--mut)}
+.qhead .sc b{display:block;font:22px "Russo One",system-ui,sans-serif;color:var(--ok)}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 0 14px var(--a2);transition:width .4s}
+.qcard{position:relative;overflow:hidden;border-radius:24px;padding:26px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 18%,#170e33),#130b29 60%)}
+.qcard .wm{position:absolute;right:-40px;top:-30px;width:240px;height:240px;opacity:.07;pointer-events:none}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--a2);background:color-mix(in srgb,var(--a2) 12%,transparent);border:1px solid color-mix(in srgb,var(--a2) 35%,transparent);border-radius:8px;padding:3px 10px;margin-bottom:12px}
+.qtext{position:relative;font-size:21px;font-weight:800;line-height:1.35;margin:0 0 20px}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+@media(max-width:680px){.ans{grid-template-columns:1fr}}
+.a{display:flex;gap:12px;align-items:center;min-height:64px;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(10,6,24,.5);color:var(--txt);font:600 15.5px Manrope,system-ui,sans-serif;text-align:left;cursor:pointer;transition:transform .12s,border-color .15s,background .15s}
+.a:hover:not(:disabled){border-color:var(--a2);transform:translateY(-1px)}
+.a .k{flex:0 0 32px;height:32px;border-radius:10px;display:grid;place-items:center;font:15px "Russo One",system-ui,sans-serif;background:rgba(255,255,255,.08);color:var(--mut)}
+.a:disabled{cursor:default}
+.a.dim{opacity:.45}
+.a.ok{border-color:var(--ok);background:linear-gradient(135deg,rgba(39,224,138,.22),rgba(39,224,138,.05));box-shadow:0 0 24px -6px var(--ok)}
+.a.ok .k{background:var(--ok);color:#06210f}
+.a.bad{border-color:var(--bad);background:linear-gradient(135deg,rgba(255,77,106,.25),rgba(255,77,106,.05));animation:shake .35s}
+.a.bad .k{background:var(--bad);color:#fff}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.fb{display:none;margin-top:18px;border-radius:18px;padding:16px 18px;position:relative}
+.fb.show{display:block;animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.fb.good{background:linear-gradient(135deg,rgba(39,224,138,.16),rgba(39,224,138,.03));border:1px solid rgba(39,224,138,.4)}
+.fb.wrong{background:linear-gradient(135deg,rgba(255,77,106,.16),rgba(255,77,106,.03));border:1px solid rgba(255,77,106,.4)}
+.fb .h{font:17px "Russo One",system-ui,sans-serif;margin-bottom:4px}
+.fb.good .h{color:var(--ok)}.fb.wrong .h{color:#ff8197}
+.rule{margin-top:10px;border-radius:14px;padding:14px 16px;background:rgba(5,3,14,.6);border:1px solid var(--line);border-left:4px solid var(--sun1)}
+.rule .src{font-size:12.5px;font-weight:700;color:var(--sun1);margin-bottom:5px}
+.rule a{color:var(--link);font-size:13.5px;font-weight:600}
+.linkbtn{background:none;border:0;padding:0;color:var(--link);font:700 14px Manrope,system-ui,sans-serif;cursor:pointer}
+.qfoot{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+
+/* RESULT */
+.res{display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:center}
+@media(max-width:640px){.res{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring{position:relative;width:200px;height:200px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .v b{font:46px "Russo One",system-ui,sans-serif;line-height:1}
+.ring .v span{display:block;font-size:13px;color:var(--mut)}
+.res h2{font-size:26px;margin:0 0 6px}
+.grade{display:inline-block;font-weight:800;padding:6px 14px;border-radius:999px;background:linear-gradient(90deg,var(--a1),var(--a2));color:#0b0718;margin-bottom:12px}
+.rstats{color:var(--mut);font-size:14.5px}
+.rstats b{color:var(--txt)}
+.mist{margin-top:24px}
+.mist h3{font-size:19px;margin:0 0 8px}
+.mist .item{padding:16px 0;border-top:1px solid var(--line)}
+.mist .q{font-weight:800}
+.mist .your{color:#ff8197;font-size:14.5px;margin-top:4px}
+.mist .right{color:var(--ok);font-size:14.5px}
+
+/* NOTES */
+.search{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--txt);font:600 15px Manrope,system-ui,sans-serif;margin-bottom:14px}
+.search:focus{outline:2px solid var(--a2)}
+details{border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:rgba(0,0,0,.22);overflow:hidden}
+summary{padding:14px 16px;cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";font:20px "Russo One",system-ui,sans-serif;color:var(--a2)}
+details[open] summary::after{content:"–"}
+summary span{color:var(--mut);font-weight:600;font-size:13px;margin-left:auto}
+.nl{padding:0 16px 12px}
+.nl .r{border-top:1px solid var(--line);padding:10px 0;font-size:14.5px}
+.nl .r b{color:var(--a2);margin-right:8px}
+
+/* PROFILE */
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px}
+.pleft{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.plab{font:15px "Russo One",system-ui,sans-serif}
+.psel{background:rgba(0,0,0,.35);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:700 15px Manrope,system-ui,sans-serif}
+/* SMART + RULES */
+.smart{margin-top:14px;font-size:13.5px;color:var(--mut)}
+.smart b{color:var(--txt)}
+.prog{height:10px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;display:flex;margin-top:8px}
+.prog i{display:block;height:100%}
+.prog .p1{background:var(--ok)}.prog .p2{background:var(--sun1)}.prog .p3{background:var(--bad)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:0}
+.legend .l1::before{background:var(--ok)}.legend .l2::before{background:var(--sun1)}.legend .l3::before{background:var(--bad)}.legend .l4::before{background:rgba(255,255,255,.2)}
+.qbadge{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:8px;vertical-align:1px}
+.qbadge.new{background:rgba(124,200,255,.14);color:var(--link)}
+.qbadge.err{background:rgba(255,77,106,.16);color:#ff8197}
+.qbadge.good{background:rgba(39,224,138,.14);color:var(--ok)}
+.rwrap{display:grid;grid-template-columns:270px 1fr;gap:18px;align-items:start}
+@media(max-width:760px){.rwrap{grid-template-columns:1fr}}
+.rnav{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:12px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+@media(max-width:760px){.rnav{position:static;max-height:none}}
+.rnav h4{margin:10px 6px 6px;font:13px "Russo One",system-ui,sans-serif;color:var(--sun1)}
+.rnav button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--txt);font:600 14px Manrope,system-ui,sans-serif;padding:8px 10px;border-radius:10px;cursor:pointer}
+.rnav button:hover{background:rgba(255,255,255,.06)}
+.rnav button.sel{background:linear-gradient(90deg,color-mix(in srgb,var(--a1) 35%,transparent),transparent);box-shadow:inset 3px 0 0 var(--a2)}
+.rdoc{padding:22px;border-radius:22px;background:var(--panel);border:1px solid var(--line);min-width:0}
+.rdoc h2{font-size:24px;margin:0 0 4px}
+.rdoc .src a{color:var(--link);font-weight:700;font-size:13.5px}
+.rdoc h3{font-size:17px;margin:22px 0 8px;color:var(--a2)}
+.ri{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ri .n{font:14px "Russo One",system-ui,sans-serif;color:var(--sun1)}
+.ri .x{font-size:15px}
+.pun{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:8px;background:rgba(255,77,106,.14);color:#ff9aac;border:1px solid rgba(255,77,106,.3)}
+mark{background:rgba(255,181,71,.35);color:inherit;border-radius:3px;padding:0 2px}
+.ri.hit{background:rgba(255,181,71,.06)}
+.rhint{color:var(--mut);font-size:13.5px;margin:2px 0 6px}
+.hide{display:none!important}
+footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:34px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-cat="g">
+
+<!-- SVG emblems -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffc94a"/><stop offset="1" stop-color="#c7841b"/></linearGradient>
+    <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f4ff"/><stop offset="1" stop-color="#7fb4ff"/></linearGradient>
+    <linearGradient id="gHat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3247"/><stop offset="1" stop-color="#140f1c"/></linearGradient>
+    <linearGradient id="gCan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16b85c"/><stop offset=".45" stop-color="#5dff9e"/><stop offset="1" stop-color="#0d7a3c"/></linearGradient>
+    <symbol id="i-g" viewBox="0 0 120 120">
+      <polygon points="60,6 75,34 106,33 90,60 106,87 75,86 60,114 45,86 14,87 30,60 14,33 45,34" fill="url(#gGold)" stroke="#8a5a10" stroke-width="2.5"/>
+      <circle cx="60" cy="60" r="24" fill="#1b3c7a" stroke="url(#gSteel)" stroke-width="4"/>
+      <polygon points="60,44 64.7,54.5 76,55.5 67.5,63 70,74 60,68 50,74 52.5,63 44,55.5 55.3,54.5" fill="url(#gGold)"/>
+    </symbol>
+    <symbol id="i-m" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="82" rx="54" ry="14" fill="url(#gHat)" stroke="#000" stroke-width="2"/>
+      <path d="M26 80 C24 52 32 34 46 32 C52 31 55 38 60 38 C65 38 68 31 74 32 C88 34 96 52 94 80 Z" fill="url(#gHat)" stroke="#000" stroke-width="2"/>
+      <path d="M26 66 C48 71 72 71 94 66 L94 78 C72 83 48 83 26 78 Z" fill="#c8102e"/>
+      <path d="M30 70 C50 74 70 74 90 70" stroke="#f0b955" stroke-width="1.6" fill="none"/>
+      <path d="M48 40 C54 46 66 46 72 40" stroke="rgba(255,255,255,.18)" stroke-width="3" fill="none"/>
+    </symbol>
+    <symbol id="i-h" viewBox="0 0 120 120">
+      <circle cx="92" cy="26" r="6" fill="#b04bff" opacity=".9"/><circle cx="102" cy="38" r="4" fill="#b04bff" opacity=".7"/><circle cx="84" cy="14" r="3.5" fill="#b04bff" opacity=".6"/><circle cx="106" cy="20" r="3" fill="#d48bff" opacity=".6"/><circle cx="96" cy="50" r="2.5" fill="#d48bff" opacity=".5"/>
+      <rect x="62" y="22" width="12" height="10" rx="2" fill="#ddd"/>
+      <rect x="50" y="30" width="36" height="16" rx="5" fill="#2a2a33"/>
+      <rect x="40" y="42" width="56" height="70" rx="12" fill="url(#gCan)" stroke="#063d1d" stroke-width="2.5"/>
+      <rect x="40" y="62" width="56" height="22" fill="#121218"/>
+      <text x="68" y="78" font-family="Russo One,sans-serif" font-size="13" fill="#b04bff" text-anchor="middle">GANG</text>
+      <rect x="47" y="48" width="6" height="56" rx="3" fill="rgba(255,255,255,.35)"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z" fill="none" stroke="#0b0718" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z M7 6H4a3 3 0 0 0 3 4 M17 6h3a3 3 0 0 1-3 4 M12 14v4 M8 21h8 M9 18h6" fill="none" stroke="#0b0718" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <svg class="city" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a33"/><stop offset=".45" stop-color="#4a1060"/><stop offset=".75" stop-color="#d23a6e"/><stop offset="1" stop-color="#ff9a3c"/></linearGradient>
+      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff2e88"/></linearGradient>
+      <mask id="sunMask"><rect width="1200" height="420" fill="#fff"/>
+        <rect x="0" y="250" width="1200" height="6" fill="#000"/><rect x="0" y="268" width="1200" height="8" fill="#000"/><rect x="0" y="288" width="1200" height="10" fill="#000"/><rect x="0" y="310" width="1200" height="12" fill="#000"/></mask>
+      <linearGradient id="grid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4f9a"/><stop offset="1" stop-color="#7a3cff"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0730"/><stop offset="1" stop-color="#07030f"/></linearGradient>
+    </defs>
+    <rect width="1200" height="420" fill="url(#sky)"/>
+    <g fill="#fff" opacity=".7"><circle cx="90" cy="40" r="1.4"/><circle cx="230" cy="80" r="1"/><circle cx="380" cy="30" r="1.2"/><circle cx="520" cy="70" r="1"/><circle cx="1050" cy="50" r="1.3"/><circle cx="1140" cy="110" r="1"/><circle cx="940" cy="24" r="1"/><circle cx="700" cy="40" r="1.1"/></g>
+    <circle cx="860" cy="260" r="130" fill="url(#sun)" mask="url(#sunMask)"/>
+    <!-- far skyline -->
+    <path fill="#3a0f4f" opacity=".9" d="M0 330 V292 h40 v-20 h30 v30 h26 v-50 h34 v40 h30 v-70 h22 v-14 h16 v14 h20 v80 h40 v-36 h30 v46 h50 v-60 h28 v-28 h24 v28 h20 v62 h44 v-40 h36 v54 h40 v-90 h18 v-20 h12 v20 h18 v90 h36 v-30 h40 v40 h60 v-56 h30 v56 h44 v-30 h50 v38 h40 v-66 h26 v66 h50 v-24 h46 v30 h40 V330 Z"/>
+    <!-- near skyline -->
+    <path fill="#170822" d="M0 360 V318 h60 v-40 h44 v58 h30 v-90 h50 v-24 h10 v-30 h6 v30 h10 v24 h20 v120 h40 v-60 h60 v40 h30 v-110 h70 v110 h40 v-46 h44 v52 h30 v-30 h56 v40 h40 v-76 h20 v-18 h30 v18 h20 v76 h50 v-40 h50 v54 h40 v-26 h60 v22 h40 v-60 h30 v60 h60 V360 Z"/>
+    <g fill="#ffb547" opacity=".75"><rect x="196" y="230" width="4" height="4"/><rect x="206" y="246" width="4" height="4"/><rect x="196" y="262" width="4" height="4"/><rect x="215" y="280" width="4" height="4"/><rect x="412" y="246" width="4" height="4"/><rect x="430" y="262" width="4" height="4"/><rect x="446" y="232" width="4" height="4"/><rect x="420" y="300" width="4" height="4"/><rect x="694" y="280" width="4" height="4"/><rect x="710" y="300" width="4" height="4"/><rect x="702" y="262" width="4" height="4"/></g>
+    <!-- palms -->
+    <g fill="#0c0414">
+      <path d="M1010 360 C1012 320 1018 290 1030 250 l6 2 C1026 292 1022 322 1022 360 Z"/>
+      <path d="M1033 250 c-30 -12 -58 -6 -76 12 c24 -8 46 -8 70 -4 Z M1033 250 c26 -18 56 -18 78 -4 c-26 -2 -48 2 -70 12 Z M1033 250 c-10 -26 -34 -40 -58 -40 c22 8 38 22 50 42 Z M1033 250 c14 -24 40 -34 64 -30 c-24 6 -42 18 -56 36 Z M1033 250 c4 -20 0 -40 -10 -54 c14 10 20 30 16 54 Z"/>
+      <path d="M1090 360 C1088 330 1084 306 1076 280 l5 -2 C1090 304 1096 330 1098 360 Z"/>
+      <path d="M1078 280 c-22 -10 -44 -6 -58 8 c18 -6 36 -6 54 -2 Z M1078 280 c20 -14 44 -14 62 -2 c-20 -2 -38 2 -56 10 Z M1078 280 c-6 -20 -26 -32 -46 -32 c18 6 30 18 40 34 Z M1078 280 c12 -18 32 -26 52 -22 c-20 4 -34 14 -46 28 Z"/>
+      <path d="M130 360 C128 326 122 300 112 268 l6 -2 C128 298 136 326 140 360 Z"/>
+      <path d="M114 268 c-28 -10 -54 -4 -70 12 c22 -8 42 -8 66 -4 Z M114 268 c24 -16 52 -16 72 -4 c-24 -2 -44 2 -66 12 Z M114 268 c-8 -24 -30 -36 -52 -36 c20 8 34 20 46 38 Z M114 268 c14 -22 36 -30 58 -26 c-22 6 -38 16 -52 32 Z"/>
+    </g>
+    <!-- floor grid -->
+    <rect y="358" width="1200" height="62" fill="url(#floor)"/>
+    <g stroke="url(#grid)" stroke-width="1.2" opacity=".55">
+      <line x1="0" y1="362" x2="1200" y2="362"/><line x1="0" y1="372" x2="1200" y2="372"/><line x1="0" y1="386" x2="1200" y2="386"/><line x1="0" y1="404" x2="1200" y2="404"/>
+      <line x1="600" y1="358" x2="600" y2="420"/><line x1="520" y1="358" x2="380" y2="420"/><line x1="680" y1="358" x2="820" y2="420"/><line x1="440" y1="358" x2="160" y2="420"/><line x1="760" y1="358" x2="1040" y2="420"/><line x1="360" y1="358" x2="-60" y2="420"/><line x1="840" y1="358" x2="1260" y2="420"/>
+    </g>
+  </svg>
+  <div class="inner">
+    <div class="pill"><i></i> Сервер Blaine · подготовка к обзвону</div>
+    <h1>Тренажёр лидера <span>фракции</span></h1>
+    <p>Тесты по правилам госфракций, мафий и гетто. Ошибся — сразу видишь пункт правил, по которому составлен вопрос.</p>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section id="menu">
+  <div class="panel pbar">
+    <div class="pleft"><span class="plab">Игрок</span><select id="pSel" class="psel" aria-label="Профиль игрока"></select><button class="linkbtn" id="pDel">Удалить профиль</button></div>
+    <button class="btn ghost" id="syncBtn">Перенос прогресса</button>
+  </div>
+  <div class="panel hide" id="syncPanel">
+    <h2 class="step"><b>⇄</b>Перенос прогресса между устройствами</h2>
+    <p class="help" style="margin:0 0 10px">На этом устройстве нажми «Скопировать код», отправь его себе (например, в Telegram), на другом устройстве вставь в поле и нажми «Загрузить». Ответы объединятся: по каждому вопросу останется самый свежий результат.</p>
+    <textarea id="syncText" class="search" rows="4" placeholder="Вставь код прогресса сюда" style="resize:vertical;font-family:monospace;font-size:13px"></textarea>
+    <div class="actions" style="margin-top:4px"><button class="btn" id="expBtn">Скопировать код</button><button class="btn ghost" id="impBtn">Загрузить код</button></div>
+    <div class="smart" id="syncMsg"></div>
+  </div>
+  <div class="panel">
+    <h2 class="step"><b>1</b>Какую лидерку берёшь</h2>
+    <div class="facs" id="cats"></div>
+  </div>
+  <div class="panel">
+    <h2 class="step"><b>2</b>Режим</h2>
+    <div class="modes" id="modes"></div>
+  </div>
+  <div class="panel">
+    <h2 class="step"><b>3</b>Сколько вопросов</h2>
+    <div class="counts" id="counts"></div>
+    <div class="meta" id="catStats"></div>
+    <div class="actions">
+      <button class="btn" id="startBtn">Начать тест</button>
+      <button class="btn ghost" id="errBtn">Работа над ошибками</button>
+      <button class="btn ghost" id="rulesBtn">Тексты правил</button>
+    </div>
+    <div class="smart" id="smartNote"></div>
+  </div>
+  <div class="panel help">
+    <b>Как работает память.</b> Сайт запоминает каждый твой ответ прямо в браузере. В режиме «Обучение» вопросы, где ты ошибся, выпадают чаще всего, новые — чуть чаще обычного, а те, на которые ты подряд отвечаешь правильно, — всё реже. Вопрос считается выученным после трёх верных ответов подряд. В «Рейтинге» вопросы случайные, чтобы результат был честным, но ответы тоже записываются. «Работа над ошибками» — все вопросы, где твой последний ответ был неверным. Клавиши: <kbd>1</kbd>–<kbd>4</kbd> выбрать ответ, <kbd>Enter</kbd> дальше.
+    <div style="margin-top:12px"><button class="linkbtn" id="resetBtn">Сбросить прогресс по этому направлению</button></div>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section id="quiz" class="hide">
+  <div class="qhead">
+    <div class="emb"><svg><use id="qEmb" href="#i-g"/></svg></div>
+    <div class="t"><b id="qTitle"></b><span id="qMeta"></span></div>
+    <div class="sc">Верно<b id="qScore">0</b></div>
+  </div>
+  <div class="bar"><i id="qBar"></i></div>
+  <div class="qcard">
+    <svg class="wm"><use id="qWm" href="#i-g"/></svg>
+    <div class="tag" id="qTag"></div>
+    <p class="qtext" id="qText"></p>
+    <div class="ans" id="qAns"></div>
+    <div class="fb" id="qFb"></div>
+  </div>
+  <div class="qfoot">
+    <button class="btn ghost" id="quitBtn">В меню</button>
+    <button class="btn" id="nextBtn" disabled>Дальше</button>
+  </div>
+</section>
+
+<!-- ===== RESULT ===== -->
+<section id="result" class="hide">
+  <div class="panel" style="margin-top:22px">
+    <div class="res">
+      <div class="ring">
+        <svg viewBox="0 0 200 200"><defs><linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs>
+          <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/>
+          <circle id="ringArc" cx="100" cy="100" r="86" fill="none" stroke="url(#ringG)" stroke-width="14" stroke-linecap="round" stroke-dasharray="540.35" stroke-dashoffset="540.35" style="transition:stroke-dashoffset 1s ease-out"/></svg>
+        <div class="v"><div><b id="rPct"></b><span>верных ответов</span></div></div>
+      </div>
+      <div>
+        <h2 id="rTitle"></h2>
+        <div class="grade" id="rGrade"></div>
+        <div class="rstats" id="rStats"></div>
+        <div class="actions">
+          <button class="btn" id="againBtn">Пройти ещё раз</button>
+          <button class="btn ghost" id="rErrBtn">Работа над ошибками</button>
+          <button class="btn ghost" id="menuBtn">В меню</button>
+        </div>
+      </div>
+    </div>
+    <div class="mist" id="rMist"></div>
+  </div>
+</section>
+
+<!-- ===== RULES ===== -->
+<section id="rules" class="hide">
+  <div class="qhead">
+    <div class="emb"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg></div>
+    <div class="t"><b>Тексты правил</b><span>Пересказ всех пунктов с номерами и наказаниями</span></div>
+    <button class="btn ghost" id="rBack">В меню</button>
+  </div>
+  <input class="search" id="rSearch" placeholder="Поиск по всем правилам: «коридор», «штурм», «стрела», «выкуп»…">
+  <div class="rwrap">
+    <nav class="rnav" id="rNav"></nav>
+    <div class="rdoc" id="rDoc"></div>
+  </div>
+</section>
+
+<footer>Вопросы и пересказ правил составлены по forum.gta5rp.com и wiki.gta5rp.com. Правила меняются, поэтому спорные пункты сверяйте с первоисточником.<br>Discord: @tneviil</footer>
+</div>
+
+<script>
+// Формат вопроса: [категории, источник, пункт, вопрос, [ПРАВИЛЬНЫЙ, неверный, неверный, неверный], текст пункта]
+// Категории: g — госфракции (LSPD/армия/FIB), m — мафии, h — гетто (банды). Варианты перемешиваются автоматически.
+const SRC = {
+  lead:   {t:"Правила и обязанности лидеров", u:"https://forum.gta5rp.com/threads/pravila-i-obyazannosti-liderov.3410046/"},
+  cap:    {t:"Правила захвата государственных фракций", u:"https://forum.gta5rp.com/threads/pravila-zakhvata-gosudarstvennykh-fraktsii.3414638/"},
+  rob:    {t:"Правила ограблений / похищений", u:"https://forum.gta5rp.com/threads/pravila-ograblenii-pokhishchenii.3412093/"},
+  pvp:    {t:"Правила ежедневных PVP-событий", u:"https://forum.gta5rp.com/threads/pravila-yezhednevnykh-pvp-sobytii-ex-voina-za-khammery.3412091/"},
+  war:    {t:"Правила войны за территорию / бизнес", u:"https://forum.gta5rp.com/threads/pravila-voiny-za-territoriyu-biznes.3412844/"},
+  raid:   {t:"Правила рейдов", u:"https://forum.gta5rp.com/threads/pravila-reidov.3410054/"},
+  dop:    {t:"Правила проведения допросов", u:"https://forum.gta5rp.com/threads/pravila-provedeniya-doprosov.3410052/"},
+  snyat:  {t:"Правила снятия лидеров гос. структур", u:"https://forum.gta5rp.com/threads/pravila-snyatiya-liderov-gosudarstvennykh-struktur.3410051/"},
+  mafia:  {t:"Общие правила мафий", u:"https://forum.gta5rp.com/threads/obshchiye-pravila-mafii.3410056/"},
+  band:   {t:"Общие правила банд", u:"https://forum.gta5rp.com/threads/obshchiye-pravila-band.3410055/"},
+  gosr:   {t:"Правила государственных фракций", u:"https://forum.gta5rp.com/threads/pravila-gosudarstvennykh-fraktsii.3410049/"},
+  ammo:   {t:"Правила нападения на Ammunation / поезд", u:"https://forum.gta5rp.com/threads/pravila-napadeniya-na-ammunation-poyezd.3412090/"},
+  graf:   {t:"Война за граффити", u:"https://forum.gta5rp.com/threads/voina-za-graffiti.3410324/"},
+  opas:   {t:"Опасный район", u:"https://forum.gta5rp.com/threads/opasnyi-raion.3410299/"},
+  ugol:   {t:"Правила ведения уголовных дел и внедрений", u:"https://forum.gta5rp.com/threads/pravila-vedeniya-ugolovnykh-del-i-vnedrenii.3410053/"},
+  blg:    {t:"Blaine: дополнения правил госфракций", u:"https://forum.gta5rp.com/threads/pereopredeleniya-dopolneniya-pravil-gosudarstvennykh-fraktsii.3426383/"},
+  blc:    {t:"Blaine: дополнения правил криминальных фракций", u:"https://forum.gta5rp.com/threads/pereopredeleniya-dopolneniya-pravil-kriminal-nykh-fraktsii.3426381/"},
+  wiki:   {t:"Wiki GTA5RP — Фракции", u:"https://wiki.gta5rp.com/factions"},
+  army:   {t:"Wiki GTA5RP — National Guard", u:"https://wiki.gta5rp.com/factions/army"},
+  fib:    {t:"Wiki GTA5RP — FIB", u:"https://wiki.gta5rp.com/factions/fib"},
+  fam:    {t:"Wiki GTA5RP — The Families", u:"https://wiki.gta5rp.com/factions/families"}
+};
+
+const Q = [
+// ================= ПРАВИЛА ЛИДЕРОВ — общие =================
+["gmh","lead","1.4","Сколько длится стандартный лидерский срок?",["31 день","30 дней","45 дней","14 дней"],"Лидерский срок — 31 день. Срок губернатора — 45 дней. Количество сроков подряд не ограничено. При провале срока лидер снимается через Warn и может попасть в Чёрный список лидеров."],
+["g","lead","1.4","Сколько длится срок губернатора?",["45 дней","31 день","60 дней","30 дней"],"Обычный лидерский срок — 31 день, срок губернатора — 45 дней."],
+["gmh","lead","1.4","Сколько лидерских сроков подряд можно отстоять?",["Не ограничено", "Максимум 2 подряд", "Максимум 3 подряд", "Только 1, потом перерыв"],"Количество сроков подряд не ограничено. При успешном сроке и одобрении Главной администрации лидер может пойти на следующий срок или назначить лидером заместителя."],
+["gmh","lead","1.4","Что ждёт лидера, проваливший срок?",["Снятие через Warn, возможен ЧС лидеров", "Устный выговор и обнуление баллов", "Письменный выговор и -40 баллов без снятия", "Перевод в заместители на 7 дней"],"При провале лидер снимается через Warn и по решению Главной администрации может быть занесён в Чёрный список лидеров."],
+["mh","lead","1.4 (искл.)","При каком условии лидер криминальной фракции может уйти досрочно с засчитанным успешным сроком?",["Захватил 100% бизнесов/территорий в гетто", "Набрал +100 баллов за половину срока", "Провёл 10 одобренных мероприятий", "Выиграл 3 бизвара подряд без единого отката"],"Исключение к п. 1.4: лидер криминальной фракции, захвативший 100% бизнесов/территорий в гетто, может уйти досрочно — срок засчитывается как успешный."],
+["gmh","lead","1.5","После скольких успешных сроков подряд статую лидера могут поставить в Зал Славы?",["3","2","5","10"],"После 3 успешных сроков подряд администрация может добавить статую бывшего лидера в Зал Славы. Решение не обжалуется."],
+["gmh","lead","1.6","Сколько заместителей может быть у лидера?",["Не более 4","Не более 3","Не более 5","Не ограничено"],"У лидера не более 4 заместителей (количество может корректировать следящая администрация)."],
+["gmh","lead","1.7","Разрешён ли трансфер состава?",["Нет, запрещён","Да, с одобрения следящего","Только в первые 2 дня срока","Только для госфракций"],"П. 1.7 (и 10.3 для криминала): трансфер состава запрещён."],
+["gmh","lead","2.1 (важно)","Что грозит за любой экономический ущерб серверу?",["Перманентный бан и ЧС проекта", "Снятие с лидерки, варн и ЧС лидеров", "-40 баллов и устный выговор", "Бан на 30 дней и обнуление"],"Любой экономический ущерб серверу влечёт перманентный бан и занесение в ЧС проекта. Администрация может ограничивать взаимодействие с казной без объяснения цифр."],
+["gmh","lead","3.1.1","Грубое нарушение, за которое обычный игрок получил бы деморган, для лидера заменяется на…",["Устный выговор","Письменный выговор","Снятие","Warn"],"3.1.1 — деморган для игрока → устный выговор для лидера. 3.1.2 — бан для игрока → письменный выговор для лидера."],
+["gmh","lead","3.1.2","Грубое нарушение, за которое обычный игрок получил бы бан, для лидера заменяется на…",["Письменный выговор", "Устный выговор", "Снятие с поста", "Деморган 120 минут"],"3.1.2 — нарушение, наказуемое баном для игрока, для лидера заменяется письменным выговором (-40 баллов)."],
+["gmh","lead","3.2.1","Кто несёт ответственность за нарушения подчинённых?",["Лидер — напрямую","Только сам нарушитель","Заместитель, ответственный за отдел","Никто, если лидер не знал"],"Лидер несёт прямую ответственность за нарушения подчинённых и может быть наказан за единичное или массовое нарушение состава."],
+["gmh","lead","3.6","Сколько минимум лидер должен быть онлайн в день?",["3+ часа","1 час","2 часа","5 часов"],"Лидер должен быть онлайн не менее 3+ часов в день. Неактив более 2 дней без предупреждения следящих — выговор/снятие."],
+["gmh","lead","3.6","Неактив лидера более скольки дней без предупреждения ведёт к выговору/снятию?",["2 дней","3 дней","5 дней","7 дней"],"Неактив более 2 дней без предупреждения следящих и выше — выговор/снятие."],
+["gmh","lead","3.8","Что грозит за ненастроенную матрицу фракции (не по RP-моделям)?",["Письменный выговор / снятие", "Устный выговор / -10 баллов", "Только -5 баллов лидеру", "Деморган 60 минут"],"Лидер обязан настраивать и поддерживать матрицу фракции по RP-моделям фракции и должностей. Наказание: письменный выговор/снятие."],
+["gmh","lead","3.9","Что лидер обязан иметь?",["Микрофон","VIP-статус","Собственный Discord-сервер","Видеозапись всех мероприятий"],"П. 3.9: лидер обязан иметь микрофон."],
+["gmh","lead","4.2","Что из этого лидеру запрещено?",["Играть с твинков и на других RP-проектах GTA 5", "Проводить совместные мероприятия с другими фракциями", "Назначать доверенное лицо на время отсутствия", "Подавать жалобы на форуме"],"Лидеру запрещается: хамство (4.1), игра с твинков и на других RP-проектах GTA 5 (4.2), игнорирование нарушений (4.3), обсуждение решений следящей администрации (4.4), OOC-конфликт с другим лидером (4.5)."],
+["gmh","lead","4.4","Можно ли лидеру обсуждать решения следящей администрации?",["Нет, запрещено","Да, в Discord фракции","Да, если решение спорное","Только с заместителями"],"П. 4.4: лидеру запрещается обсуждать решения следящей администрации."],
+["gmh","lead","4.5","Лидеру запрещено вступать в … с другим лидером фракции.",["OOC-конфликт", "IC-конфликт в рамках RP", "Союз", "Переговоры"],"П. 4.5: запрещено вступать в OOC-конфликт с другим лидером фракции. IC-конфликты — это нормальная часть RP."],
+["gmh","lead","3.7","Что лидер обязан сделать при своём отсутствии?",["Назначить доверенное лицо или заместителя", "Заморозить фракцию до своего возвращения", "Предупредить только свой состав в Discord", "Подать заявление на досрочный уход"],"П. 3.7: при отсутствии лидер назначает доверенное лицо или заместителя для развития фракции."],
+// баллы
+["gmh","lead","12.2","Какой диапазон баллов лидера и с какого значения он начинает срок?",["От -100 до 100, старт с 0","От -50 до 50, старт с 0","От 0 до 100, старт с 50","От -100 до 100, старт с 10"],"Диапазон баллов: от -100 до 100. Срок лидер начинает с 0 баллов."],
+["gmh","lead","12.3","Сколько баллов снимает устный выговор?",["-10","-5","-20","-40"],"Устный выговор = -10 баллов, письменный выговор = -40 баллов."],
+["gmh","lead","12.3","Сколько баллов снимает письменный выговор?",["-40","-20","-30","-50"],"Устный выговор = -10 баллов, письменный выговор = -40 баллов."],
+["gmh","lead","13.1","При каком количестве баллов лидер снимается с поста?",["-100","-50","-80","0 на конец срока"],"П. 13.1: при -100 баллах лидер снимается с поста."],
+["gmh","lead","13.3","При каком условии можно передать полномочия преемнику?",["+100 баллов на конец срока и одобрение ГСА", "+50 баллов на конец срока и обзвон", "Любой плюс по баллам и одобрение куратора фракции", "3 успешных срока подряд и обзвон"],"Передача полномочий преемнику — с одобрения ГСА, если на конец срока +100 баллов. Преемник проходит обзвон. Исключение: губернатор передавать полномочия не может."],
+["g","lead","13.3 (искл.)","Кто из лидеров НЕ может передать полномочия преемнику даже со 100 баллами?",["Губернатор","Директор FIB","Генерал армии","Шериф"],"Исключение к п. 13.3: губернатор не может передавать полномочия."],
+["gmh","lead","13.2","Кто решает допуск лидера на 2-й и последующие сроки?",["Главная следящая администрация", "Сам лидер по итогам баллов", "Голосование старшего состава фракции", "Губернатор штата"],"П. 13.2: допуск на 2-й, 3-й и последующие сроки решает Главная следящая администрация, без права обжалования."],
+["gmh","lead","16.1","Сколько баллов может принести одно мероприятие?",["От +1 до +30","От +5 до +10","Ровно +10","От +10 до +50"],"П. 16.1: каждое мероприятие премируется от +1 до +30 баллов. Итог определяют главные следящие и ГА, без обжалования."],
+["gmh","lead","16.4","Премируются ли похищения и захваты госфракций?",["Нет, но за безупречную отыгровку до +5", "Да, всегда +10 баллов", "Да, от +1 до +30 баллов", "Нет, такие действия никогда не премируются"],"П. 16.4: похищения, захваты госфракций и подобное по умолчанию не премируются, но при безупречной отыгровке могут получить +5 баллов."],
+// транспорт
+["gmh","lead","17.4","Максимальная стоимость одного нового фракционного ТС при замене?",["13 500 000$","10 000 000$","5 000 000$","20 000 000$"],"Стоимость одного нового ТС не должна превышать 13 500 000$. Для бронированных ТС цена = ближайший гражданский аналог + 25%."],
+["gmh","lead","17.1 (искл.)","Какой фракционный транспорт не подлежит замене?",["«Кареты», «бараки» и «буррито»", "Мотоциклы и велосипеды", "Вертолёты и самолёты", "Любой транспорт можно заменить"],"Замену согласовывает куратор или главный следящий. Не подлежат замене «кареты», «бараки» и «буррито»."],
+["gmh","lead","17.3","Какой транспорт нельзя выбрать для замены?",["Со спецвозможностями или из кейсов (танк)", "Любой спорткар стоимостью дороже 5 000 000$", "Любой внедорожник без брони", "Любой транспорт дороже 1 000 000$"],"П. 17.3: нельзя выбирать ТС из контейнеров, пропусков, кейсов, ТС со спецвозможностями (стрельба, прыжки) или дающие весомое преимущество (танк)."],
+["gmh","lead","17.5","По какой доле стоимости учитываются сдаваемые стандартные фракционные ТС?",["60%","50%","75%","100%"],"П. 17.5: сдаваемые стандартные ТС учитываются по 60% от их цены. Если сумма сданного ≥ требуемой — замена бесплатна (17.6)."],
+["gmh","lead","17.2","До какого момента действует замена фракционного транспорта?",["До смены лидера", "На 31 день", "Навсегда", "До рестарта сервера"],"Замена действует до смены лидера. При передаче поста по рекомендации и закрытому обзвону — сохраняется."],
+// ================= ЛИДЕРЫ ГОСФРАКЦИЙ =================
+["g","lead","6.2","На какой ранг лидер госфракции может принимать новых сотрудников?",["Только на 1 ранг", "На любой ранг по решению лидера", "До 3 ранга", "До 5 ранга"],"П. 6.2: лидер госфракции может принимать только на 1 ранг. Исключения — переводы, восстановления и другие ситуации, согласованные с администрацией."],
+["g","lead","6.3","Насколько можно повысить сотрудника госфракции за сутки?",["На 1 ранг", "На 2 ранга", "На 3 ранга", "Без ограничений"],"П. 6.3: повышать более чем на 1 ранг в сутки запрещено. Исключение — одобрение администрации."],
+["g","lead","6.4","Можно ли повышать сотрудника госфракции без отчёта о проделанной работе?",["Нет","Да, по решению лидера","Да, до 3 ранга","Да, если он заместитель"],"П. 6.4: повышать без отчётности о проделанной работе запрещено."],
+["g","lead","7.1","Как называется подъём человека в должности только ради перевода в другую фракцию?",["Блат — запрещён","Ускоренный перевод — разрешён","Стажировка — разрешена","Ротация — разрешена"],"П. 7.1: поднимать людей в должности только для последующего перевода запрещено, это считается блатом. (В криминале блат разрешён — п. 10.1.)"],
+["g","lead","7.2","Чьё одобрение нужно для перевода сотрудника между госфракциями?",["Обоих лидеров","Только принимающего лидера","Только следящей администрации","Только губернатора"],"П. 7.2: перевод требует одобрения с двух лидерских сторон. П. 7.4: прямое разрешение на перевод может дать губернатор."],
+["g","lead","7.3","Какой перевод запрещён?",["Из гражданской фракции в силовую", "Из силовой фракции в гражданскую", "Из армии в FIB без губернатора", "Из LSPD в LSSD без одобрения"],"П. 7.3: перевод сотрудников из гражданских фракций в силовые запрещён."],
+["g","lead","8.1","На какой ранг можно восстановить сотрудника, уволенного с WARN или BAN?",["Только на 1-й","На прежний","На ранг ниже прежнего","Восстановить нельзя"],"П. 8.1: сотрудник с WARN или BAN с увольнением может быть восстановлен только на 1-й ранг."],
+["g","lead","8.3","Что НЕ является основанием для OOC-увольнения из госфракции?",["Личная неприязнь лидера","Разжигание конфликтов во фракции","Нарушение правил сервера","Длительный инактив"],"П. 8.2: лидер не вправе уволить без RP-причины. П. 8.3: OOC-увольнение допустимо за разжигание конфликтов, нарушение правил сервера, длительный инактив."],
+["g","lead","5.3","На что могут тратиться средства казны госфракции?",["Только на нужды фракции", "На любые цели по решению лидера", "На премии себе", "На покупку бизнесов"],"П. 5.3: средства казны распределяются только на нужды фракции."],
+["g","lead","14.1","Что грозит за слив криминальным фракциям информации о предстоящей поставке?",["-20 баллов","-10 баллов","-40 баллов","Снятие с поста"],"П. 14.1: слив криминальным фракциям информации о предстоящей поставке запрещён — -20 баллов."],
+["g","lead","16.5","Сколько баллов максимум можно получить за рейды, если по итогам нескольких рейдов снят лидер криминальной фракции?",["До +30","До +5","До +10","До +100"],"П. 16.5: рейды по умолчанию не премируются, но могут получить до +30 баллов, если по итогам нескольких рейдов снят лидер криминальной фракции."],
+["g","lead","6.1","Кто может назначать игрокам любую должность в рамках ограничений администрации?",["Лидер правительства","Директор FIB","Генерал армии","Любой лидер госфракции"],"П. 6.1: лидер правительства может назначать игрокам любую должность в рамках ограничений администрации."],
+// ================= ЛИДЕРЫ КРИМИНАЛА =================
+["m","lead","9.3","С какого ранга в мафии игрока можно вовлекать в криминал?",["С 5 ранга", "С 1 ранга", "С 3 ранга", "С 7 ранга"],"П. 9.3: лидер мафии следит, чтобы игроки 1–4 рангов по RP не знали о принадлежности к мафии. Вовлекать в криминал можно с 5 ранга."],
+["m","lead","9.4","Что лидер мафии обязан придумать для фракции?",["RP-прикрытие","Собственный гимн","Устав в Google Docs","Сайт фракции"],"П. 9.4: лидер криминальной фракции должен придумать RP-прикрытие для фракции."],
+["mh","lead","9.1","Что лидер криминальной фракции обязан поддерживать на достойном уровне?",["Склад фракции","Количество территорий","Баланс счёта не ниже 1 000 000$","Онлайн 30+ человек"],"П. 9.1: поддерживать склад фракции на достойном уровне."],
+["mh","lead","9.5","Как часто лидер криминальной фракции может взять «RP-день»?",["Один раз в неделю","Два раза в неделю","Раз в месяц","Каждый день"],"П. 9.5: RP-день — один раз в неделю. В RP-день запрещено участвовать в OOC-мероприятиях, кроме захвата флага и сопровождения вагонетки."],
+["mh","lead","9.5 (искл.)","В чём можно участвовать в свой RP-день?",["Захват флага и сопровождение вагонетки", "Капты и бизвары по своему графику", "Ежедневное PVP-событие в 19:00 по графику", "Нападение на поставки и рейды"],"В RP-день запрещены OOC-мероприятия. Исключение — захват флага и сопровождение вагонетки."],
+["mh","lead","10.1","Разрешён ли блат в криминальной фракции?",["Да, полностью","Нет, запрещён","Только для заместителей","Только с одобрения следящего"],"П. 10.1: блат в криминальной фракции полностью разрешён. П. 10.2: лидер может принимать на любой ранг в рамках лимитов."],
+["mh","lead","10.2","На какой ранг лидер криминальной фракции может принимать людей?",["На любой в рамках лимитов", "Только на 1 ранг", "Не выше 5 ранга без одобрения", "Не выше 8 ранга"],"П. 10.2: лидер криминальной фракции может принимать людей на любой ранг в рамках лимитов."],
+["mh","lead","11.1","Как лидер криминальной фракции может уволить участника?",["По своей субъективной оценке","Только по RP-причине","Только с одобрения следящего","Только после 3 выговоров"],"П. 11.1: лидер может уволить игрока по своей субъективной оценке. П. 11.2: может применить FCK к любому члену фракции."],
+["mh","lead","15.1","Сколько баллов снимается за проигрыш войны за территорию/бизнес из-за неявки или бездействия?",["-10","-5","-20","-40"],"П. 15.1: проигрыш войны за территорию или бизнес из-за неявки/бездействия — -10 баллов (возможны исключения при непреодолимых обстоятельствах)."],
+["mh","lead","15.2","Каким минимальным составом фракция должна явиться на ежедневное PVP-событие в свой день?",["10 человек","5 человек","15 человек","20 человек"],"П. 15.2: неявка на ежедневные PVP-события в день фракции составом минимум 10 человек — -5 баллов. Исключение: обоюдный день (воскресенье)."],
+["mh","lead","15.2 (искл.)","Какой день недели является обоюдным для ежедневных PVP-событий (неявка не наказывается)?",["Воскресенье","Суббота","Понедельник","Пятница"],"Исключение к п. 15.2: обоюдный день — воскресенье."],
+["mh","lead","15.2","Сколько баллов снимают за неявку на PVP-событие в день фракции?",["-5","-10","-20","-1"],"П. 15.2: неявка составом минимум 10 человек — -5 баллов."],
+["mh","lead","9.6","На что можно тратить средства криминальной фракции?",["Только на нужды фракции (включая премии)", "На любые цели по решению лидера", "Только на закупку оружия, брони и патронов", "Только на фракционный транспорт"],"П. 9.6: средства фракции распределяются только на её нужды, включая торговлю и премии составу."],
+// ================= ЗАХВАТ ГОСФРАКЦИЙ =================
+["gmh","cap","1.1","Что нужно для захвата государственной фракции?",["IC-причина, одобренная старшим администратором", "Минимум 10 участников и видеозапись", "Согласие лидера захватываемой госфракции заранее", "Заявка на форуме минимум за 24 часа"],"П. 1.1: захват требует веской IC-причины, одобренной старшим администратором. Наказание: деморган 120–180 мин, варн и -40 баллов лидеру. Нельзя захватывать только ради заложников и выкупа."],
+["gmh","cap","1.1","Какое наказание за захват госфракции без одобренной причины?",["Деморган 120–180 мин, варн, -40 баллов", "Деморган 30 мин и устный выговор", "Деморган 60 мин и -10 баллов", "Бан на 3 дня и -20 баллов лидеру фракции"],"П. 1.1: деморган 120–180 минут, варн и -40 баллов лидеру."],
+["gmh","cap","1.2","В какое время разрешены захваты госфракций?",["С 13:00 до 23:00","С 10:00 до 02:00","С 14:00 до 20:00","Круглосуточно"],"П. 1.2: захваты разрешены с 13:00 до 23:00. Итоговое время согласуется со следящей администрацией."],
+["gmh","cap","1.3","Через сколько можно повторно захватить ту же организацию?",["Через 3 суток", "Через 24 часа", "Через 5 суток", "Через 7 дней"],"П. 1.3: следующий захват той же организации — не раньше чем через 3 суток. П. 4.2: одна преступная организация проводит захват не чаще 1 раза в 3 суток."],
+["gmh","cap","1.5","Кем становятся заключённые, находящиеся во фракции при её захвате?",["Автоматически заложниками", "Нейтральными лицами", "Союзниками захватчиков до конца захвата", "Их обязаны отпустить"],"П. 1.5: люди под заключением при захвате госфракции автоматически становятся заложниками."],
+["gmh","cap","1.4","Что могут сделать силовики, если правила при захвате нарушили захватчики (с одобрения следящей администрации)?",["Начать штурм","Отменить захват","Арестовать лидера захватчиков","Ничего"],"П. 1.4: если нарушили захватчики — силовые структуры могут начать штурм; если нарушили силовики — захватчики могут убить заложников."],
+["gmh","cap","2.1","В течение какого времени с начала захвата нужно запросить переговорщика?",["20 минут","10 минут","15 минут","30 минут"],"П. 2.1: переговорщика нужно запросить в течение 20 минут с начала захвата."],
+["gmh","cap","2.2","Сколько времени даётся на контакт с переговорщиком после запроса?",["15 минут","5 минут","20 минут","30 минут"],"П. 2.2: контакт с переговорщиком — в течение 15 минут после запроса. Переговорщик должен быть один."],
+["gmh","cap","2.2","Сколько переговорщиков может быть со стороны госструктуры при захвате?",["Один","Два","До трёх","Не ограничено"],"Примечание к п. 2.2: переговорщик должен быть один."],
+["gmh","cap","2.3","В течение какого времени должны быть выполнены требования захватчиков?",["30 минут", "10 минут", "60 минут", "15 минут"],"П. 2.3: требования должны быть выполнены не позднее 30 минут после их выдвижения."],
+["gmh","cap","2.4","Через сколько после выполнения требований захватчики обязаны освободить заложников?",["10 минут", "Сразу же", "20 минут", "30 минут"],"П. 2.4: после прибытия переговорщика и выполнения требований заложники освобождаются не позднее чем через 10 минут."],
+["gmh","cap","2.5","Максимальный выкуп за одного заложника при захвате госфракции?",["10 000$","50 000$","100 000$","5 000$"],"П. 2.5: заложники приравниваются к гражданским. Максимум за человека — 10 000$, максимальная общая сумма — 500 000$."],
+["gmh","cap","2.5","Максимальная общая сумма выкупа при захвате госфракции?",["500 000$","250 000$","1 000 000$","100 000$"],"П. 2.5: максимум 10 000$ за человека и 500 000$ общая сумма. (При захвате банка: 10 000$ / 250 000$ — правила похищений, п. 2.2.)"],
+["gmh","cap","2.6","Какой максимальной длины зелёный коридор можно требовать?",["3 км", "5 км", "1 км", "10 км"],"П. 2.6: зелёный коридор не более 3 км, погрешность до 200 м. Считается от метки места захвата. Похитители обязаны уточнять маршрут."],
+["gmh","cap","2.7","Можно ли менять требования после начала переговоров?",["Нет, иначе разрешён штурм", "Да, сколько угодно раз", "Да, но только один раз", "Да, если с начала прошло 15 минут"],"П. 2.7: требования оговариваются один раз и не меняются — иначе разрешён штурм. Исключение: переговорщик госструктуры сообщил о невозможности выполнения — тогда можно изменить по согласованию."],
+["g","cap","3.1","Какая первостепенная задача сотрудников при захвате госфракции?",["Спасение заложников","Уничтожение захватчиков","Сохранение склада","Арест лидера банды"],"П. 3.1: первостепенная задача сотрудников — спасение заложников. (Для криминала, п. 4.1 — получить выкуп и безопасно уйти.)"],
+["g","cap","3.2","Что обязан иметь переговорщик?",["Полную запись переговоров", "Бронежилет и рацию", "Ранг не ниже 8-го", "Удостоверение адвоката коллегии"],"П. 3.2: переговорщик должен иметь полную запись переговоров."],
+["g","cap","3.3","Наказание за открытие огня без разрешения старшего состава при захвате?",["Деморган 60–120 мин, варн, -20 баллов", "Устный выговор и -10 баллов лидеру фракции", "Деморган 30 мин без варна", "Письменный выговор, -40 баллов"],"П. 3.3: деморган 60–120 мин, варн и -20 баллов лидеру. Исключение — ответный огонь для самообороны при наличии видеозаписи провокации."],
+["g","cap","3.3 (искл.)","Когда сотрудник может открыть огонь без разрешения старшего состава?",["Ответный огонь при самообороне", "Если увидел лидера захватчиков", "Через 30 минут после начала", "Если заложник попросил помощи"],"Исключение к п. 3.3: ответный огонь в целях самообороны; нужна видеозапись провокации со стороны преступной организации."],
+["g","cap","3.5","В каком случае штурм при захвате НЕ разрешён?",["Требования адекватны и выдвинуты через 10 минут", "Захватчики требуют зелёный коридор в 5 км", "Переговорщик взят в плен или убит захватчиками", "Условия изменены после выполнения требований"],"П. 3.5: штурм возможен, если требования неадекватны (коридор >3 км), условия изменены после выполнения, переговорщик взят в плен/убит, все заложники убиты/не подтверждено что живы, требования не выдвинуты в течение 30 минут."],
+["g","cap","3.5","Через сколько минут без требований со стороны захватчиков разрешён штурм?",["30 минут", "15 минут", "20 минут", "60 минут"],"П. 3.5: штурм возможен, если требования не выдвинуты вовсе и/или не выдвинуты в течение 30 минут с начала захвата."],
+["mh","cap","4.1","Какая первостепенная задача криминала при захвате госфракции?",["Получить выкуп и безопасно уйти","Убить как можно больше сотрудников","Обчистить склад полностью","Освободить всех задержанных"],"П. 4.1: первостепенная задача криминала — получить выкуп и безопасно уйти с места захвата."],
+["mh","cap","4.3","Минимальное количество нападающих при захвате госфракции?",["20 человек","10 человек","15 человек","30 человек"],"П. 4.3: минимум нападающих — 20 человек. Наказание: -20 баллов лидеру."],
+["mh","cap","4.4","Сколько IC-союзов разрешено при захвате госфракции?",["Один","Ни одного","Два","Не ограничено"],"П. 4.4: разрешён один IC-союз."],
+["gmh","cap","4.5","Сколько материалов списывается со склада госфракции после её успешного захвата?",["20%","10%","30%","50%"],"П. 4.5: после успешного захвата склада госфракции списывается 20% от общего количества материалов."],
+["mh","cap","4.6","Можно ли при захвате выпустить заключённых из КПЗ?",["Да, со взломом решётки и /do", "Нет, это запрещено", "Да, просто открыв двери", "Да, но только одного человека"],"П. 4.6: разрешено выпускать всех заключённых из КПЗ при полноценной RP-ситуации со взломом решётки; взлом фиксируется командой /do."],
+["mh","cap","4.7","Наказание за массовые провокации силовиков во время захвата?",["Деморган 90 мин и -20 баллов", "Устный выговор лидеру", "Бан на 3 дня всем участникам захвата", "Деморган 30 мин и -5 баллов"],"П. 4.7: запрещено провоцировать сотрудников силовых структур во время захвата — деморган 90 минут и -20 баллов лидеру при массовых нарушениях."],
+["mh","cap","4.8","Что может сделать организатор захвата при наличии одобренной RP-биографии «Хакер»?",["Удалить одно дело своей организации", "Удалить все дела своей организации", "Снять розыск со всех участников", "Узнать имена всех агентов FIB под прикрытием"],"П. 4.8: за один захват организатор может удалить одно дело своей преступной организации при наличии одобренной RP-биографии с итогом «Хакер»."],
+["mh","cap","4.9","Когда захватчикам разрешено добивать заложников?",["Если госструктуры начали штурм","Если требования не выполнены за 10 минут","В любой момент","Никогда"],"П. 4.9: разрешено добивать заложников, если государственные структуры начали штурм."],
+// ================= ОГРАБЛЕНИЯ / ПОХИЩЕНИЯ =================
+["mh","rob","1.2","Кто имеет право грабить и похищать игроков?",["Только участники нелегальных фракций", "Любой игрок с оружием", "Только участники мафий", "Только лидеры и заместители банд и мафий"],"П. 1.2: грабить и похищать игроков могут только участники нелегальных фракций/организаций."],
+["mh","rob","1.3","Сколько человек максимум можно ограбить/похитить за раз?",["6", "4", "10", "Не ограничено"],"П. 1.3: запрещено грабить или похищать более 6 человек (исключения: ограбление банка, теракты). Деморган 60–90 мин и -20 баллов лидеру."],
+["m","rob","1.4","Каким должно быть соотношение грабителей и жертв?",["Вдвое больше, чем жертв", "Равное количество", "На одного больше", "Минимум 5 грабителей на одну жертву"],"П. 1.4: грабителей должно быть вдвое больше жертв. Деморган 30–60 мин. (Исключение — в Ghetto 1х1 при наличии стрелкового оружия.)"],
+["h","rob","1.4 (прим.)","Когда в Ghetto разрешено грабить 1 на 1?",["При наличии стрелкового оружия","Ночью","Если жертва из вражеской банды","Никогда — только 2 к 1"],"Примечание к п. 1.4: в Ghetto 1х1 можно грабить при наличии стрелкового оружия. В остальных случаях грабителей должно быть вдвое больше."],
+["mh","rob","1.5","Что из этого НЕ является IC-причиной для убийства жертвы ограбления?",["Жертва медленно отдаёт деньги","Жертва попыталась сбежать","Жертва оскорбила грабителя","Жертва пригрозила подать доклад в LSPD/FIB/суд"],"П. 1.5: запрещено убивать жертву без IC-причины (деморган 30–120 мин). Причины: оскорбление, неприличные действия, побег, опознание преступника, упоминание доклада в LSPD/FIB/суд, попытка запугать расправой."],
+["mh","rob","1.6","Где запрещено грабить игроков?",["В людных местах и на мероприятиях", "В гетто и на титульных районах банд", "В пустыне и за городом", "На трассе в ночное время"],"П. 1.6: запрещено грабить в людных местах. Деморган 30–240 мин."],
+["mh","rob","1.7","Наказание за требование продать/передать имущество при ограблении?",["Деморган 90–240 мин или бан 3–7 дней", "Деморган 30–60 мин или warn", "Warn и бан на 1 день", "-10 баллов лидеру и деморган 60 минут"],"П. 1.7: запрещено требовать продать или передать имущество — деморган 90–240 мин или бан 3–7 дней."],
+["gmh","rob","1.8","Наказание за требование использовать гос. волну?",["Деморган 120 мин и warn", "Деморган 30 мин", "Бан на 7 дней без деморгана", "-20 баллов лидеру"],"П. 1.8: запрещено требовать использование гос. волны — деморган 120 мин и warn."],
+["mh","rob","1.9","Сколько минимум человек и транспорта нужно для преследования инкассатора/дальнобойщика?",["3 человека и 2 машины", "2 человека и 1 машина", "4 человека и 2 машины", "5 человек и 3 машины"],"П. 1.9: минимум 3 человека и 2 машины/мотоцикла. Если в машине жертв больше одного — грабителей вдвое больше."],
+["mh","rob","1.10","Кого запрещено грабить?",["Водителей Terrobyte для Merryweather", "Дальнобойщиков с грузом оружия для армии", "Инкассаторов без сопровождения", "Таксистов во время заказа"],"П. 1.10: запрещено грабить водителей Terrobyte, доставляющих для клуба Merryweather."],
+["mh","rob","1.11","Как можно грабить членов банд/мафий?",["Только через функционал","Любым способом с отыгровкой","Только в гетто","Нельзя вообще"],"П. 1.11: ограбления членов банд/мафий разрешены только через функционал."],
+["mh","rob","1.12–1.13","Что из этого запрещено при ограблении?",["Требовать снять деньги со счёта", "Использовать маски при ограблении", "Грабить через функционал", "Связывать жертву стяжками"],"П. 1.12: запрещено требовать снять деньги с банковского счёта. П. 1.13: запрещено реанимировать игрока с целью ограбления."],
+["gmh","rob","1.14","Что считается колонной SASPA при перевозке заключённых (нападать запрещено)?",["2 авто и автобус", "Любой один автобус", "3 авто без автобуса", "От 5 машин"],"П. 1.14: запрещено грабить колонну SASPA или нападать на неё при перевозке заключённых из LSPD/LSSD в ФТ. Колонна — минимум 2 авто и автобус; если сопровождающих меньше двух, нападать можно (кроме задержанных)."],
+["mh","rob","1.19","Наказание за удержание жертвы после ограбления и требования, не связанные с ним?",["Деморган 15–120 мин или warn", "Бан на 3 дня и -20 баллов лидеру", "-40 баллов лидеру", "Деморган 300 мин"],"П. 1.19: запрещено удерживать жертву после ограбления и требовать действий, не связанных с ним — деморган 15–120 мин или warn."],
+["g","rob","1.18","Когда госструктуре разрешено наступление при похищении?",["Угроза заложнику или неадекватные требования", "Сразу после прибытия на место", "Если похитителей меньше четырёх", "Только после выплаты выкупа похитителям"],"П. 1.18: наступление разрешено при весомой причине — угроза заложнику, неадекватные требования (завышена сумма, коридор > ~3 км), повторный запрос/изменение согласованных условий."],
+["g","rob","1.17","Обязана ли сторона выкупа соблюдать требования похитителей?",["Да (адекватные требования)","Нет","Только если заложник — сотрудник","Только при наличии видео"],"П. 1.17: сторона выкупа обязана соблюдать требования похитителей."],
+["mh","rob","2.2","Можно ли похищать гражданских ради выкупа?",["Нет, кроме RP без выкупа и захвата банка", "Да, выкуп до 10 000$ за человека", "Да, если у них есть свой бизнес или дом", "Да, но только в ночное время"],"П. 2.2: запрещено похищать гражданских ради выкупа — деморган 60–120 мин. Исключения: RP-похищение без выкупа и захват банка (до 10 000$ за гражданского, 250 000$ общая)."],
+["mh","rob","2.3","Сколько раз в день одна преступная фракция может совершать похищения?",["2 раза", "1 раз", "3 раза", "Не ограничено"],"П. 2.3: не более двух похищений в день. Деморган 30–120 мин или -20 баллов лидеру. Похищение в союзе засчитывается обеим фракциям."],
+["mh","rob","2.4","Минимальное количество похитителей?",["Вдвое больше, но не менее 4", "Не менее 2", "Не менее 6", "Вдвое больше, но не менее 6"],"П. 2.4: похитителей должно быть вдвое больше похищаемых, но не менее 4. Деморган 60–120 мин или warn."],
+["mh","rob","2.5","Можно ли держать жертву похищения на респавне фракции?",["Нет", "Да, на своём", "Да, на любом", "Только на нейтральном"],"П. 2.5: запрещено держать жертву на респавне любой фракции — деморган 90–180 мин."],
+["mh","rob","2.7","Что обязательно использовать при отыгровке похищения?",["Стяжки, мешок и машину", "Только наручники", "Только машину", "Маску, бронежилет и рацию"],"П. 2.7: похищение нужно полноценно отыгрывать со стяжками, мешком и машиной. Деморган 15–60 мин или warn."],
+["gmh","rob","2.8","В течение какого времени с начала похищения должен прибыть переговорщик?",["20 минут","10 минут","30 минут","5 минут"],"П. 2.8: переговорщик должен прибыть в течение 20 минут. П. 2.15: срок прибытия не может быть короче 15 минут."],
+["mh","rob","2.15","Какой минимальный срок прибытия переговорщика могут назначить похитители?",["15 минут","5 минут","10 минут","20 минут"],"П. 2.15: срок прибытия переговорщика не может быть короче 15 минут."],
+["mh","rob","2.9","Можно ли похищать или убивать переговорщика?",["Нет, только мешок для транспортировки", "Да, если он вооружён или сопротивляется", "Да, после получения выкупа", "Да, если он сотрудник FIB"],"П. 2.9: запрещено брать в плен, похищать или убивать переговорщика — деморган 60–120 мин или -20 баллов лидеру."],
+["gmh","rob","2.10","В какое время разрешены похищения?",["С 10:00 до 02:00","С 13:00 до 23:00","С 14:00 до 20:00","Круглосуточно"],"П. 2.10: похищать разрешено с 10:00 до 02:00 (иначе только с одобрения администрации). Деморган 120–180 мин или warn."],
+["mh","rob","2.11","Сколько территорий/бизнесов может отдать похищенный лидер банды/мафии за срок?",["Одну", "Две", "Три", "Сколько попросят похитители"],"П. 2.11: разрешено похищать лидера вражеской банды/мафии ради территории или бизнеса. Лидер может отдать только одну территорию/бизнес за срок лидерства."],
+["mh","rob","2.12","Сколько похитителей минимум должны вести видеосъёмку?",["Минимум один","Все","Минимум двое","Не обязательно"],"П. 2.12: обязательна видеосъёмка минимум одним похитителем. Деморган 60–120 мин или -20 баллов лидеру."],
+["gmh","rob","2.13","В какое время можно запросить сотрудника Weazel News для эфира при похищении?",["С 14:00 до 20:00","С 10:00 до 02:00","С 13:00 до 23:00","В любое время"],"П. 2.13: с 14:00 до 20:00 можно запросить сотрудника Weazel News для эфира. Требовать эфир от самой жертвы запрещено."],
+["gmh","rob","2.14","Сколько вопросов можно задать на силовом допросе при похищении?",["От 1 до 3","До 10","Ровно 5","Не ограничено"],"П. 2.14: разрешён силовой допрос до нестерпимой боли (устанавливается в /do). 1–3 вопроса, число сообщается заранее; жертва отвечает на один в /do и voice. Угрожать сексуальным насилием запрещено. Агенты CID и детективы могут не раскрывать информацию."],
+["gmh","rob","2.14.4","Кто может не раскрывать информацию на силовом допросе при похищении?",["Агенты CID и детективы","Любой сотрудник госфракции","Только лидеры","Никто"],"П. 2.14.4: агенты CID и детективы могут не раскрывать информацию."],
+["gmh","rob","2.16","Что нужно дать жертве, имеющей доступ к чату департамента?",["Хотя бы раз продублировать инфо в чате", "Оставить ей телефон на всё похищение", "Право на один звонок адвокату или семье", "Ничего давать не нужно"],"П. 2.16: если у жертвы есть доступ к чату департамента, ей нужно дать возможность минимум раз продублировать информацию в нём."],
+["mh","rob","2.18","В течение какого времени похитители обязаны отпустить заложника после выполнения требований?",["10 минут","Сразу","20 минут","30 минут"],"П. 2.18: после выполнения адекватных требований похитители обязаны отпустить заложника в течение 10 минут."],
+["mh","rob","2.19","Куда должен поступить выкуп?",["На счёт/склад фракции", "Лично лидеру наличными в руки", "Любому участнику", "Наличными на землю"],"П. 2.19: выкуп должен быть зачислен на счёт/склад фракции."],
+["mh","rob","2.17","Сколько IC-союзов разрешено при похищении?",["Один", "Ни одного", "Два", "Не ограничено"],"П. 2.17: разрешён один IC-союз. Похищение в союзе засчитывается обеим фракциям."],
+["g","rob","3.1","Что ждёт командующего, если при штурме до переговоров погибли заложники?",["-20 баллов", "-5 баллов", "Снятие с должности командующего", "Ничего"],"П. 3.1: штурм можно начать до переговоров, но сторона штурма отвечает за жизнь заложников; при их гибели командующий получает -20 баллов. Убитым считается полностью добитый человек."],
+["gmh","rob","3.3","Сколько времени после отъезда похитителей с зелёным коридором их нельзя преследовать?",["2 минуты", "5 минут", "1 минуту", "10 минут"],"П. 3.3: две минуты после отъезда похитителей с зелёным коридором их нельзя преследовать/останавливать. Исключение — сворачивают с маршрута."],
+["g","rob","3.4","Как сотрудник обязан отвечать на вопрос о ранге в /do при похищении?",["Правдиво", "Может соврать", "Может отказаться", "Только через переговорщика"],"П. 3.4: на вопрос о ранге в /do сотрудник обязан ответить правдиво. Использовать эту информацию IC запрещено."],
+["g","rob","3.5","Сколько баллов теряет лидер-командующий при гибели заложника во время штурма?",["-10","-20","-40","-5"],"П. 3.5: гибель заложника при штурме — -10 баллов лидеру, командующему операцией. При неудачном штурме захвата госфракции — -15."],
+["g","rob","3.6","Как сотрудник должен передавать деньги выкупа?",["Через функционал или с отыгровкой", "Бросить деньги на землю", "Через третье лицо", "На личный счёт любого похитителя"],"П. 3.6: все деньги, передаваемые сотрудником, — через функционал или с полной отыгровкой в чат."],
+// FCK
+["mh","rob","4.1","Что такое FCK и каковы его последствия?",["Без смены ника во фракцию не вернуться", "Обычное убийство без каких-либо последствий", "Увольнение с понижением в ранге", "Бан аккаунта на 7 дней"],"П. 4.1: фракционный CK разрешён для ликвидации информации. После него человек не может вернуться во фракцию без смены никнейма и использовать известную ему информацию."],
+["mh","rob","4.2","Что НЕ является основанием для FCK?",["Проигрыш в казино","Максимум выговоров по внутренней системе","Внутренний конфликт IC/OOC","Утрата доверия лидера или заместителя"],"П. 4.2: основания FCK — максимум выговоров, внутренние конфликты IC/OOC, утрата доверия лидера или заместителя."],
+["mh","rob","4.4","Кто должен присутствовать при FCK?",["Минимум один человек выше рангом", "Лидер фракции лично", "Следящий администратор", "Минимум 5 участников фракции любого ранга"],"П. 4.4: при FCK должен присутствовать минимум один человек с рангом выше убиваемого."],
+["mh","rob","4.5","Где запрещено проводить FCK?",["На титульном районе фракции", "За городом", "В гетто на нейтральной территории", "В горах"],"П. 4.5: запрещено проводить FCK на титульном районе фракции — -20 баллов лидеру. (Похищать для FCK можно с титульного района — п. 4.3.)"],
+["mh","rob","4.6–4.7","Когда завершается FCK и нужно ли согласие игрока?",["После /do смерти; согласие не нужно", "После увольнения; нужно согласие", "После смерти; нужно согласие", "После смены ника; согласие не нужно"],"П. 4.6: FCK завершается после отыгрыша смерти жертвы в /do. П. 4.7: согласие игрока не требуется."],
+["mh","rob","4.10","В каком случае персонаж забывает информацию о фракции без FCK?",["Бан, warn аккаунта или выход через VIP", "Обычное увольнение лидером", "Смерть на капте или бизваре", "Арест и отбытие срока в федеральной тюрьме"],"П. 4.10: без FCK забывает при блокировке аккаунта, warn аккаунта от администрации или выходе из фракции через VIP-возможности."],
+["mh","rob","4.9","Что происходит при технических неполадках во время FCK?",["Откатывается и повторяется", "Считается завершённым", "Отменяется навсегда", "Жертва получает иммунитет от FCK навсегда"],"П. 4.9: при технических неполадках FCK откатывается и повторяется с начала."],
+// ================= PVP-СОБЫТИЯ =================
+["mh","pvp","1.1","Кто может участвовать в ежедневных PVP-событиях?",["Только мафии и банды", "Все фракции", "Только банды", "Любые игроки с оружием"],"П. 1.1: в событии могут участвовать только криминальные фракции (мафии и банды)."],
+["mh","pvp","1.2","Насколько одежда участника PVP-события должна быть в цвете фракции?",["Минимум на 70%", "Полностью, на 100%", "Минимум на 50%", "Только головной убор"],"П. 1.2: дресс-код фракции обязателен. Одежда на торсе и ногах обязательна и минимум на 70% в цвете фракции."],
+["mh","pvp","1.3","Разрешены ли союзы на ежедневных PVP-событиях?",["Нет", "Да, один союз", "Да, два союза", "Только для мафий"],"П. 1.3: любые союзы на PVP-событиях запрещены."],
+["mh","pvp","1.4","Когда можно начинать стрелять на PVP-событии?",["После появления гангзоны", "Сразу по прибытии на точку", "В 18:50 после объявления", "После команды лидера фракции"],"П. 1.4: стрелять запрещено до появления гангзоны."],
+["mh","pvp","1.5","Какие анимации разрешены на PVP-событии?",["Присесть и свистеть", "Любые анимации", "Только походки и приветствия", "Никакие вообще"],"П. 1.5: использование походок и анимаций запрещено, исключения — присесть и свистеть. Массовое нарушение: деморган 30 мин и -5 баллов фракции."],
+["mh","pvp","1.7","Можно ли использовать парашют для попадания на территорию PVP-события?",["Нет","Да","Только с вертолёта фракции","Только в режиме «Выживание»"],"П. 1.7: использовать парашюты для попадания на территорию события запрещено."],
+["mh","pvp","Режимы","Во сколько каждый день проходит PVP-событие криминальных фракций?",["В 19:00", "В 20:00", "В 18:00", "В 21:00"],"Каждый день в 19:00 у криминальных фракций проходит PVP-событие. Зона и режим определяются случайно в 18:50."],
+["mh","pvp","Режимы","Сколько хаммеров появляется в режиме «Война за хаммеры»?",["5", "3", "10", "1"],"Война за хаммеры: появляются пять белых хаммеров, которые нужно вывезти из слоя события ради материалов. ~30 минут."],
+["mh","pvp","Режимы","В каком режиме фракции переносят бомбу на базу противника?",["Война за спасение","Война за ресурсы","Война за выживание","Война за хаммеры"],"Война за спасение — раундовая игра на выбывание: бомбу переносят на базу противника, команда с наибольшим числом бомб выбывает. ~50 минут."],
+["mh","pvp","Режимы","Какой режим PVP-события — командный deathmatch с ограниченными жизнями?",["Война за выживание", "Война за спасение", "Война за ресурсы на базах", "Война за граффити"],"Война за выживание — командный deathmatch: базы с возрождением и ограниченным числом жизней, до последней уцелевшей команды. ~30 минут."],
+["mh","pvp","Режимы","Как распределяются материалы в «Войне за ресурсы»?",["Пропорционально добытым ресурсам", "Всё получает фракция-победитель", "Поровну между всеми участвовавшими фракциями", "Случайно в конце события"],"Война за ресурсы: фракции занимают базы и переносят ресурсы. Материалы распределяются пропорционально добытым ресурсам на момент окончания."],
+// ================= ВОЙНА ЗА ТЕРРИТОРИЮ / БИЗНЕС =================
+["h","war","1.1","В какие дни проходит война за территорию (капты)?",["Пн, Ср, Пт, Вс","Пн, Вт, Чт, Сб","Каждый день","Только выходные"],"П. 1.1: за территорию — понедельник, среда, пятница, воскресенье. За бизнес — понедельник, вторник, четверг, суббота. Исключение — обоюдное согласие лидеров."],
+["m","war","1.1","В какие дни проходит война за бизнес (бизвар)?",["Пн, Вт, Чт, Сб","Пн, Ср, Пт, Вс","Каждый день","Только Вс"],"П. 1.1: за бизнес — понедельник, вторник, четверг, суббота. За территорию — пн, ср, пт, вс."],
+["mh","war","1.1 (искл.)","Когда войну за территорию/бизнес можно провести в другой день?",["При согласии лидеров обеих фракций", "С разрешения губернатора штата", "Если одна из фракций находится в заморозке", "Никогда, только по графику"],"Исключение к п. 1.1: обоюдное согласие лидеров двух фракций."],
+["mh","war","1.2","Сколько атак и защит может провести одна фракция за день?",["3 атаки и 3 защиты","2 атаки и 2 защиты","5 атак и 5 защит","Не ограничено"],"П. 1.2: не более 3 атак и 3 защит за день. Наказание: -10 баллов лидеру."],
+["mh","war","1.3","Можно ли убирать оружие из рук во время боя, чтобы его сохранить?",["Нет, это наказуемо", "Да, всегда можно", "Да, если прячешься за укрытием", "Только последнему живому"],"П. 1.3: нельзя убирать оружие во время боя для сохранения. Бой идёт, даже если вы прячетесь за укрытием."],
+["mh","war","1.4","Наказание за продажу/покупку территорий и бизнесов?",["-40 баллов лидеру или снятие", "-10 баллов лидеру", "Устный выговор лидеру", "Деморган 60 мин всем участникам"],"П. 1.4: продавать/покупать территории и бизнесы нельзя — -40 баллов лидеру или снятие. Исключение — одобрение следящей администрации."],
+["mh","war","1.5","Какая одежда обязательно должна быть в цвете фракции на капте/бизваре?",["Верх и низ", "Вся одежда", "Головной убор", "Только обувь"],"П. 1.5: участники должны быть в цветах фракции — обязательны верх и низ. Наказание: -10 баллов лидеру."],
+["mh","war","1.6","Что будет, если за 14 дней поймали трёх участников фракции за стороннее ПО или обход ЧС?",["Отстранение всем, кто был с ними, на 14 дней", "Бан только этим трём участникам на 30 дней", "Снятие лидера с поста", "Заморозка фракции на 7 дней"],"П. 1.6: при стороннем ПО — откат и -10 баллов лидеру. Если за 14 дней наказаны три участника, все бывшие с ними на каптах/бизварах получают отстранение на 14 дней."],
+["mh","war","1.7","Сколько нужно хранить видеозапись капта/бизвара?",["72 часа", "24 часа", "7 дней", "48 часов"],"П. 1.7: видеозапись обязательна; хранить 72 часа, предоставить по требованию в течение 24 часов. Минимум 480P, HUD и игровой звук, войс Discord. Запись — от метки входа до конца капта."],
+["mh","war","1.7","Минимальное качество видеозаписи капта/бизвара?",["480P","720P","1080P","360P"],"Примечание к п. 1.7: минимальное качество видео — 480P; обязательны HUD и игровой звук."],
+["mh","war","1.8","На сколько дней лидер может взять заморозку в начале срока для набора состава?",["2 дня", "3 дня", "7 дней", "1 день"],"П. 1.8: лидер может взять заморозку в начале своего срока для набора состава максимум на 2 дня."],
+["mh","war","1.10","Что запрещено использовать на каптах/бизварах в плане общения?",["Soundpad", "Discord", "Рацию", "Голосовой чат"],"П. 1.10: запрещено оскорбительное или неадекватное поведение, включая использование Soundpad."],
+["h","war","2.1","Какие квадраты можно каптить?",["Только соседние", "Любые", "Только диагональные", "Только нейтральные"],"П. 2.1: каптить только соседние квадраты, диагональные капты запрещены. Наказание: -10 баллов лидеру и откат территории."],
+["h","war","2.2","Как считаются квадраты замороженной банды?",["Нейтральными", "Принадлежащими атакующим", "Недоступными для капта", "Принадлежащими администрации"],"П. 2.2: квадраты замороженной банды считаются нейтральными; через них можно проходить и атаковать следующие квадраты."],
+["h","war","2.3","Можно ли использовать крыши на капте?",["Нет", "Да", "Только защищающимся", "Только снайперам"],"П. 2.3: на войне за территорию запрещено использовать крыши — устный выговор лидеру и откат."],
+["m","war","3.1","Наказание за использование крыш на бизваре «Порт»?",["Деморган 90 мин или -10 баллов", "Откат бизнеса и -10 баллов лидеру", "Устный выговор лидеру", "Ничего, на Порту можно"],"П. 3.1: запрещено использовать крыши на бизваре «Порт» — деморган 90 мин или -10 баллов лидеру при массовых нарушениях."],
+["m","war","3.2–3.3","Что запрещено на бизваре «Киностудия»?",["Крыши, промежуток у шоссе и шоссе", "Только крыши ангаров", "Использование машин на территории", "Использование снайперских винтовок"],"П. 3.2: крыши на «Киностудии» запрещены. П. 3.3: запрещено занимать промежуток между заборами, отделяющими киностудию от шоссе, и само шоссе. Наказание: -10 баллов и откат бизнеса."],
+// ================= РЕЙДЫ =================
+["gmh","raid","1.1","На основании чего госструктуры проводят рейд на титульный район фракции?",["Уголовного дела, одобренного следящими", "Устного приказа лидера своей госфракции", "Жалобы гражданина в прокуратуру", "Любого обоснованного подозрения"],"П. 1.1: рейд — при наличии уголовного дела (по «Правилам ведения уголовных дел»), одобренного следящей администрацией."],
+["gmh","raid","1.3","Рейд успешен для госструктур, если через сколько минут фракция не приступила к отбитию?",["15 минут","10 минут","20 минут","30 минут"],"П. 1.3: рейд успешен, если через 15 минут участники фракции не приступили к отбитию, или если нападение отбито (живы только сотрудники)."],
+["gmh","raid","1.4","Что изымается при удачном рейде на криминальную фракцию?",["20% склада и 100% вскрытых авто", "50% склада и 50% авто", "100% склада, авто не трогают", "10% склада и содержимое всех авто фракции"],"П. 1.4: при удачном рейде — 20% общего содержимого склада и 100% вскрытых фракционных авто. При снятии лидера — 30% склада и 100% авто."],
+["gmh","raid","1.4","Сколько процентов склада изымается при удачном рейде со снятием лидера криминальной фракции?",["30%","20%","50%","100%"],"П. 1.4: при удачном снятии лидера — 30% склада и 100% содержимого вскрытых авто."],
+["gmh","raid","1.5","С какого счётчика рейдов начинает новый лидер?",["С нуля","Счётчик сохраняется","С 1","С половины прежнего"],"П. 1.5: каждый новый лидер начинает срок с нулевым счётчиком рейдов. Счётчик аннулируется при новом сроке или смене лидера."],
+["gmh","raid","1.6","Наказание за занятие подвальных помещений во время рейда?",["Деморган 60–180 мин и -40 баллов", "-10 баллов лидеру", "Устный выговор лидеру", "Деморган 30 мин всем участникам рейда"],"П. 1.6: во время рейда запрещено занимать подвальные помещения — деморган 60–180 мин и -40 баллов лидеру."],
+["g","raid","2.1","Сколько сотрудников минимум должны вести видеофиксацию рейда?",["Минимум 1", "Все участники", "Минимум 3", "Не обязательно"],"П. 2.1: при рейде требуется видеофиксация минимум от лица 1 сотрудника. Наказание: -20 баллов лидеру."],
+["g","raid","2.2","Кто руководит рейдом?",["Старший состав фракции, писавшей дело", "Губернатор штата", "Любой сотрудник с ордером", "Следящий администратор за госфракциями"],"П. 2.2: руководство рейдом — на старшем составе фракции, составившей уголовное дело."],
+["g","raid","2.3","В какой интервал времени должен проходить рейд?",["13:00–23:00", "10:00–02:00", "14:00–20:00", "Любое время"],"П. 2.3: время рейда согласовывается со следящей и не пересекается с ООС-мероприятиями фракции; интервал 13:00–23:00. Наказание: -40 баллов лидеру."],
+["g","raid","2.4","Сколько рейдов можно провести на одну фракцию в сутки?",["1", "2", "3", "Не ограничено"],"П. 2.4: не более 1 рейда на одну фракцию в сутки. После рейда нельзя собирать улики на фракцию до рестарта (07:00 МСК)."],
+["g","raid","2.4 (прим.)","До какого момента после рейда нельзя собирать улики на эту фракцию?",["До рестарта (07:00 МСК)", "24 часа", "3 суток", "До конца текущей недели"],"Примечание к п. 2.4: после рейда запрещено собирать улики на фракцию до рестарта сервера (07:00 по МСК)."],
+["g","raid","2.5","Наказание за присвоение имущества, изъятого при рейде?",["Блокировка от 31 дня и обнуление", "-40 баллов лидеру", "Warn и деморган 60 минут", "Деморган 120 мин"],"П. 2.5: присваивать изъятое запрещено — это слив склада. Изымать нелегальное снаряжение тоже нельзя. Наказание: блокировка от 31 дня, обнуление."],
+["g","raid","2.6","Когда рейд считается неудачным?",["Не изъято нелегальное снаряжение", "Погиб хотя бы один сотрудник", "Рейд длился больше часа с начала", "Лидер фракции не арестован"],"П. 2.6: рейд неудачный, если со склада криминальной фракции не изъято нелегальное снаряжение."],
+["gmh","raid","2.7","При каком счётчике успешных рейдов госфракция может написать дело на рейд с раскрытием лидера?",["2", "3", "1", "5"],"П. 2.7: когда счётчик успешных рейдов одной госфракции на одну криминальную фракцию ≥ 2, доступно дело на рейд с раскрытием лидера для ареста (снятия). На Blaine (переопределение 2.7) такое дело пишут агенты FIB."],
+["gmh","raid","2.8","В скольких разных уликах должно фигурировать имя лидера для его снятия через рейд?",["В 3","В 2","В 5","В 1"],"П. 2.8: имя лидера, добытое IC, должно фигурировать в 3 разных уликах. Раскрыть его могут только приближённые (8+ ранг в бандах, 9+ в мафиях). Исключение — лидер раскрыл себя сам."],
+["m","raid","2.8 (прим.)","С какого ранга участник мафии может раскрыть имя лидера (для улик)?",["9+","8+","5+","7+"],"Примечание к п. 2.8: раскрыть имя лидера могут только приближённые лица — 8+ ранг в бандах, 9+ ранг в мафиях."],
+["h","raid","2.8 (прим.)","С какого ранга участник банды может раскрыть имя лидера (для улик)?",["8+","9+","5+","10"],"Примечание к п. 2.8: раскрыть имя лидера могут только приближённые — 8+ ранг в бандах, 9+ в мафиях."],
+["gmh","raid","2.9","Что происходит, если на фракцию проводят 3-й рейд, а улик на лидера в деле нет?",["Авто и цвет фракции в ориентировку на 3 дня", "Лидер фракции автоматически снимается с поста", "Фракцию замораживают на 3 дня", "Ничего не происходит"],"П. 2.9: при 3-м рейде без улик на лидера фракционные автомобили и фракционный цвет попадают в ориентировку во все госструктуры на 3 дня."],
+["gmh","raid","2.10","Через сколько после успешного рейда та же госфракция может провести следующий рейд на эту фракцию?",["5 суток; после неудачного — 3", "3 суток; после неудачного — 1", "24 часа в обоих случаях", "7 дней; после неудачного — 5"],"П. 2.10: после успешного рейда — не ранее чем через 5 суток (120 ч), после неудачного — не ранее чем через 3 суток (72 ч)."],
+["gmh", "blg", "2.11 (Blaine)", "Кто на Blaine может сообщить криминалу о предстоящем рейде?", ["Сотрудник CID, причастный к делу", "Любой сотрудник FIB", "Только лидер госфракции", "Никто, это запрещено"], "2.11 (переопределение Blaine): сливать информацию о рейде/расследовании разрешено, но только сотруднику криминально-следственного отдела, причастному к делу (автор, внедрённый агент, одобривший глава отдела), и только факт и время. Получатель обязан иметь полную видеозапись. (В общих правилах слив запрещён — warn + деморган 120.)"],
+["mh","raid","3.1","Наказание за то, что фракция увезла транспорт перед рейдом, чтобы сохранить содержимое?",["Деморган 120–180 мин и -40 баллов", "-10 баллов лидеру", "Ничего, это разрешено правилами", "Устный выговор лидеру"],"П. 3.1: запрещено увозить фракционный транспорт перед рейдом — деморган 120–180 мин и -40 баллов лидеру."],
+["mh","raid","3.2","Кто может помогать отбивать рейд?",["Только союзные банды и мафии", "Любые криминальные фракции", "Никто, только сама фракция", "Только семьи и их официальные союзники"],"П. 3.2: помощь в отбитии рейда — только союзные банды и мафии. Обязательна видеофиксация запроса помощи, союз оформлен минимум за 24 часа. Наказание: деморган 60–180 / warn / -20 баллов."],
+["mh","raid","3.2 (прим.)","За сколько до рейда должен быть оформлен союз, чтобы союзник мог помогать в отбитии?",["24 часа", "1 час", "3 суток", "7 дней"],"Примечание к п. 3.2: союз должен быть оформлен минимум за 24 часа до рейда."],
+["mh","raid","3.3","Кто отвечает за использование фракцией MG-информации о рейде?",["Лидер — напрямую","Только нарушитель","Заместитель","Никто"],"П. 3.3: лидер несёт прямую ответственность за использование фракцией любой MG-информации о рейде."],
+// ================= ДОПРОСЫ =================
+["g","dop","1.1","Сколько сотрудников участвует в официальном допросе и сколько может быть в комнате?",["3–8 сотрудников, в комнате не более 3", "2–5, в комнате не более 2", "До 10, в комнате до 5", "1–3 сотрудника, в комнате только 1"],"П. 1.1: сотрудников для допроса — от 3 до 8. В комнате с подозреваемым не более 3."],
+["g","dop","1.2","Максимум вопросов на официальном допросе и максимальная длительность?",["10 вопросов, 30 минут", "5 вопросов, 15 минут", "15 вопросов, 60 минут", "3 вопроса, 10 минут"],"П. 1.2: максимум 10 вопросов; допрос/беседа не дольше 30 минут."],
+["gmh","dop","1.3","Что происходит, если подозреваемый отказывается отыгрывать РП на допросе (а сотрудники правила не нарушали)?",["Освободить; ему наказание, лидеру выговор", "Продолжить допрос с применением силы до ответа", "Посадить его в КПЗ на 60 минут", "Ничего, допрос просто продолжается"],"П. 1.3: его немедленно освобождают, он получает более строгое наказание за уход от РП. Если он в криминальной фракции — лидеру объявляется выговор."],
+["g","dop","1.5","Что делать, если подозреваемый оказался в нокауте?",["Немедленно освободить","Реанимировать и продолжить","Дождаться EMS","Отвезти в КПЗ"],"П. 1.5: если подозреваемый оказался в нокауте, его нужно немедленно освободить."],
+["g","dop","1.6","Наказание за угрозы насилием/действиями сексуального характера на официальном допросе?",["Деморган 60–120 мин или варн", "Устный выговор", "Бан на 3 дня", "-10 баллов лидеру его фракции"],"П. 1.6: запрещено угрожать насилием и действиями сексуального характера — деморган 60–120 мин или варн."],
+["g","dop","1.8","Можно ли задавать вопросы в /do на официальном допросе?",["Нет", "Да", "Только уточняющие", "Только о здоровье"],"П. 1.8: задавать вопросы в /do запрещено — деморган 60–120 мин или варн. (На допросе с пристрастием исключение — вопрос о здоровье, п. 2.4.)"],
+["g","dop","1.7.1","Когда разрешены уточняющие вопросы на допросе?",["Если ответ неконкретный", "Всегда", "Никогда", "Только после 10-го основного вопроса"],"П. 1.7: ответы должны быть конкретными. 1.7.1: уточняющие вопросы — только если ответ неконкретный или нужны детали."],
+["g","dop","2.1","Кто может проводить допрос с пристрастием (с насилием)?",["Только FIB из отдела CID", "Любой сотрудник FIB", "Сотрудники LSPD и FIB совместно", "Военная полиция армии"],"П. 2.1: организовывать/участвовать в допросе с пристрастием могут только сотрудники FIB из отдела CID, со строжайшей секретностью. Нужны весомые основания (2.1.1)."],
+["g","dop","2.1 (прим.)","С какого момента начинается допрос с пристрастием?",["Когда объявлено число вопросов", "Когда подозреваемого привезли в комнату", "После первого удара", "После снятия маски"],"Примечание к п. 2.1: допрос с пристрастием начинается, когда сотрудник объявляет количество вопросов. Увечья отыгрываются только в текстовом чате."],
+["g","dop","2.2","Что обязаны носить все участники допроса с пристрастием?",["Маску","Форму FIB","Бронежилет","Перчатки"],"П. 2.2: 3–8 сотрудников, в комнате не более 3; все участники обязаны быть в маске."],
+["g","dop","2.7","Как должен начинаться каждый вопрос на допросе с пристрастием?",["«Вопрос первый...»", "«Внимание, вопрос»", "С команды /do", "С команды /me"],"П. 2.7: каждый вопрос начинается с «Вопрос первый...», «Вопрос второй...». В одном вопросе — только одна ситуация; повторять вопросы запрещено."],
+["g","dop","2.8","Что из этого разрешено на допросе с пристрастием?",["Запугивание и применение силы", "Отрезать пальцы", "Стричь налысо", "Заставлять петь песни и читать стихи"],"П. 2.8: запрещено отрезать части тела, стричь налысо, сексуальный подтекст, оскорбление веры, заставлять петь/читать стихи; доводить до болевого порога. Наказание: деморган от 120 мин или варн."],
+["g","dop","2.10","Максимальная длительность допроса с насильственными действиями?",["60 минут","30 минут","90 минут","120 минут"],"П. 2.10: допрос с насильственными действиями не может длиться более 60 минут."],
+["g","dop","2.11–2.12","Что обязаны сделать сотрудники после ликвидации допрашиваемого?",["По РП избавиться от тела","Вызвать EMS","Отвезти в морг через функционал","Ничего"],"П. 2.11: ликвидация — убийство с добиванием, человек забывает допрос. П. 2.12: после ликвидации нужно по РП избавиться от тела, иначе — наказание за уход от РП."],
+["g","dop","2.13","Сколько человек можно одновременно привезти на допрос с пристрастием?",["Одного","Двух","До трёх","Сколько угодно"],"П. 2.13: запрещено увозить, привозить или допрашивать более одного человека."],
+["gmh","dop","3.1","На сколько вопросов допрашиваемый обязан правдиво ответить на допросе с насилием?",["На 3", "На все 10", "На 1", "Ни на один"],"П. 3.1: допрашиваемый обязан правдиво ответить на 3 вопроса, дублируя ответ в /do. Вопросы на установление личности в счётчик не входят, но отвечать на них тоже правдиво."],
+["mh","dop","3.3","Что может сделать допрашиваемый, если сотрудники нарушают правила допроса?",["Отказаться от РП без наказания", "Только подать жалобу после", "Обязан продолжать до конца допроса", "Убить сотрудников"],"П. 3.3: если сотрудники нарушают правила допроса, игрок может отказаться от РП и не получает наказания."],
+["mh","dop","3.4","Наказание за использование MG / нахождение в Discord-канале с трансляцией экрана во время допроса?",["Деморган 90–180 мин", "Warn", "-20 баллов лидеру", "Устный выговор лидеру фракции"],"П. 3.4: запрещено использовать MG, находиться коллективно в Discord с трансляцией экрана, подсказывать допрашиваемому — деморган 90–180 мин."],
+// ================= СНЯТИЕ ЛИДЕРОВ ГОС. СТРУКТУР =================
+["g","snyat","1.1","Сколько дней неприкосновенности получает новый лидер госфракции?",["7 дней","3 дня","14 дней","31 день"],"П. 1.1: лидер госфракции получает неприкосновенность на семь дней с дня назначения."],
+["g","snyat","1.2","Что нужно для снятия лидера госфракции?",["Уголовное дело/иск, суд и одобрение ГС/ГА", "Голосование всего состава этой фракции", "Указ губернатора об отставке", "3 жалобы на форуме за неделю"],"П. 1.2: снятие — при уголовном деле или иске в прокуратуру/суд; нужны грубые нарушения законодательства, судебное заседание и одобрение Главного следящего за госфракциями или Главного администратора."],
+["g","snyat","1.3","Что может стать поводом для референдума о смене губернатора?",["Вотум 4 лидеров госфракций или митинг крайма", "Жалоба одного лидера госфракции губернатору", "Падение казны штата ниже нуля", "Решение Верховного суда штата"],"П. 1.3: повод — вотум недоверия от четырёх лидеров госфракций или мирный митинг с лидерами и членами всех криминальных фракций. Голосование — в Мэрии Лос-Сантоса."],
+["g","snyat","1.4","Кто исполняет обязанности губернатора после его снятия референдумом?",["Вице-губернатор","Председатель суда","Директор FIB","Прокурор"],"П. 1.4: обязанности временно исполняет действующий вице-губернатор до выборов."],
+["g","snyat","1.6","Через сколько возможна повторная попытка смены власти после неудачного переворота?",["Через 10 дней","Через 3 дня","Через 31 день","Через 7 дней"],"П. 1.6: при неудаче повторная попытка — только через 10 дней; губернатор вправе наложить санкции, суд может арестовать и снять зачинщика."],
+["g","snyat","1.3 (прим.)","Где проходит голосование референдума о смене власти?",["В Мэрии Лос-Сантоса", "В здании суда", "В здании Верховного суда", "На Fort Zancudo"],"Примечание к п. 1.3: голосование проводится в Мэрии Лос-Сантоса — бюллетень «За смену власти» или «Против смены власти»."],
+// ================= WIKI: фракции =================
+["g","army","Wiki","Где базируется National Guard (армия, SANG)?",["Fort Zancudo", "Downtown", "Sandy Shores", "Paleto Bay"],"National Guard — Fort Zancudo, Blaine County. Задачи: защита целостности штата, снабжение госструктур вооружением, контроль стратегических объектов."],
+["g","army","Wiki","Сколько рангов в National Guard и какой высший?",["16, Генерал Армии", "11, Директор", "10, Генерал", "15, Маршал армии"],"В армии 16 рангов: от Рекрута до Генерала Армии (Генерал-Майор, Генерал-Лейтенант, Генерал Армии — три высших)."],
+["g","army","Wiki","Что из этого — задача National Guard?",["Снабжение госструктур оружием", "Выдача лицензий", "Расследование тяжких преступлений", "Эвакуация транспорта"],"National Guard защищает территориальную целостность штата, поддерживает боеспособность госструктур и снабжает их вооружением, контролирует стратегические объекты."],
+["g","fib","Wiki","Где базируется FIB?",["Downtown", "Fort Zancudo", "Vinewood Hills", "Mission Row"],"FIB — Downtown, Los Santos. Федеральная следственная фракция: тяжкие преступления, оргпреступность, терроризм, разведка, координация силовиков."],
+["g","fib","Wiki","Сколько рангов в FIB и какой высший?",["11, Директор","16, Генерал","10, Шеф","12, Комиссар"],"В FIB 11 рангов: Стажёр → … → Заместитель директора (10) → Директор (11)."],
+["g","fib","Wiki","Что из этого — правило службы в FIB по wiki?",["Скрывают личность на службе", "Всегда носят форму с жетоном", "Все операции публичны", "Обязаны называть ранг"],"По wiki: агенты FIB работают под прикрытием и скрывают личность на службе, большинство операций не разглашаются."],
+["m","wiki","Wiki","Сколько мафий на проекте?",["5","4","3","6"],"Мафий 5: Русская (Richman), Итальянская/LCN (Tongva Hills), Армянская (Vinewood Hills), Мексиканская (Vinewood Hills), Японская/Якудза (Rockford Hills)."],
+["m","wiki","Wiki","Где базируется Русская мафия?",["Richman","Tongva Hills","Rockford Hills","Davis"],"Русская мафия — Richman, Los Santos."],
+["m","wiki","Wiki","Где базируется Итальянская мафия (LCN)?",["Tongva Hills", "Richman", "Vinewood Hills", "Rockford Hills"],"Итальянская мафия (LCN) — Tongva Hills, Blaine County."],
+["m","wiki","Wiki","Где базируется Японская мафия (Якудза)?",["Rockford Hills","Vinewood Hills","Richman","Tongva Hills"],"Японская мафия — Rockford Hills, Los Santos."],
+["m","wiki","Wiki","Какие две мафии базируются в Vinewood Hills?",["Армянская и Мексиканская", "Русская и Итальянская", "Японская и Армянская", "Мексиканская и Русская мафии"],"Армянская и Мексиканская мафии — Vinewood Hills, Los Santos."],
+["h","wiki","Wiki","Где базируются все 5 банд?",["Davis, Los Santos","Sandy Shores","Vespucci","Grove Street и Paleto"],"Все уличные группировки (The Families, Ballas, Marabunta Grande, Vagos, Bloods) базируются в Davis, Los Santos."],
+["h","wiki","Wiki","Какая из этих группировок НЕ является бандой проекта?",["Lost MC","Marabunta Grande","Bloods Street Gang","Los Santos Vagos"],"Банды проекта: The Families, East Side Ballas, Marabunta Grande, Los Santos Vagos, Bloods Street Gang."],
+["h","fam","Wiki","Какой цвет у The Families?",["Зелёный","Фиолетовый","Жёлтый","Красный"],"The Families — зелёный. (Ballas — фиолетовый, Vagos — жёлтый, Bloods — красный.)"],
+["h","fam","Wiki","Сколько рангов в банде The Families?",["10","8","11","16"],"В The Families 10 рангов: Youngsta → … → Deputy Pac (9) → Strawberry Pac (10, лидер)."],
+["h","fam","Wiki","Как начать войну за территорию (капт)?",["Меню «М» → «Забить капт»", "Через /capture", "Написать на форуме", "Через заявку следящему администратору"],"По wiki: войну за территорию запускают через меню «М», пункт «Забить капт» (квадрат на карте)."],
+// ===== ОБЩИЕ ПРАВИЛА МАФИЙ =====
+["m","mafia","1.1","В какой цвет одевается Армянская мафия?",["Чёрный","Белый","Серый","Красный верх, белый низ"],"П. 1.1: член мафии при любой криминальной/фракционной деятельности одет в цвета мафии минимум на 70% (торс и ноги). RM — белый, MM — зелёный верх и чёрный низ, AM — чёрный, LCN — серый, Якудза — красный верх и белый низ."],
+["m","mafia","1.1","В какой цвет одевается Русская мафия?",["Белый","Чёрный","Серый","Зелёный верх, чёрный низ"],"П. 1.1: RM — белый, MM — зелёный верх/чёрный низ, AM — чёрный, LCN — серый, Якудза — красный верх/белый низ."],
+["m","mafia","1.1","В какой цвет одевается Мексиканская мафия?",["Зелёный верх, чёрный низ","Красный верх, белый низ","Чёрный верх, зелёный низ","Серый"],"П. 1.1: Мексиканская мафия — зелёный верх, чёрный низ."],
+["m","mafia","1.1","В какой цвет одевается Итальянская мафия (LCN)?",["Серый","Белый","Чёрный","Бордовый"],"П. 1.1: Итальянская мафия — серый цвет."],
+["m","mafia","1.1","В какой цвет одевается Японская мафия?",["Красный верх, белый низ","Белый верх, красный низ","Чёрный","Зелёный верх, чёрный низ"],"П. 1.1: Японская мафия — красный верх, белый низ."],
+["mh","mafia","1.1","Какая часть одежды должна быть в цветах фракции при криминальной деятельности?",["Минимум 70% (торс и ноги)","Минимум 50% любой одежды","Только головной убор и маска","100% всей одежды"],"П. 1.1 (мафии) / 1.1 (банды): минимум 70% от всей одежды; учитываются только элементы торса и ног."],
+["m","mafia","1.2","До какого ранга могут понизить члена мафии за неподходящий ник или внешность?",["До 4 ранга","До 1 ранга","До 3 ранга","До 5 ранга"],"П. 1.2: несоответствующие внешность/ник — понижение до 4 ранга / исключение / деморган 10–30 мин / warn / -10 баллов лидеру при массовых. Исключение: на 1–4 ранг можно брать людей с любым RP-ником и внешностью, если они не участвуют в криминале. Преступная деятельность — только с 5 ранга."],
+["m","mafia","1.2 (искл.)","Кого лидер мафии может брать на 1–4 ранг с любым RP-ником и внешностью?",["Тех, кто не участвует в криминале","Только родственников членов мафии","Только игроков до 5 уровня","Никого, правило без исключений"],"Исключение к п. 1.2: лидер мафии может брать на 1–4 ранг людей с любыми RP-никами и внешностью, если они не участвуют в криминальной жизни мафии."],
+["mh","mafia","1.4","Сколько максимум можно брать за вступление или увольнение из крайм-фракции?",["3 000$","5 000$","10 000$","1 000$"],"П. 1.4 (мафии) / 1.5 (банды): за вступление/увольнение — не более 3 000$, за очередное повышение — не более 5 000$. Деньги кладутся на счёт фракции."],
+["mh","mafia","1.4 (прим.)","Сколько максимум можно брать за очередное повышение в крайм-фракции?",["5 000$","3 000$","10 000$","2 500$"],"Примечание к п. 1.4: за повышение — не более 5 000$; все деньги за набор/увольнение/повышение кладутся на счёт фракции."],
+["mh","mafia","1.5","Когда состав может свергнуть лидера крайм-фракции?",["При IC-причине, одобренной главным следящим", "По голосованию 2/3 старшего состава фракции", "Если лидер не в сети 3 дня", "Никогда, свергнуть нельзя"],"П. 1.5 (мафии) / 1.4 (банды): состав может свергнуть лидера при IC-причине, одобренной главным следящим; нужны доказательства."],
+["m","mafia","1.7","Когда мафия может байтить титульный район банды?",["При IC-ситуации с лидером союзной банды", "В любое время по решению лидера мафии", "Только во время капта", "Только в RP-день мафии"],"П. 1.7: мафиям запрещён байт титульного района банды без полноценной IC-ситуации с участием лидера союзной банды; эта банда должна быть враждебна союзной."],
+["m","mafia","1.8","Что нельзя проводить мафии в свой RP-день?",["Ежедневные PVP-события и бизвары", "Похищения и ограбления граждан", "RP-стрелы", "Захват госфракций"],"П. 1.8: во время RP-дня можно все крайм-действия, кроме OOC — ежедневных PVP-событий и бизваров."],
+["h","band","1.7","Что нельзя проводить банде в свой RP-день?",["Ежедневные PVP-события и капты", "Похищения и ограбления", "RP-стрелы", "Проезд мимо по вражеской банде"],"П. 1.7 (банды): в RP-день можно все крайм-действия, кроме OOC — ежедневных PVP-событий и каптов."],
+["mh","mafia","2.2","По кому можно открыть огонь без предупреждения на территории своей фракции?",["По врагам и сотрудникам LSPD/FIB/ARMY/LSSD", "По любым гражданским", "Только по членам вражеских банд", "Ни по кому без предварительного IC-диалога"],"П. 2.2 (мафии) / 2.3 (банды): разрешено открывать огонь без предупреждения по вражеской банде/мафии и сотрудникам LSPD/FIB/ARMY/LSSD на вашей территории. Остальных сначала прогоняют RP-путём."],
+["mh","mafia","2.3","Наказание за продажу оружия/наркотиков на титульном районе другой фракции?",["Деморган 60–120 минут", "Warn", "-20 баллов лидеру", "Бан на 3 дня и -10 баллов"],"П. 2.3 (мафии): любая коммерческая деятельность на чужом титульном районе — деморган 60–120 мин (у банд, п. 2.4 — от 60 мин)."],
+["mh","mafia","2.5","Сколько длится ответный пуш, если по вам открыли огонь с чужого титульного района?",["15 минут","10 минут","30 минут","5 минут"],"П. 2.5 (мафии) / 2.7 (банды): на 15 минут разрешено убивать членов этой фракции на их титульном, находиться там и похищать. Нужна видеофиксация открытия огня."],
+["mh","mafia","2.5 (прим.)","Когда запрещено пушить титульный район из-за капта/бизвара?",["За 20 мин до и 3 мин после начала", "За 10 мин до начала", "За 60 мин до и 10 мин после начала", "Ограничений нет"],"Примечание к п. 2.5: запрещено пушить титульный район за 20 минут до и в течение 3 минут после начала капта/бизвара."],
+// RP-стрелы
+["mh","mafia","3.3","Сколько RP-стрел может забить одна фракция за неделю?",["Не более 2","Не более 1","Не более 3","Не ограничено"],"П. 3.3: не более 2 RP-стрел за неделю — иначе -40 баллов лидеру. Повторный забив той же фракции — через 24 часа."],
+["mh","mafia","3.3 (прим.)","Через сколько можно повторно забить RP-стрелу той же фракции?",["Через 24 часа","Через 12 часов","Через 3 суток","Через неделю"],"Примечание к п. 3.3: повторный забив этой же фракции можно совершить через 24 часа."],
+["mh","mafia","3.8","В какое время разрешено забивать RP-стрелы?",["С 12:00 до 22:20","С 10:00 до 02:00","С 13:00 до 23:00","С 14:00 до 20:00"],"П. 3.8: забивать RP-стрелы с 12:00 до 22:20 МСК (-20 баллов лидеру). В дни ВЗХ нельзя с 18:00 до 20:00. Конец диапазона — не позже 23:59."],
+["mh","mafia","3.8 (прим.)","В какое время нельзя забивать RP-стрелы в дни ВЗХ?",["С 18:00 до 20:00","С 19:00 до 19:30","С 17:00 до 21:00","Весь день"],"Примечание к п. 3.8: в дни проведения ВЗХ запрещено забивать RP-стрелы с 18:00 до 20:00."],
+["mh","mafia","3.7","Где проводятся RP-стрелы?",["В безлюдном месте за городом", "Только на титульном районе защиты", "В гетто", "В любом месте города"],"П. 3.7: место RP-стрелы — любое безлюдное место за городом, например заброшенный аэропорт."],
+["mh","mafia","3.4","Какой статус дипломатии будет у сторон после RP-стрелы с союзниками?",["Война","Нейтралитет","Союз","Не меняется"],"П. 3.4: помощь союзников разрешена обеим сторонам; после стрелы у противоположных сторон статус — война."],
+["mh","mafia","4.1","В каком составе нужно приехать к титульному району, чтобы забить RP-стрелу?",["От 4 человек","От 2 человек","От 10 человек","Только лидер лично"],"П. 4.1: забивающая сторона приезжает к титульному району от 4 человек, выставляет условия и ведёт обязательный IC-диалог (с видеозаписью)."],
+["mh","mafia","4.1 (прим.)","Какие ограничения у условий RP-стрелы?",["Диапазон 60–90 минут, не более 40 человек", "Диапазон 30 минут, не более 20 человек", "Диапазон до 3 часов, не более 50 человек на сторону", "Любые условия без ограничений"],"Примечание к п. 4.1: условия — место, временной диапазон не менее 60 и не более 90 минут, количество людей не более 40, калибр оружия."],
+["mh","mafia","4.1.1","Каким минимальным может быть итоговое количество людей на RP-стреле?",["15","10","4","20"],"П. 4.1.1: сторона защиты выбирает время в диапазоне и итоговое количество людей — не больше заявленного и не меньше 15."],
+["mh","mafia","4.1.1 (прим.)","За сколько сторона защиты должна дать ответ на забив RP-стрелы?",["10 минут после интервала", "30 минут после забива стрелы", "1 час после забива", "До конца дня"],"Примечание к п. 4.1.1: окончательный ответ — в течение 10 минут после выставленного интервала, иначе это считается отказом."],
+["mh","mafia","4.2","Можно ли забить RP-стрелу на следующий день?",["Нет — -10 баллов лидеру","Да, на любой день недели","Да, но только на завтра","Да, с одобрения следящего"],"П. 4.2: забив и RP-стрела проводятся в один день; забивать на следующие дни нельзя (-10 баллов лидеру)."],
+["mh","mafia","4.3","Что можно сделать после первого отказа от RP-стрелы?",["Похитить того, кто заявил отказ","Пушить титульный район 15 минут","Забрать 500 материалов со склада","Ничего, отказ ничего не даёт"],"П. 4.3: при отказе можно похитить человека, предъявившего отказ, вне зависимости от территории. При повторном отказе — 15 минут пуша титульного и один предмет со склада."],
+["mh","mafia","4.3","Что НЕЛЬЗЯ забрать со склада после повторного отказа от RP-стрелы?",["100 бронежилетов","500 материалов","50 000$","3 000 патронов 7.62"],"П. 4.3: при повторном отказе можно взять один предмет на выбор: 500 материалов, 50 000$, 100 аптечек или 3 000 патронов 7.62 — с видео минимум 10 отыгровок /me /do."],
+["mh","mafia","4.3 (важно)","Сколько минимум отыгровок нужно при выносе предмета со склада после отказа от стрелы?",["10 /me и /do","3 /me","5 /do","Отыгровки не нужны"],"П. 4.3: обязательна видеофиксация, как по RP складываете предмет в матовозку — минимум 10 отыгровок /me /do на складе."],
+["mh","mafia","4.4","Когда запрещено похищать и пушить титульный район перед ВЗХ и каптом?",["За 45 мин до ВЗХ и 20 мин до капта", "За 30 мин до ВЗХ и капта", "За 60 мин до ВЗХ и 10 мин до капта", "За 15 мин до любого события"],"П. 4.4: запрещено похищать/пушить титульный район за 45 минут до ВЗХ и за 20 минут до капта/бизвара."],
+["mh","mafia","4.1 (прим.)","В течение какого времени можно пушить, если соперник нарушил условия RP-стрелы?",["30 минут после окончания стрелы", "15 минут после окончания", "1 час после окончания стрелы", "До конца дня"],"Примечание к п. 4.1: при нарушении условий другой стороной разрешён пуш титульного района не позднее 30 минут после фактического окончания стрелы (нужны видеодоказательства)."],
+// ===== ОБЩИЕ ПРАВИЛА БАНД =====
+["h","band","2.1","Чем приравнивается заход чужака на титульный район банды (череп)?",["К PG","К DM","К RK","Ни к чему"],"П. 2.1: титульный район банды по RP — густонаселённое преступниками место; заход игрока не из банды приравнивается к PG."],
+["h","band","2.5 (искл.)","Кто может находиться на титульном районе чужой банды?",["Союзники, сделки и проезд мимо", "Только сотрудники EMS", "Любые игроки днём", "Никто ни при каких условиях вообще"],"П. 2.5: нахождение на чужом титульном районе — деморган 60–120 / -10…-20 баллов. Исключения: проезд мимо, союзная банда/мафия, совершение сделок."],
+["h","band","2.6","Сколько территорий может отдать похищенный лидер банды за свой срок?",["Одну","Две","Три","Все, что попросят"],"П. 2.6: разрешено похищать лидера вражеской банды ради выкупа за территорию; лидер может отдать только одну территорию за срок."],
+["h","band","1.6","Когда банда может байтить титульный район мафии?",["При IC-ситуации с лидером союзной мафии", "Во время капта", "В любое время по решению лидера банды", "В RP-день банды"],"П. 1.6: бандам запрещён байт титульного района мафии без полноценной IC-ситуации с участием лидера союзной мафии."],
+// Проезд мимо
+["h","band","5.1 / 5.11","Кто и где может устраивать проезд мимо?",["Только банды и только в Ghetto", "Банды и мафии в любом районе города", "Любые крайм-фракции в Ghetto", "Только мафии за городом"],"П. 5.1: в проезде мимо участвуют только банды. П. 5.11: только в Ghetto — мафиям и госорганизациям запрещено (-40 баллов лидеру)."],
+["h","band","5.3","Как часто можно устраивать проезд мимо на одну и ту же фракцию?",["Не более 1 раза в сутки", "Не более 2 раз в сутки на фракцию", "1 раз в неделю", "Без ограничений"],"П. 5.3: проездов мимо можно сколько угодно, но не более одного раза в сутки на одну фракцию (-20 баллов лидеру)."],
+["h","band","5.4","Сколько автомобилей может участвовать в проезде мимо?",["От 2 до 4","От 1 до 3","От 3 до 6","Не ограничено"],"П. 5.4: минимум 2, максимум 4 авто (-20 баллов лидеру)."],
+["h","band","5.5","Сколько участников может быть в проезде мимо?",["От 4 до 12","От 2 до 8","От 6 до 20","От 4 до 40"],"П. 5.5: минимум 4, максимум 12 участников. П. 5.6: в каждом авто минимум 2 человека."],
+["h","band","5.6","Сколько участников минимум должно быть в одном авто при проезде мимо?",["2","1","3","4"],"П. 5.6: в одном авто должно быть как минимум 2 участника (-20 баллов лидеру)."],
+["h","band","5.7","Кто обязательно должен участвовать в проезде мимо?",["Лидер или его заместитель", "Только лидер лично", "Минимум 3 старших ранга банды", "Кто угодно из банды"],"П. 5.7: обязательно участвует лидер фракции или его заместители (-20 баллов лидеру)."],
+["h","band","5.8","Какая максимальная скорость при проезде мимо?",["30 км/ч","50 км/ч","20 км/ч","Ограничений нет"],"П. 5.8: все участники обязаны не превышать 30 км/ч."],
+["h","band","5.12 / 5.19","На кого можно устроить проезд мимо?",["На врагов, а на нейтралов — ради объявления войны", "На любую банду в гетто без исключений", "На союзников и нейтралов", "Только на мафии"],"П. 5.12: на союзные и нейтральные банды нельзя (-40 баллов). П. 5.19: на нейтральную банду можно, если цель — объявить войну."],
+["h","band","5.13","Можно ли проводить проезд мимо совместно с другой бандой?",["Нет — -40 баллов лидеру","Да, с одним союзником","Да, если лидеры договорились","Да, но не больше 4 машин"],"П. 5.13: проезд мимо совместно с другой бандой запрещён (-40 баллов лидеру)."],
+["h","band","5.15–5.16","Что запрещено во время проезда мимо?",["Останавливаться и делать больше 1 круга", "Стрелять из машины", "Ехать колонной", "Использовать только фракционный транспорт"],"П. 5.15: нельзя останавливаться, выходить, съезжать с дороги. П. 5.16: нельзя делать более 1 круга у главной вражеской территории. Деморган 60–120 / -20 баллов при массовых."],
+["h","band","5.17","За сколько до капта запрещено устраивать проезд мимо?",["За 25 минут","За 10 минут","За 45 минут","За 60 минут"],"П. 5.17: запрещено устраивать проезд мимо за 25 минут до капта (-20 баллов лидеру)."],
+["h","band","5.18","Кто обязан вести видеозапись проезда мимо?",["Водители","Только лидер","Один любой участник","Не обязательно"],"П. 5.18: водители, участвующие в проезде мимо, обязаны вести видеозапись (-20 баллов лидеру)."],
+["h","band","5.14","Можно ли использовать аптечки и наркотики во время проезда мимо?",["Только в укрытии","Да, в любой момент","Только в машине","Нет, вообще нельзя"],"П. 5.14: запрещено использовать аптечки и наркотики вне укрытий — деморган 60–120 / -20 баллов при массовых."],
+// ===== ВОЙНА ЗА ГРАФФИТИ =====
+["h","graf","3 (прим.)","Кто участвует в войне за граффити?",["Только банды","Банды и мафии","Все крайм-фракции и семьи","Только мафии"],"П. 3: война за граффити — каждые 2 часа до PayDay, круглосуточно; принимать участие могут только банды. П. 5: мафиям запрещено вмешиваться."],
+["h","graf","3","Как часто проходит война за граффити?",["Каждые 2 часа круглосуточно","Раз в день в 19:00","Каждый час с 12:00 до 00:00","По выходным"],"П. 3: война за граффити длится до функционального PayDay и проходит круглосуточно каждые 2 часа (08:00–~08:59, 10:00–~10:59 и т.д.)."],
+["h","graf","4","Кого можно убить без IC-причины во время войны за граффити?",["Члена другой банды (не в ЗЗ и не на титульном)", "Любого игрока в гетто, даже гражданского", "Только участника с баллончиком", "Никого"],"П. 4: во время войны за граффити можно без IC-причины убить игрока другой банды. Исключения — зелёные зоны и титульные районы."],
+["h","graf","1","Наказание за IC-союз на войне за граффити?",["-20 баллов","-10 баллов","Деморган 60 минут","Разрешено"],"П. 1: любые IC-союзы запрещены — -20 баллов. П. 2: все во фракционной одежде (деморган 30–60 / -20 при массовых)."],
+["m","graf","5","Может ли мафия вмешиваться в перестрелки на войне за граффити?",["Нет, это запрещено","Да, на стороне союзника","Да, если стреляют по ней","Да, если граффити на её территории"],"П. 5: членам мафии запрещено вмешиваться в перестрелки во время войны за граффити."],
+// ===== ОПАСНЫЙ РАЙОН =====
+["gmh","opas","1.2","В какое время действует «Опасный район»?",["С 23:30 до 07:00","С 22:00 до 06:00","С 00:00 до 08:00","Круглосуточно"],"П. 1.2–1.3: опасный район действует каждый день с 23:30 до 07:00. П. 1.1: можно открывать огонь без IC-причины на всей отмеченной территории."],
+["mh","opas","1.9","Кого запрещено убивать в «Опасном районе»?",["Сотрудника EMS","Члена чужой банды","Сотрудника LSPD","Безработного гражданского"],"П. 1.9: нельзя убивать сотрудников EMS, водителей/пассажиров автобусов и такси (номер TAXI), пожарных, дальнобойщиков и механиков."],
+["mh","opas","1.8","Разрешены ли союзы между фракциями в «Опасном районе»?",["Нет — деморган 30–60 / -20 баллов", "Да, один союз", "Да, без ограничений", "Только между бандами, мафиям нельзя"],"П. 1.8: союзы между фракциями запрещены — деморган 30–60 мин / -20 баллов лидеру."],
+["mh","opas","1.12","Какие правила НЕ работают в «Опасном районе»?",["PG, RK и MG","SK и зелёные зоны","DM и добив","Все правила сервера"],"П. 1.12: не работают PG, RK, MG (кроме EMS). П. 1.11: SK и зелёные зоны нарушать нельзя. П. 1.10: добивать разрешено. П. 1.7: правило лутерства не работает."],
+["g","opas","1.13","Что запрещено госслужащим в «Опасном районе»?",["Нарушать DM и добивать","Заезжать в гетто","Носить оружие","Участвовать в перестрелках"],"П. 1.13: сотрудники госструктур придерживаются RP-модели и не могут нарушать правила DM и добив — деморган 30–120 мин."],
+// ===== AMMUNATION / ПОЕЗД =====
+["mh","ammo","1.1","Наказание за то, что фракция увезла грузовик Ammunation во время перестрелки?",["-20 баллов лидеру","-40 баллов фракции","Деморган 120 минут","Откат материалов"],"П. 1.1: запрещено увозить грузовик во время перестрелки — -20 баллов лидеру. Можно увозить, если по фургону/рядом не ведётся огонь."],
+["gmh","ammo","1.2","Кто может перехватывать фургон Ammunation?",["Силовики и мафия, крышующая бизнес", "Любая банда или мафия с видео", "Только LSPD и FIB", "Никто, только сопровождение"],"П. 1.2: перехват — только силовые структуры или мафия, крышующая бизнес. Перекрытие: 2 авто и 3 человека. Нарушение — деморган 60–120 / warn / -40 баллов."],
+["gmh","ammo","1.2 (прим.)","Что нужно, чтобы перекрыть движение фургона Ammunation?",["2 авто и 3 человека","1 авто и 2 человека","3 авто и 5 человек","4 авто и 8 человек"],"Примечание к п. 1.2: для перекрытия нужно 2 авто и 3 человека; водитель и сопровождение обязаны остановиться и дать отпор."],
+["mh","ammo","1.3","Что грозит фракции, вернувшейся на место ограбления Ammunation после первого ящика?",["-40 баллов фракции / откат материалов", "-10 баллов лидеру и устный выговор", "Деморган 60 минут", "Ничего, это разрешено"],"П. 1.3: запрещено возвращаться после того, как фракция взяла один ящик или фургон покинул место погрузки — -40 баллов / откат материалов."],
+["mh","ammo","1.6","Можно ли грабить или похищать водителя фургона Ammunation?",["Нет — деморган 120 / warn","Да, через функционал","Да, если он из госфракции","Только пассажиров"],"П. 1.6: запрещено грабить/похищать водителя или пассажиров фургона — деморган 120 минут / warn."],
+["gmh","ammo","1.8","Сколько нужно хранить видеозапись ограбления Ammunation?",["48 часов", "72 часа с момента ограбления", "24 часа", "7 дней"],"П. 1.8: видео минимум от одного участника каждой стороны, хранить не менее 48 часов; водитель фургона ведёт полную запись. Нет записи — -15 баллов лидеру."],
+["mh","ammo","1.9","Наказание за то, что фургон Ammunation утопили или взорвали?",["Деморган 120 / warn / -20 баллов", "-5 баллов лидеру", "Устный выговор", "Откат и -40 баллов лидеру фракции"],"П. 1.9: запрещено топить, разбивать, взрывать машины для перевозки ящиков — деморган 120 мин / warn / -20 баллов лидеру."],
+["g","ammo","2.1","Какая госфракция НЕ участвует в отбитии Ammunation?",["National Guard", "FIB (только CID)", "LSPD", "LSSD"],"П. 2.1: со стороны госструктур участвуют только FIB, LSPD, LSSD — деморган 30–90 / warn за нарушение."],
+["mh","ammo","3.2–3.3","Что запрещено бандам и мафиям при ограблении Ammunation?",["Союзы и ящики в личном авто", "Маски и фракционная одежда в гетто", "Матовозка для ящиков", "Видеозапись ограбления"],"П. 3.1: все в фракционной одежде и масках (даже в гетто). П. 3.2: союзы запрещены (-20). П. 3.3: ящики только в специализированную матовозку (-10 / деморган 120)."],
+["mh","ammo","3.4","Кто может нападать на банду, которая грабит Ammunation?",["Только мафия, крышующая магазин", "Любая враждебная этой банде фракция", "Любая мафия", "Никто"],"П. 3.4: нападать на банду, грабящую магазин, нельзя (-10 баллов). Исключения: банда сама открыла огонь по другим участникам (нужно видео), и мафия, крышующая этот магазин."],
+["h","ammo","3.5","Как часто одна банда может брать задание на ограбление Ammunation?",["Раз в 2 часа","Раз в 1 час","Раз в 15 минут","Раз в сутки"],"П. 3.5: задание с 12:00 до 00:00 (-20 баллов). Одна банда — не чаще раза в 2 часа; разные банды — не чаще раза в 15 минут."],
+["mh","ammo","3.5","В какое время можно взять задание на ограбление Ammunation?",["С 12:00 до 00:00","С 13:00 до 23:00","С 10:00 до 02:00","С 15:00 до 21:00"],"П. 3.5: взять и выполнить задание можно строго с 12:00 до 00:00; начатое до 00:00 можно продолжить."],
+["m","ammo","3.8","Сколько денег может потребовать мафия у банды, ограбившей её Ammunation?",["15 000$","50 000$","5 000$","100 000$"],"П. 3.7–3.8: мафия-крыша может проследить фургон до титульного банды и потребовать на выбор: 15 000$ / 200 косяков / 45 бронежилетов / 500 материалов."],
+["mh","ammo","3.9","Сколько максимум участников на RP-стреле после отказа банды выполнить требования мафии по Ammunation?",["20","40","15","10"],"П. 3.9: при отказе мафия может забить RP-стрелу: максимум 20 участников, IC-союзы запрещены. П. 3.10: при победе мафия забирает все материалы с ограбления."],
+["mh","ammo","3.12","Сколько максимум длится пуш титульного района банды по правилам Ammunation?",["10 минут","15 минут","30 минут","5 минут"],"П. 3.12: пуш — только после одобрения следящей; максимум 10 минут; нельзя с 18:00 до 20:00 МСК (-20 баллов)."],
+["mh","ammo","4.1–4.3","Что разрешено при нападении на поезд?",["IC-союзы","Вмешательство других фракций","Остановка у ВЗХ во время события","Нападение без машины"],"П. 4.1: IC-союзы разрешены. П. 4.2: нельзя останавливать поезд у ВЗХ во время события (деморган 120 / warn / -40). П. 4.3: вмешательство других крайм-фракций запрещено."],
+// ===== ПРАВИЛА ГОСФРАКЦИЙ =====
+["g","gosr","1.2","Когда сотрудник госструктуры обязан представиться гражданину?",["До окончания RP-ситуации", "Сразу при первой фразе диалога", "Только при задержании", "Только если попросят"],"П. 1.2: сотрудник при исполнении, вступающий в диалог, обязан представиться (удостоверение/жетон/нашивка) до окончания RP-ситуации — деморган 15–90 мин."],
+["g","gosr","1.5","Наказание за слив или продажу государственного оружия?",["Деморган 30–120 / блокировка 3–30 дней", "Warn и -10 баллов лидеру фракции", "Устный выговор", "Увольнение без наказания"],"П. 1.5: слив/продажа вооружения и предметов госфракции — деморган 30–120 / блокировка 3–30 дней. Хранить гос. оружие, аптечки, бронежилеты в личном авто/шкафу запрещено."],
+["g","gosr","1.10","Кому разрешено изымать боди-камеру у задержанного?",["Только FIB при силовом допросе", "Любому сотруднику силовых структур", "LSPD при обыске", "Никому"],"П. 1.10: изымать боди-камеру разрешено лишь FIB при силовом допросе; в иных случаях — деморган 120 / warn."],
+["g","gosr","1.12","На сколько рангов ниже восстанавливают в госфракции?",["На 2 ранга ниже","На 1 ранг ниже","На прежний ранг","Только на 1-й ранг"],"П. 1.12: восстановление — через руководство с условием -2 ранга; в течение 30 дней после увольнения; если проработал на должности >7 дней; не чаще раза в 15 дней. (С WARN/BAN — только на 1-й ранг, п. 8.1 правил лидеров.)"],
+["g","gosr","1.12 (прим.)","В течение какого срока после увольнения возможно восстановление в госфракции?",["30 дней","14 дней","7 дней","60 дней"],"Примечание к п. 1.12: восстановление возможно в течение 30 дней с момента увольнения по собственному желанию / дня блата (ограничение не действует, если лидер не менялся)."],
+["g","gosr","1.15 (искл.)","До какого ранга можно сразу повысить в National Guard игрока с военным билетом?",["До 5-го","До 3-го","До 7-го","До 10-го"],"Исключение к п. 1.15: при наличии военного билета игрок может быть сразу повышен до 5-го ранга в National Guard."],
+["g","gosr","2.5","Кто руководит госфракциями при спецоперациях и ЧП?",["FIB","Армия","LSPD","Правительство"],"П. 2.5: при спецоперациях/ЧП руководство берёт FIB, остальные обязаны подчиняться. Без старшего состава FIB — спецотряды LSPD/LSSD по юрисдикции."],
+["g","gosr","3.1","Какая фракция НЕ относится к силовым структурам?",["EMS","SASPA","USSS","ARMY"],"П. 3.1: силовые структуры — LSPD, LSSD, FIB, ARMY, SASPA, USSS."],
+["g","gosr","3.2","В каком случае силовик может остановить транспорт?",["Нарушение, ориентировка или проверка груза", "Любая плановая проверка документов водителя", "Подозрительный цвет машины", "В любое время по решению старшего"],"П. 3.2: останавливать ТС только при нарушении закона, ориентировке или проверке груза — деморган 30–120 / warn."],
+["g","gosr","3.3","За сколько до начала мероприятия (ВЗХ, вагонетка, флаги) запрещено задерживать его участников?",["За 15 минут","За 30 минут","За 5 минут","За 60 минут"],"П. 3.3: нельзя задерживать игрока, который едет/участвует в мероприятии, если до начала 15 минут, и во время мероприятия. Также — на территории EMS, Maze Bank Arena, после выхода из деморгана/КПЗ/ФТ. Деморган 60–180 / warn."],
+["g","gosr","3.4","Сколько силовик обязан хранить видео инцидента, после которого было задержание?",["72 часа","24 часа","48 часов","7 дней"],"П. 3.4: видеозапись каждого инцидента, за которым последовало задержание/розыск/увеличение срока, — трое суток (72 часа); предоставить по первому требованию."],
+["g","gosr","3.5","Можно ли силовику при исполнении ездить на личном транспорте?",["Нет, кроме детективов и спецподразделений", "Да, если он в форме и с жетоном", "Да, на любом", "Только старшему составу"],"П. 3.5: личный транспорт при исполнении запрещён — деморган 15–90 / warn. Исключения: детективы и агенты под прикрытием, одобренные спецподразделения."],
+["g","gosr","3.7","Когда разрешено сорвать маску с игрока?",["При задержании для опознания", "При любом диалоге с подозреваемым", "При проверке документов", "В любое время"],"П. 3.7: срывать маску — только в процессе задержания и с целью опознания для ареста; иначе деморган 120 / warn."],
+["g","gosr","3.9","С какого ранга в LSPD/LSSD/FIB нужен военный билет?",["Выше 5 ранга","С 1 ранга","Выше 8 ранга","Не нужен"],"П. 3.9: нельзя находиться в LSPD, LSSD, FIB на ранге выше 5 без военного билета — деморган 60–90 / warn; отвечает выдавший ранг."],
+["g","gosr","3.11","Сколько задержанных может конвоировать один сотрудник в патрульной машине?",["До двух","Одного","До трёх","До четырёх"],"П. 3.11: до двух задержанных; при массовых арестах колонной — 1 сотрудник и 3 задержанных в машине."],
+["g","gosr","3.12","Сколько пар наручников должно быть у силовика при исполнении?",["Две","Одна","Три","Не регламентировано"],"П. 3.12: сотрудники силовых структур при исполнении имеют при себе две пары наручников."],
+["g","gosr","5.2","Как часто правительство обязано проводить мероприятия массового масштаба?",["Не реже раза в неделю", "Не реже раза в 3 дня для каждого", "Раз в месяц", "Каждый день"],"П. 5.2: массового масштаба — не реже 1 раза в неделю; среднего/малого — не реже 1 раза в 3 дня."],
+["g","gosr","5.8","Сколько проверок правительства может быть на одну госфракцию в неделю?",["Не более 1","Не более 2","Не более 3","Без ограничений"],"П. 5.8: количество проверок не может быть больше 1 в неделю на одну госфракцию."],
+["g","gosr","6.1","Кто обязан поставлять материалы во все госфракции?",["National Guard", "FIB", "EMS", "Правительство штата"],"П. 6.1: Национальная гвардия обязана производить поставки материалов во все госфракции. (Аптечки поставляет EMS, п. 4.3.)"],
+["g","gosr","6.3","Можно ли NG крафтить оружие, чтобы сохранить материалы от нападения?",["Нет, это запрещено","Да, всегда","Да, при угрозе атаки","Только генералам"],"П. 6.3: запрещено создание оружия/боеприпасов с целью сохранения материалов от нападения криминальных фракций."],
+["g","gosr","6.4","Наказание за продажу военного билета?",["Блокировка на 30 дней", "Warn и деморган 60 минут", "Деморган 120 минут", "-40 баллов лидеру"],"П. 6.4: продажа военных билетов под любым предлогом — блокировка 30 дней."],
+["g","gosr","9.1","Какой минимальный интервал между государственными новостями?",["10 минут (20 для одной фракции)", "5 минут", "30 минут", "15 минут (60 для одной)"],"П. 9.1: интервал между гос. новостями — минимум 10 минут, для одной фракции — 20 минут; договариваться в /d."],
+["g","gosr","9.3","В течение какого времени нужно опубликовать гос. новость после занятия волны?",["60 минут","10 минут","30 минут","2 часа"],"П. 9.3: гос. новости публикуются в течение 60 минут с момента занятия волны; о занятии сообщают в /d (п. 9.2)."],
+["g","gosr","8.4","Когда агент FIB может сразу отправить человека в федеральную тюрьму?",["По решению суда или как свидетель с видео", "За любое преступление", "Только по прямому приказу губернатора", "Никогда, только через КПЗ"],"П. 8.4: FIB может сажать сразу в ФТ по решению суда или когда агент сам был свидетелем нарушения федеральной статьи и снял его на видео (хранить 72 ч)."],
+["g","gosr","4.4","Как часто EMS может проверять одну госфракцию?",["Не чаще 1 раза в неделю", "Не чаще раза в 3 дня", "Раз в месяц", "Каждый день"],"П. 4.4: EMS вправе проверять госфракции (здоровье, санинспекция) не чаще 1 раза в неделю для каждой."],
+["g","gosr","1.8","Наказание силовику за алкоголь или наркотики при исполнении?",["Деморган 30–120 / warn", "Устный выговор", "Увольнение", "Деморган 10 минут и warn"],"П. 1.8: употреблять алкоголь/наркотики при исполнении запрещено — деморган 30–120 / warn."],
+// ===== BLAINE: дополнения для госфракций =====
+["g","blg","1.7 (Blaine)","Кто из госслужащих может находиться на титульном районе крайм-фракции на Blaine?",["USSS при сопровождении первых лиц", "Любой сотрудник LSPD во время патруля", "Сотрудник NG для проверки", "Никто ни при каких условиях"],"1.7 (переопределение Blaine): нахождение на титульных районах запрещено. Исключения: рейд, штурм, GOV при веской причине, USSS при сопровождении первых лиц, приглашение члена крайм-фракции (с видео), EMS на вызове в сопровождении участника фракции."],
+["g","blg","1.22 (Blaine)","Кто решает внести игрока в чёрный список госфракций на Blaine?",["Главный следящий за госструктурами", "Губернатор", "Лидер любой госфракции штата", "Суд штата"],"1.22 (дополнение Blaine): на усмотрение Главного следящего за госструктурами игрок может быть внесён в ЧС госфракций — запрет на вступление для любого его персонажа."],
+["g","blg","3.15 (Blaine)","Что сотрудник обязан сделать при задержании на Blaine?",["Разъяснить основания и права", "Сразу сорвать маску для опознания", "Изъять телефон", "Вызвать прокурора"],"3.15 (дополнение Blaine): при задержании сотрудник обязан разъяснить основания и права; при запросе адвоката/звонка — реализовать эти права."],
+["g","blg","6.5 (Blaine)","Что нужно, чтобы получить военный билет на Blaine?",["Отслужить 4 дня и получить 6-е звание", "Отслужить 7 дней и получить 5-е звание", "Отслужить 3 дня и 4-е звание", "Пройти обзвон у генерала"],"6.5 (дополнение Blaine): отслужить не менее 4 дней и достичь 6 звания. Принятым/повышенным в День Блата или после перевода — не раньше чем через 7 дней."],
+["g","blg","3.23 (Blaine)","С какого ранга в NG можно зарегистрировать личное ТС для службы?",["С 6-го","С 7-го","С 11-го","С 14-го"],"3.23 (дополнение Blaine): регистрация личного ТС — FIB 7+, LSPD 11+, LSSD 7+, NG 6+, USSS 14+. Цвет: чёрный для FIB/USSS/NG, белый для LSSD/LSPD."],
+["g","blg","Внешний вид 1.3","Какие спецотделы есть у National Guard?",["DF и USAF","ATF и CID","DB и SWAT","DD и SR"],"Положение о внешнем виде, п. 1.3: спецотделы — GOV: SAD, UD; FIB: ATF, CID; LSPD: DB, SWAT; LSSD: DD, SR; NG: DF, USAF; SASPA: FAS. Им разрешены маски, скрывающие личность."],
+["g","blg","Внешний вид 1.2","Где силовики обязаны быть в функциональной форме?",["На поставках, поезде, Ammunation, рейдах", "Только на рейдах", "Только в патруле", "Нигде, форма выбирается по желанию"],"Положение о внешнем виде, п. 1.2: на поставках, нападениях на поезд, air-drop, ограблении Ammunation и рейдах — только функциональная форма. Свободная форма (п. 1.1): GOV, FIB 7+, LSPD 11+, LSSD 7+."],
+["g","blg","2.2 (Blaine)","Какие ранги руководят рейдом на Blaine?",["FIB/LSSD 9+, LSPD 13+","FIB/LSSD 8+, LSPD 12+","Любой старший состав","FIB 11, LSPD 15"],"2.2 (переопределение правил рейдов, Blaine): руководящие ранги на рейде — FIB/LSSD 9+, LSPD 13+."],
+// Штурм
+["g","blg","Штурм 1.2","Сколько времени есть у силовиков с момента фиксации нарушения до начала штурма титульного?",["90 минут","30 минут","60 минут","120 минут"],"Правила штурма, п. 1.2: 90 минут с момента фиксации нарушения до начала штурма. Видео — на функциональную боди-камеру (п. 1.3)."],
+["g","blg","Штурм 2.1","Минимальное количество участников штурма титульного района?",["12","8","20","5"],"Правила штурма, п. 2.1: минимум 12 человек; видео минимум от 1 сотрудника; нужно одобрение куратора/старшей администрации в канале ЧП."],
+["g","blg","Штурм 2.4","Сколько силовики могут находиться на титульном районе во время штурма?",["Не более 10 минут","Не более 15 минут","Не более 30 минут","Без ограничений"],"Правила штурма, п. 2.4: не более 10 минут с момента заезда."],
+["g","blg","Штурм 2.6","Без участия каких рангов нельзя проводить штурм?",["FIB 8+, LSPD 12+, LSSD 8+","FIB 9+, LSPD 13+, LSSD 9+","Только лидеров фракций","Любых старших рангов"],"Правила штурма, п. 2.6: обязательно участие старших рангов — FIB 8+, LSPD 12+, LSSD 8+."],
+["g","blg","Штурм 2.5","Сколько штурмов можно провести на одну фракцию в сутки?",["1, при массовых нарушениях — 2", "2 в любом случае, без условий", "3, если есть причины", "Не ограничено"],"Правила штурма, п. 2.5: не более 1 раза в сутки; при грубых массовых нарушениях (GPS-трекер, похитители, меченые купюры, матовозка, нападение на секретные объекты) FIB/LSPD/LSSD могут дважды."],
+["gmh","blg","Штурм 1.5","Когда запрещено проводить штурм титульного района?",["За 30 мин до ВЗХ/капта и 10 мин после", "За 10 мин до капта", "За 60 мин до ВЗХ и сразу после", "Ограничений нет"],"Правила штурма, п. 1.5: запрещено за 30 минут до начала ВЗХ/капта/бизвара и в течение 10 минут после их завершения."],
+["g","blg","Штурм 2.7","Можно ли при штурме обыскивать авто на титульном районе банды/мафии?",["Нет","Да, все","Только матовозки","Только с ордером"],"Правила штурма, п. 2.7: обыскивать автомобили на титульном районе банды/мафии запрещено. П. 1.4: нельзя отзывать лицензию у фракции после штурма."],
+["mh","blg","Штурм 3.1","Кто может помогать крайм-фракции отбивать штурм титульного?",["Только союзная фракция", "Любая банда или мафия", "Никто", "Любая фракция при наличии видео"],"Правила штурма, п. 3.1: поддержку в отбитии штурма может оказывать только союзная фракция."],
+["gmh","blg","Штурм, прил. 1","Сколько человек должно участвовать в перестрелке, чтобы уход на титульный стал причиной штурма?",["5 и более","3 и более","10 и более","20 и более"],"Приложение #1: причина штурма — уход на титульный после массовой перестрелки в гетто (от 5 человек), теракт, похищение с неотмытыми мечеными купюрами, уход от погони, сбитие вертолёта над титульным, массовая стрельба по силовикам (от 5 человек) и др."],
+// ===== BLAINE: дополнения для крайма =====
+["mh","blc","1.3 (Blaine)","Можно ли на Blaine уходить от полицейской погони на титульный район?",["На свой или союзный — можно", "Нельзя — деморган 120–240 минут", "На любой титульный район", "Только на нейтральный"],"1.3 (переопределение Blaine): разрешён уход от погони на титульный район своей/союзной банды/мафии. В общих правилах это запрещено — на Blaine действует переопределение."],
+["mh","blc","1.10 (Blaine)","Как на Blaine выдаются премии составу крайм-фракции?",["По списку с одобрения куратора", "Лидер решает сам без согласования", "Только раз в неделю", "Только наличными"],"1.10 (дополнение Blaine): премии выдаются по заранее составленному списку с суммами, с одобрения куратора фракции/главного следящего."],
+["gmh","blc","Прил. 1 (Blaine)","Максимальный выкуп за Генерала Армии на Blaine?",["160 000$","110 000$","150 000$","70 000$"],"Приложение #1 (Blaine), NG: Полковник — 50 000$, Генерал-Майор — 70 000$, Генерал-Лейтенант — 110 000$, Генерал Армии — 160 000$ (+145 аптечек, 5 900 патронов 7.62, 3 заключённых SASPA)."],
+["gmh","blc","Прил. 1 (Blaine)","Максимальный выкуп за Директора FIB на Blaine?",["160 000$","110 000$","150 000$","70 000$"],"Приложение #1 (Blaine), FIB: 8 ранг — 50 000$, 9 (глава отдела) — 70 000$, 10 (зам. директора) — 110 000$, 11 (Директор) — 160 000$."],
+["gmh","blc","Прил. 1 (Blaine)","Максимальный выкуп за Шефа LSPD на Blaine?",["150 000$","160 000$","100 000$","70 000$"],"Приложение #1 (Blaine), LSPD: 12 ранг — 50 000$, 13 — 70 000$, 14 (зам. шефа) — 100 000$, 15 (Шеф) — 150 000$. У Шерифа LSSD — тоже 150 000$."],
+["gmh","blc","Прил. 1 (Blaine)","Сколько заключённых SASPA можно потребовать в выкуп за губернатора?",["3","1","2","5"],"Приложение #1 (Blaine): губернатор — 160 000$ / 145 аптечек / 5 900 патронов 7.62 / 3 заключённых SASPA. Вице-губернатор — 120 000$ и 2 заключённых."],
+["gmh","blc","Прил. 1 (Blaine)","С какого ранга в NG начинается выкуп по Приложению (50 000$)?",["С 13-го (Полковник)","С 11-го (Подполковник)","С 10-го (Майор)","С 16-го (Генерал Армии)"],"Приложение #1 (Blaine), NG: 13 ранг Полковник — 50 000$ / 45 аптечек / 1 900 патронов 7.62."],
+["mh","blc","1.13 (Blaine)","Сколько раз в сутки фракция может играть капт/бизвар на холодном оружии?",["Не более 1","Не более 2","Не более 3","Без ограничений"],"1.13 (дополнение Blaine): войну за территорию/бизнес на холодном оружии — не более 1 раза в сутки; иначе отмена или откат."],
+["mh","blc","1.15 (Blaine)","С какого момента на таймере капта разрешено открывать огонь?",["С 09:45","С 10:00","С 09:30","С 09:55"],"1.15 (дополнение Blaine): разрешено открывать огонь только после 09:45 включительно на таймере; исключение — ответный огонь."],
+["mh","blc","1.11 (Blaine)","Чем запрещено записывать откаты каптов на Blaine?",["OBS через захват игры","NVIDIA ShadowPlay","Встроенной записью Windows","Ничем, всё разрешено"],"1.11 (дополнение Blaine): запись через захват игры в OBS/Streamlabs запрещена (кроме идущей трансляции) — отстранение. Монтаж запрещён; для ShadowPlay нужна запись рабочего стола."],
+["mh","blc","1.12 (Blaine)","Где должен находиться каждый участник во время капта/бизвара на Blaine?",["В голосовом канале фракции", "В любом Discord", "В игре без Discord", "В канале следящей администрации"],"1.12 (дополнение Blaine): каждый участник состоит в официальном Discord банды/мафии и во время войны находится в голосовом канале фракции."],
+["m","blc","1.8 (Blaine)","В какие дни на Blaine ВЗХ проходит у мафий (кроме общих дней)?",["Вторник и четверг","Понедельник и среда","Пятница и суббота","Только воскресенье"],"1.8 (дополнение Blaine): ВЗХ — Пн банды, Вт мафии, Ср банды, Чт мафии, Пт/Сб/Вс — общий."],
+["h","blc","1.8 (Blaine)","В какие дни на Blaine ВЗХ проходит у банд (кроме общих дней)?",["Понедельник и среда", "Вторник и четверг", "Пятница и суббота в 19:00", "Только воскресенье"],"1.8 (дополнение Blaine): ВЗХ — Пн банды, Вт мафии, Ср банды, Чт мафии, Пт/Сб/Вс — общий."],
+["mh","blc","6.32 (Blaine)","Наказание за лутерство багажников на титульных районах на Blaine?",["Деморган 120 / бан от 3 дней", "-10 баллов лидеру и warn", "Warn", "Ничего"],"6.32 (Правила сервера Blaine): лутерство багажников на титульных районах банд/мафий — деморган 120 мин / бан от 3 дней. Исключения: рейд, разрешение старшего состава для обмена с союзниками."],
+// Форт-Занкудо / ФТ
+["gmh","blc","FZ/FT 1.1","Что обязательно использовать перед нападением на Форт-Занкудо или ФТ?",["Комплект ЭМИ","Взрывчатку C4","Вертолёт","Бронетехнику"],"Правила нападения на FZ/ФТ, п. 1.1: обязателен комплект ЭМИ — иначе деморган от 120 мин. П. 1.6: транспорт на территории запрещён."],
+["gmh","blc","FZ 2.1","Минимальное количество нападающих на Форт-Занкудо?",["20","10","12","30"],"FZ, п. 2.1: от 20 человек. Для сравнения: федеральная тюрьма — от 10 (п. 4.1)."],
+["gmh","blc","FZ 2.2","В какое время можно нападать на Форт-Занкудо?",["С 15:00 до 21:00, кроме четверга","С 13:00 до 23:00 ежедневно","С 12:00 до 00:00, кроме воскресенья","С 18:00 до 22:00 по выходным"],"FZ, п. 2.2: Пн, Вт, Ср, Пт, Сб, Вс с 15:00 до 21:00. Нельзя без лидера NG на посту и до рестарта (07:00) после назначения нового лидера NG."],
+["mh","blc","FZ 2.3","Сколько раз в неделю одна фракция может напасть на Форт-Занкудо?",["Не более 3 (раз в 48 часов)", "Не более 2 раз (раз в 72 часа)", "Не более 5", "1 раз в сутки"],"FZ, п. 2.3: не более 3 раз в неделю; повторно — через 48 часов. П. 2.4: 1 IC-союз (считается как одна атака)."],
+["gmh","blc","FZ 2.5","Через сколько после нападения на Форт-Занкудо может напасть другая фракция?",["Через 180 минут", "Через 60 минут после отбития", "Через 30 минут", "Через 24 часа"],"FZ, п. 2.5: другая фракция — не раньше чем через 180 минут (3 часа)."],
+["g","blc","FZ 3.1","Где должны находиться бараки NG в дни и время нападений?",["На месте спавна, заправленные", "В ангаре под охраной военных", "За пределами базы", "Где угодно на базе"],"FZ, п. 3.1: все бараки — на изначальном месте спавна, заправленные; блокировать их и вывозить с базы запрещено."],
+["gmh","blc","ФТ 4.1–4.3","В какие дни нельзя нападать на федеральную тюрьму?",["В понедельник","В четверг","В воскресенье","Можно каждый день"],"ФТ: от 10 человек (4.1), с 13:00 до 23:00 (4.2), дни Вт–Вс (4.3) — в понедельник нельзя. Другая фракция — через 60 минут (4.4)."],
+["mh","blc","ФТ 4.5","Сколько крайм-фракция может находиться на территории ФТ после начала нападения?",["Не более 15 минут","Не более 10 минут","Не более 30 минут","Без ограничений"],"ФТ, п. 4.5: не более 15 минут с момента нападения. SASPA может патрулировать 30 минут после отбития (5.2)."],
+// ===== УГОЛОВНЫЕ ДЕЛА И ВНЕДРЕНИЯ =====
+["g","ugol","1.1","Кто может внедряться в преступную группировку?",["Только CID (FIB) и Detective Bureau (LSPD)", "Любой агент FIB", "Любой сотрудник LSPD", "Армия (MP) и любые агенты FIB"],"П. 1.1: внедрение — только сотрудники спецотделов FIB/LSPD: CID и Detective Bureau. П. 1.2: дело заранее показывают следящему для разрешения."],
+["gmh","ugol","1.3","Нарушение УК членами какого ранга даёт основание для внедрения?",["Банды 1+, мафии 5+","Банды 5+, мафии 1+","Любого ранга","Только лидера и замов"],"П. 1.3: внедрение обусловлено нарушением УК представителями банды от 1+ ранга и мафии от 5+ ранга."],
+["g","ugol","1.4","Может ли агент во внедрении сам писать уголовное дело?",["Нет","Да","Да, с одобрения CID","Только черновик"],"П. 1.4: агент/детектив во внедрении не может самостоятельно писать дело — улики он передаёт напарнику (п. 2.7)."],
+["gmh","ugol","1.5","Что даёт банде/мафии раскрытие агента, собирающего на неё дело?",["Причину для захвата его фракции", "Право на рейд по его фракции", "Иммунитет от рейдов", "Право убить агента без RP"],"П. 1.5: если банда/мафия по IC узнала, что человек — агент/детектив, собирающий дело, это причина для захвата фракции, которая проводила внедрение."],
+["g","ugol","2.8","Сколько минимум улик нужно для дела на рейд?",["8","3","5","10"],"П. 2.8: минимум 8 улик. Первая улика — причина для возбуждения дела (п. 2.1)."],
+["g","ugol","2.5","Минимальное качество видео-улики для уголовного дела?",["720p","480p","1080p","360p"],"П. 2.5: улика без монтажа, целиком от начала до конца; минимум 720p со звуком игры и голосового чата. (Для каптов — 480p.)"],
+["g","ugol","2.3","Что НЕ может быть причиной для возбуждения дела на рейд?",["Покраска граффити","Перевозка контрабанды мафией","Допрос члена банды","Нарушение УК бандой"],"П. 2.3: не могут быть причиной: ограбление домов бандой, продажа оружия/наркотиков не на своей территории, ООС-мероприятия, действия внедрённого агента, покраска граффити."],
+["g","ugol","2.9","Что обязательно отыграть для получения ордера на рейд?",["Передачу дела сотруднику прокуратуры", "Звонок губернатору штата и судье", "Допрос лидера", "Собрание старшего состава"],"П. 2.9: для получения ордера на рейд обязательно отыграть передачу дела сотруднику прокуратуры (с видео/фото-фиксацией)."],
+["g","ugol","2.7","Куда записывает видео боди-камера госсотрудника?",["На microSD-карту","На сервер фракции","В облако FIB","На телефон"],"П. 2.7: боди-камера пишет на microSD; перед добавлением улики её по RP копируют на флешку. Защищённый сервер есть только у FIB."],
+["g","ugol","1.6","Что должен получить осведомитель FIB/LSPD перед сбором улик?",["Боди-камеру","Удостоверение агента","Оружие","Ордер"],"П. 1.6: сеть осведомителей перед тем, как приносить улики, должна получить боди-камеру от FIB/LSPD или купить её в магазине."]
+];
+
+// Конспект правил: пересказ пунктов с сохранением нумерации, чисел и наказаний. Формат пункта: [номер, текст, наказание]
+const RULES = [
+{k:"lead",grp:"Для всех лидеров",sec:[
+ ["Общие положения",[
+  ["1.1","Лидер управляет фракцией и отвечает за неё перед следящей администрацией."],
+  ["1.2","Лидер развивает RP-составляющую, интерес к фракции и рабочую атмосферу."],
+  ["1.3","Лидер отвечает за весь состав."],
+  ["1.4","Срок — 31 день (губернатор — 45). Сроков подряд — без ограничений. После успешного срока с одобрения ГА можно остаться или назначить заместителя. При провале — снятие через Warn, возможен ЧС лидеров. Лидер крайма, захвативший 100% бизнесов/территорий, может уйти досрочно с успешным сроком."],
+  ["1.5","После 3 успешных сроков подряд возможна статуя в Зале Славы (решение не обжалуется)."],
+  ["1.6","Не более 4 заместителей (число может менять следящая администрация)."],
+  ["1.7","Трансфер состава запрещён."]]],
+ ["Следящая администрация",[
+  ["2.1","Администрация может ограничивать работу с казной без объяснения цифр. Любой экономический ущерб серверу — перманентный бан и ЧС проекта."]]],
+ ["Обязанности лидера",[
+  ["3.1","Соблюдать правила сервера и лидеров. Нарушение, за которое игрок получил бы деморган, для лидера — устный выговор; бан — письменный выговор. Тяжесть определяет администрация."],
+  ["3.2","Поддерживать порядок: лидер напрямую отвечает за нарушения подчинённых, единичные и массовые."],
+  ["3.3–3.5","Уважать подчинённых, следить за уставом, создавать комфортные условия."],
+  ["3.6","Онлайн не менее 3+ часов в день. Неактив больше 2 дней без предупреждения — выговор/снятие."],
+  ["3.7","На время отсутствия назначить доверенное лицо или заместителя."],
+  ["3.8","Настраивать матрицу фракции по RP-моделям.","Письменный выговор / снятие"],
+  ["3.9","Иметь микрофон."]]],
+ ["Лидеру запрещается",[
+  ["4.1","Неадекватное и хамское поведение."],["4.2","Играть с твинков и на других RP-проектах GTA 5."],["4.3","Игнорировать нарушения подчинённых."],["4.4","Обсуждать решения следящей администрации."],["4.5","Вступать в OOC-конфликт с другим лидером."]]],
+ ["Лидеры госфракций",[
+  ["5.1–5.3","Соблюдать правила следящих, проводить совместные мероприятия, тратить казну только на нужды фракции."],
+  ["6.1","Лидер правительства назначает на любую должность в рамках ограничений."],
+  ["6.2","Принимать только на 1 ранг (кроме переводов, восстановлений и согласованного)."],
+  ["6.3","Не повышать больше чем на 1 ранг в сутки без одобрения администрации."],
+  ["6.4","Не повышать без отчёта о работе."],
+  ["7.1","Поднимать в должности ради перевода — блат, запрещено."],
+  ["7.2","Перевод — с одобрения обоих лидеров."],
+  ["7.3","Из гражданских фракций в силовые переводить нельзя."],
+  ["7.4","Прямое разрешение на перевод может дать губернатор."],
+  ["8.1","Уволенного с WARN/BAN восстанавливают только на 1 ранг."],
+  ["8.2","Нельзя увольнять без RP-причины."],
+  ["8.3","OOC-увольнение: разжигание конфликтов, нарушение правил сервера, длительный инактив."]]],
+ ["Лидеры криминальных фракций",[
+  ["9.1–9.2","Держать склад на достойном уровне, соблюдать правила следящих."],
+  ["9.3","В мафии 1–4 ранги по RP не знают о мафии, вовлекать в криминал — с 5 ранга."],
+  ["9.4","Придумать RP-прикрытие."],
+  ["9.5","RP-день — раз в неделю; в этот день нельзя OOC-мероприятия, кроме захвата флага и вагонетки."],
+  ["9.6","Деньги фракции — только на её нужды, включая торговлю и премии."],
+  ["10.1–10.3","Блат разрешён, принимать на любой ранг в рамках лимитов, трансфер запрещён."],
+  ["11.1–11.2","Увольнять можно по своему усмотрению; можно применить FCK к любому члену."]]],
+ ["Баллы",[
+  ["12.2","Диапазон от -100 до 100, старт срока — 0."],
+  ["12.3","Устный выговор — -10, письменный — -40."],
+  ["12.4–12.8","Бонусы за активность и мероприятия по решению главных следящих/ГА, без пересмотра."],
+  ["13.1","На -100 лидер снимается."],
+  ["13.2","Допуск на следующие сроки решает ГСА, без обжалования."],
+  ["13.3","Передать пост преемнику — при +100 на конец срока и одобрении ГСА, с обзвоном. Губернатор передавать не может."],
+  ["14.1","Госфракция: слив криминалу информации о поставке.","-20 баллов"],
+  ["14.2","Итог недели для госфракций — плюс или минус по решению главного следящего."],
+  ["15.1","Крайм: проигрыш капта/бизвара из-за неявки или бездействия.","-10 баллов"],
+  ["15.2","Крайм: неявка на PVP-событие в свой день составом от 10 человек (кроме воскресенья).","-5 баллов"],
+  ["16.1–16.5","Мероприятие — от +1 до +30. Похищения и захваты — до +5 за безупречную отыгровку. Рейды — до +30, если в итоге снят лидер крайма."]]],
+ ["Замена фракционного транспорта",[
+  ["17.1–17.2","Согласует куратор/главный следящий; «кареты», «бараки», «буррито» не меняются. Замена действует до смены лидера."],
+  ["17.3","Нельзя ТС из кейсов/контейнеров/пропусков, со спецвозможностями или с весомым преимуществом (танк)."],
+  ["17.4","Новое ТС — не дороже 13 500 000$ (бронированное = гражданский аналог +25%)."],
+  ["17.5–17.7","Сданные ТС считаются по 60% цены; если хватает — бесплатно; иначе доплата (требуемое − сданное) × 25% / 2."]]]
+]},
+{k:"snyat",grp:"Госфракции",sec:[
+ ["Снятие лидеров гос. структур",[
+  ["1.1","Новый лидер госфракции неприкосновенен 7 дней."],
+  ["1.2","Снять можно по уголовному делу/иску: грубые нарушения закона, суд и одобрение Главного следящего за госфракциями или ГА."],
+  ["1.3","Губернатора снимают референдумом. Повод — вотум недоверия 4 лидеров госфракций или мирный митинг всех криминальных фракций. Голосование — в Мэрии Лос-Сантоса."],
+  ["1.4","После снятия губернатора обязанности исполняет вице-губернатор до выборов."],
+  ["1.5","Нужна организованная оппозиция и одобрение главной следящей администрации/ГА."],
+  ["1.6","После неудачного переворота повтор — через 10 дней; губернатор может наказать лидеров; зачинщика суд может арестовать и снять."]]]
+]},
+{k:"gosr",grp:"Госфракции",sec:[
+ ["Общие правила",[
+  ["1.1","Соблюдать законы, этический кодекс, вести себя адекватно.","Деморган 15–180 / Warn"],
+  ["1.2","При исполнении представляться (удостоверение/жетон) до конца RP-ситуации.","Деморган 15–90"],
+  ["1.3","Руководство, прокуроры, судьи обязаны правомерно исполнять обязанности.","Деморган 60–180 / Warn / -20 баллов"],
+  ["1.4","Такие нарушения сначала разбираются IC (жалоба, суд); при явных нарушениях администрация наказывает сразу."],
+  ["1.5","Нельзя сливать/продавать гос. имущество, хранить его в личном авто/шкафу, оставлять после увольнения.","Деморган 30–120 / блокировка 3–30 дней"],
+  ["1.7","Нельзя находиться на титульных территориях крайма (исключения — рейд, мэрия по лицензиям, EMS на вызове). На Blaine — расширенная редакция.","Деморган 60–120 / Warn"],
+  ["1.8","Силовикам нельзя алкоголь и наркотики при исполнении.","Деморган 30–120 / Warn"],
+  ["1.9","Нарушения устава в общественных местах — нарушение, даже если рядом никого нет.","Деморган 15–120 / Warn"],
+  ["1.10","Изымать боди-камеру — только FIB при силовом допросе.","Деморган 120 / Warn"],
+  ["1.11","В войне семей можно участвовать без гос. амуниции со склада.","Слив склада"],
+  ["1.12","Восстановление — с понижением на 2 ранга, по согласию лидера, в течение 30 дней, если проработал на должности больше 7 дней, не чаще раза в 15 дней.","Warn"],
+  ["1.13","Нельзя вести дела на своих твинков.","Деморган 60–120 / Warn всем персонажам"],
+  ["1.14","Префикс ранга — по лору фракции.","Деморган 30–60 / Warn"],
+  ["1.15","Не повышать больше чем на 1 ранг в день (кроме дня блата, восстановления, перевода, одобрения). С военным билетом в NG — сразу до 5 ранга."],
+  ["1.16","Злоупотребление функционалом госфракции.","Деморган 120–180 / Warn / бан 3–7 дней"],
+  ["1.17","Нельзя действовать вопреки ордерам, искам, решениям прокуратуры и суда.","Деморган 120–180 / Warn"],
+  ["1.18","Только вещи из фракционной раздевалки и естественный вид (без грима, цветных волос и т.п.)."]]],
+ ["Взаимодействие",[
+  ["2.1–2.2","Все госфракции подчиняются правительству штата и работают во благо штата."],
+  ["2.3","Изменения устава, законов, ЧП/военное положение — согласовать с правительством и куратором.","Предупреждение / деморган 15–120 / Warn"],
+  ["2.4","Трансфер состава запрещён; перевод — по теме или с согласия двух лидеров."],
+  ["2.5","При спецоперациях и ЧП командует FIB; без старшего состава FIB — спецотряды LSPD/LSSD."]]],
+ ["Силовые структуры",[
+  ["3.1","Силовые: LSPD, LSSD, FIB, ARMY, SASPA, USSS."],
+  ["3.2","Останавливать ТС — только при нарушении, ориентировке или проверке груза.","Деморган 30–120 / Warn"],
+  ["3.3","Нельзя задерживать: на территории EMS после добива, на Maze Bank Arena, сразу после выхода из деморгана/КПЗ/ФТ, участников мероприятий (ВЗХ, вагонетка, флаги, air-drop, чёрный рынок, капт/бизвар) за 15 минут до и во время.","Деморган 60–180 / Warn"],
+  ["3.4","Видео каждого инцидента с задержанием/розыском хранить 72 часа.","Деморган 30–90 / Warn"],
+  ["3.5","Личный транспорт при исполнении запрещён (кроме детективов, агентов под прикрытием, одобренных спецподразделений).","Деморган 15–90 / Warn"],
+  ["3.6","Изъятие улик — только функционалом; нелегал и лицензии изымаются в месте оформления.","Деморган 120 / Warn"],
+  ["3.7","Срывать маску — только при задержании для опознания.","Деморган 120 / Warn"],
+  ["3.8","Нельзя находиться у чёрного рынка, зон сдачи контрабанды, автоугона (кроме погони и боя за рынок).","Деморган 30–90"],
+  ["3.9","В LSPD/LSSD/FIB выше 5 ранга — только с военным билетом.","Деморган 60–90 / Warn"],
+  ["3.10","Функциональный арест госслужащего — только при начальстве и/или прокуратуре.","Деморган 60–120 / Warn"],
+  ["3.11","В патрульной машине до 2 задержанных; при массовых арестах колонной — 1 сотрудник и 3 задержанных.","Деморган 30–60"],
+  ["3.12","При себе две пары наручников.","Деморган 30–60 / Warn"],
+  ["3.13","Только гос. бронежилет при исполнении.","Деморган 30"],
+  ["3.14","Без ордера нельзя находиться у чужого особняка (кроме продолжения погони и нарушения закона).","Деморган 60–180 / Warn"]]],
+ ["EMS",[
+  ["4.1","Помогать всем (кроме угроз и оскорблений).","Деморган 30–60 / Warn"],
+  ["4.3","Поставлять аптечки во все госфракции."],
+  ["4.4","Проверки госфракций — не чаще раза в неделю на фракцию."],
+  ["4.6–4.7","Нельзя NRP-диагнозы; медкарта — не дольше 1 месяца.","Деморган 60–120 / Warn"]]],
+ ["Правительство",[
+  ["5.1–5.2","Поддерживать законы; мероприятия массовые — раз в неделю, средние/малые — раз в 3 дня."],
+  ["5.5–5.6","Иметь адвоката; адвокат вправе требовать доказательства у обвинения."],
+  ["5.8–5.9","Проверки — не больше 1 в неделю на госфракцию; по итогам можно уволить."],
+  ["5.11","Прокурорам и судьям нельзя удалять дела из DataBase без IC-решения.","Деморган 60–180 / Warn"],
+  ["5.13–5.14","Казна — только в интересах штата; правительство может ограничивать бюджет фракций."],
+  ["5.18","Нельзя выносить заведомо неверные решения.","Деморган 120–180 / Warn"]]],
+ ["National Guard",[
+  ["6.1","Поставки материалов во все госфракции."],
+  ["6.2","Может задерживать с обязательной передачей правоохранителям."],
+  ["6.3","Нельзя крафтить оружие, чтобы спасти материалы от нападения."],
+  ["6.4","Продажа военных билетов.","Блокировка 30 дней"]]],
+ ["Weazel News и ФТ",[
+  ["7.2","Прямые эфиры — с перерывом не меньше 30 минут."],
+  ["8.4","FIB сажает сразу в ФТ по решению суда или как свидетель федерального нарушения с видео (хранить 72 ч)."],
+  ["8.6","Нельзя выпускать заключённых без оснований.","Деморган 60–180 / Warn"],
+  ["8.8","Сотрудникам ФТ можно грубое обращение с заключёнными, если рядом нет других госфракций."]]],
+ ["Государственная волна",[
+  ["9.1","Интервал между гос. новостями — минимум 10 минут (20 для одной фракции), договариваться в /d."],
+  ["9.2","Сообщать в /d, что волна занята."],
+  ["9.3","Опубликовать в течение 60 минут после занятия волны."]]]
+]},
+{k:"dop",grp:"Госфракции",sec:[
+ ["Официальный допрос",[
+  ["1.1","3–8 сотрудников, в комнате не больше 3."],
+  ["1.2","До 10 вопросов, не дольше 30 минут."],
+  ["1.3","Если подозреваемый отказывается от RP — освободить; ему строгое наказание за уход от RP, лидеру его крайма — выговор."],
+  ["1.4","Нельзя использовать информацию, которой персонаж не может владеть."],
+  ["1.5","В нокауте — немедленно освободить."],
+  ["1.6","Угрозы насилием и сексуального характера.","Деморган 60–120 / варн"],
+  ["1.7","Ответы конкретные; уточнять — только если ответ неконкретный."],
+  ["1.8","Вопросы в /do запрещены.","Деморган 60–120 / варн"]]],
+ ["Допрос с пристрастием (FIB CID)",[
+  ["2.1","Только FIB из CID, при весомых основаниях, в секрете. Начинается с объявления числа вопросов; увечья — только текстом."],
+  ["2.2","3–8 сотрудников, в комнате до 3, все в масках."],
+  ["2.4","Вопросы в /do нельзя (кроме вопроса о здоровье).","Деморган 60–120 / варн"],
+  ["2.5–2.7","10 вопросов, число объявить заранее; «Вопрос первый…», одна ситуация на вопрос, без повторов."],
+  ["2.8","Нельзя отрезать части тела, брить налысо, сексуальный подтекст, оскорблять веру, заставлять петь; нельзя доводить до болевого порога.","Деморган от 120 / варн"],
+  ["2.10","Не дольше 60 минут."],
+  ["2.11–2.12","В конце допрашиваемого можно ликвидировать (он забывает допрос); тело убрать по RP."],
+  ["2.13","Допрашивать только одного человека."]]],
+ ["Для подозреваемого",[
+  ["3.1","Правдиво ответить на 3 вопроса с дублированием в /do (вопросы о личности не считаются)."],
+  ["3.3","Если сотрудники нарушают правила — можно выйти из RP без наказания."],
+  ["3.4","MG, Discord-трансляция, подсказки допрашиваемому.","Деморган 90–180"]]]
+]},
+{k:"ugol",grp:"Госфракции",sec:[
+ ["Внедрения",[
+  ["1.1","Внедряются только CID (FIB) и Detective Bureau (LSPD)."],
+  ["1.2","Перед внедрением дело показывают следящему для разрешения."],
+  ["1.3","Основание — нарушение УК членами банды от 1 ранга или мафии от 5 ранга."],
+  ["1.4","Внедрённый агент не пишет дело сам."],
+  ["1.5","Если крайм по IC раскрыл агента — это причина захвата его фракции."],
+  ["1.6","Осведомители получают боди-камеру от FIB/LSPD или покупают её."]]],
+ ["Дело на рейд",[
+  ["2.1–2.2","Дело начинается с улики-причины: нарушение УК, контрабанда мафии, допрос, добровольные показания (банды 1+, мафии 5+), видео осведомителя."],
+  ["2.3","Не могут быть причиной: ограбление домов, продажа не на своей территории, ООС-мероприятия, действия агента, граффити."],
+  ["2.4–2.5","Улики — на функциональную боди-камеру, без монтажа, целиком, от 720p со звуком."],
+  ["2.6–2.7","Улики FIB берут с защищённого сервера; у остальных — microSD → флешка → напарнику, с отыгровкой."],
+  ["2.8","Минимум 8 улик."],
+  ["2.9","Для ордера — отыграть передачу дела прокуратуре."],
+  ["2.10","Подставные улики запрещены."]]]
+]},
+{k:"raid",grp:"Госфракции",sec:[
+ ["Общие",[
+  ["1.1","Рейд на титульный район — по уголовному делу, одобренному следящими."],
+  ["1.2","Цель — прекратить противоправную деятельность по адресу ордера: оцепление, задержание, обыск."],
+  ["1.3","Рейд успешен, если через 15 минут фракция не начала отбитие или все защитники убиты."],
+  ["1.4","При успехе изымается 20% склада и 100% вскрытых авто; при снятии лидера — 30% склада."],
+  ["1.5","Новый лидер начинает со счётчиком рейдов 0."],
+  ["1.6","Нельзя занимать подвалы.","Деморган 60–180 / -40 баллов"]]],
+ ["Для госфракций",[
+  ["2.1","Видео минимум от 1 сотрудника.","-20 баллов"],
+  ["2.2","Руководит старший состав фракции-автора дела (Blaine: FIB/LSSD 9+, LSPD 13+)."],
+  ["2.3","Время — с 13:00 до 23:00 по согласованию со следящими, не во время ООС-мероприятий фракции.","-40 баллов"],
+  ["2.4","Не больше 1 рейда в сутки на фракцию; улики после рейда — только после рестарта (07:00 МСК)."],
+  ["2.5","Изъятое присваивать нельзя (слив склада), нелегальное не изымается.","Блокировка от 31 дня, обнуление"],
+  ["2.6","Неудачный — если не изъято нелегальное снаряжение."],
+  ["2.7","При счётчике ≥2 можно дело с раскрытием лидера (Blaine: пишут агенты FIB)."],
+  ["2.8","Имя лидера — в 3 разных уликах; раскрыть могут банды 8+, мафии 9+."],
+  ["2.9","3-й рейд без улик на лидера — авто и цвет фракции в ориентировку на 3 дня."],
+  ["2.10","Следующий рейд той же госфракцией — через 5 суток после успешного, 3 суток после неудачного."],
+  ["2.11","Общие правила: слив информации о рейде запрещён (warn + деморган 120 / блок 7–15 дней). Blaine: можно сообщить факт и время — только сотруднику CID, причастному к делу."]]],
+ ["Для крайма",[
+  ["3.1","Нельзя увозить фракционный транспорт перед рейдом.","Деморган 120–180 / -40 баллов"],
+  ["3.2","Помогать отбивать — только союзники; союз оформлен минимум за 24 ч, видео запроса.","Деморган 60–180 / warn / -20 баллов"],
+  ["3.3","Лидер отвечает за использование MG-информации о рейде."]]]
+]},
+{k:"cap",grp:"Криминал",sec:[
+ ["Общие",[
+  ["1.1","Захват госфракции — при веской IC-причине, одобренной старшим администратором; не ради выкупа.","Деморган 120–180 / варн / -40 баллов"],
+  ["1.2","Время — с 13:00 до 23:00, согласовать со следящими."],
+  ["1.3","Ту же организацию — не раньше чем через 3 суток."],
+  ["1.4","Нарушили захватчики — силовики штурмуют; нарушили силовики — захватчики могут убить заложников."],
+  ["1.5","Заключённые становятся заложниками."]]],
+ ["Переговоры",[
+  ["2.1","Переговорщика запросить в течение 20 минут."],
+  ["2.2","Контакт — в течение 15 минут после запроса; переговорщик один."],
+  ["2.3","Требования выполнить за 30 минут."],
+  ["2.4","Заложников отпустить в течение 10 минут после выполнения."],
+  ["2.5","Выкуп — до 10 000$ за человека и до 500 000$ всего."],
+  ["2.6","Зелёный коридор — до 3 км (погрешность 200 м)."],
+  ["2.7","Требования не меняются после начала переговоров, иначе штурм (если переговорщик сам не сообщил о невозможности)."]]],
+ ["Для госструктур",[
+  ["3.1–3.2","Главное — спасти заложников; переговорщик ведёт полную запись."],
+  ["3.3","Огонь без разрешения старшего состава (кроме самообороны с видео).","Деморган 60–120 / варн / -20 баллов"],
+  ["3.5","Штурм: неадекватные требования, смена условий, переговорщик в плену/убит, заложники убиты, нет требований 30 минут."]]],
+ ["Для крайма",[
+  ["4.1–4.2","Цель — выкуп и уход; не чаще раза в 3 суток."],
+  ["4.3","Минимум 20 нападающих.","-20 баллов"],
+  ["4.4","Один IC-союз."],
+  ["4.5","После успеха со склада списывается 20% материалов."],
+  ["4.6","Можно выпустить всех из КПЗ со взломом решётки (/do)."],
+  ["4.7","Провокации силовиков.","Деморган 90 / -20 баллов при массовых"],
+  ["4.8","Организатор с биографией «Хакер» может удалить одно дело своей организации."],
+  ["4.9","При штурме заложников можно добивать."]]]
+]},
+{k:"rob",grp:"Криминал",sec:[
+ ["Ограбления",[
+  ["1.2","Грабят и похищают только нелегальные фракции/организации."],
+  ["1.3","Не больше 6 жертв (кроме банка и терактов).","Деморган 60–90 / -20 баллов"],
+  ["1.4","Грабителей вдвое больше жертв; в Ghetto можно 1×1 со стрелковым оружием.","Деморган 30–60"],
+  ["1.5","Убивать жертву — только по IC-причине (оскорбление, побег, опознание, угроза доложить и т.п.).","Деморган 30–120"],
+  ["1.6","Не грабить в людных местах и на мероприятиях.","Деморган 30–240"],
+  ["1.7","Нельзя требовать продать или передать имущество.","Деморган 90–240 / бан 3–7 дней"],
+  ["1.8","Нельзя требовать гос. волну.","Деморган 120 / warn"],
+  ["1.9","Инкассатор/дальнобойщик — минимум 3 человека и 2 машины."],
+  ["1.10","Водителей Terrobyte для Merryweather не грабить."],
+  ["1.11","Членов банд/мафий — только через функционал."],
+  ["1.12–1.13","Нельзя требовать снять деньги со счёта и поднимать игрока ради ограбления."],
+  ["1.14","Колонну SASPA (2 авто + автобус) не трогать."],
+  ["1.17–1.18","Сторона выкупа выполняет требования; наступление — при угрозе заложнику, неадекватных требованиях, смене условий."],
+  ["1.19","Нельзя удерживать жертву после ограбления.","Деморган 15–120 / warn"]]],
+ ["Похищения",[
+  ["2.1","Выкуп за должностных лиц — по Приложению №1 (на Blaine — своя таблица)."],
+  ["2.2","Гражданских ради выкупа не похищать (кроме RP без выкупа и захвата банка: 10 000$ / 250 000$).","Деморган 60–120"],
+  ["2.3","Не больше 2 похищений в день на фракцию.","Деморган 30–120 / -20 баллов"],
+  ["2.4","Похитителей вдвое больше, минимум 4.","Деморган 60–120 / warn"],
+  ["2.5","Нельзя держать жертву на респавне фракции.","Деморган 90–180"],
+  ["2.6","Зелёный коридор — до ~3 км."],
+  ["2.7","Обязательны стяжки, мешок, машина.","Деморган 15–60 / warn"],
+  ["2.8 / 2.15","Переговорщик прибывает за 20 минут; срок не короче 15 минут."],
+  ["2.9","Переговорщика не трогать (мешок для транспортировки — можно).","Деморган 60–120 / -20 баллов"],
+  ["2.10","Время — с 10:00 до 02:00.","Деморган 120–180 / warn"],
+  ["2.11","Похищенный лидер банды/мафии отдаёт максимум одну территорию/бизнес за срок."],
+  ["2.12","Видео минимум от одного похитителя.","Деморган 60–120 / -20 баллов"],
+  ["2.13","Weazel News для эфира — с 14:00 до 20:00."],
+  ["2.14","Силовой допрос: 1–3 вопроса, число объявить заранее; без угроз сексуального характера; CID и детективы могут молчать."],
+  ["2.16","Дать жертве продублировать инфо в чате департамента."],
+  ["2.17","Один IC-союз; похищение засчитывается обеим."],
+  ["2.18–2.19","Отпустить за 10 минут после выполнения; выкуп — на счёт/склад фракции."]]],
+ ["Для госструктур",[
+  ["3.1","Штурм до переговоров — под ответственность; гибель заложников — -20 командующему."],
+  ["3.3","2 минуты после отъезда по коридору не преследовать (если не свернули)."],
+  ["3.4","На вопрос о ранге в /do отвечать правдиво."],
+  ["3.5","Гибель заложника при штурме — -10 лидеру."],
+  ["3.6","Деньги — через функционал или с отыгровкой."]]],
+ ["FCK",[
+  ["4.1","Фракционный CK ликвидирует информацию: без смены ника во фракцию не вернуться."],
+  ["4.2","Основания: максимум выговоров, внутренние конфликты, утрата доверия."],
+  ["4.4","Присутствует минимум один человек выше рангом."],
+  ["4.5","Не на титульном районе.","-20 баллов"],
+  ["4.6–4.7","Завершается отыгрышем смерти в /do; согласие не нужно."],
+  ["4.9–4.10","При техсбое — заново; без FCK забывает при бане, warn или выходе через VIP."]]]
+]},
+{k:"mafia",grp:"Криминал",sec:[
+ ["Общее положение",[
+  ["1.1","На любой криминальной/фракционной деятельности — цвета мафии минимум на 70% (торс и ноги). RM — белый; MM — зелёный верх, чёрный низ; AM — чёрный; LCN — серый; Якудза — красный верх, белый низ."],
+  ["1.2","Внешность и ник — по мафии; на 1–4 ранг можно любых, если они не в криминале; криминал — с 5 ранга.","Понижение до 4 ранга / исключение / деморган 10–30 / warn / -10 баллов"],
+  ["1.3","Нельзя уходить от полиции на титульный район (можно от врагов на свой). На Blaine — можно на свой/союзный.","Деморган 120–240"],
+  ["1.4","За вступление/увольнение — до 3 000$, за повышение — до 5 000$; деньги на счёт фракции."],
+  ["1.5","Состав может свергнуть лидера при IC-причине, одобренной главным следящим."],
+  ["1.6","Можно похитить лидера вражеской мафии ради бизнеса — один бизнес за срок."],
+  ["1.7","Байт титульного банды — только в IC-ситуации с лидером союзной банды."],
+  ["1.8","В RP-день — всё, кроме PVP-событий и бизваров."]]],
+ ["Территория",[
+  ["2.1","Чужих прогоняют RP-путём, при неподчинении — огонь."],
+  ["2.2","По врагам и силовикам на своей территории — огонь без предупреждения."],
+  ["2.3","Торговля на чужом титульном.","Деморган 60–120"],
+  ["2.4","Нахождение на чужом титульном (кроме союзников и сделок).","Деморган 60–120 / -10…-20 баллов"],
+  ["2.5","Если стреляли с чужого титульного — 15 минут ответного пуша (с видео). Нельзя пушить за 20 мин до и 3 мин после начала капта/бизвара."]]],
+ ["RP-стрелы",[
+  ["3.2","Только по веской IC-причине с видео."],
+  ["3.3","Не больше 2 в неделю; ту же фракцию — через 24 часа.","-40 баллов"],
+  ["3.4","Помощь союзников — обеим сторонам; после стрелы — война."],
+  ["3.7","Место — безлюдное, за городом."],
+  ["3.8","Забивать с 12:00 до 22:20; в дни ВЗХ нельзя 18:00–20:00.","-20 баллов"],
+  ["4.1","Забивают от 4 человек у титульного с IC-диалогом и видео. Условия: диапазон 60–90 минут, до 40 человек, калибр. Нарушил условия соперник — пуш в течение 30 минут после стрелы."],
+  ["4.1.1","Защита выбирает время и количество (не меньше 15); ответ — за 10 минут после интервала."],
+  ["4.2","Забив и стрела в один день.","-10 баллов"],
+  ["4.3","Отказ — можно похитить отказавшего. Повторный отказ — 15 минут пуша и один предмет со склада: 500 материалов / 50 000$ / 100 аптечек / 3 000 патронов 7.62 (видео, 10+ отыгровок)."],
+  ["4.4","Не похищать/пушить за 45 минут до ВЗХ и 20 минут до капта/бизвара."],
+  ["4.5–4.6","Условия — в crime-Discord; без IC-разговора не стрелять."]]]
+]},
+{k:"band",grp:"Криминал",sec:[
+ ["Общее положение",[
+  ["1.1","Цвета банды минимум на 70% (торс и ноги)."],
+  ["1.2","Внешность по банде.","Деморган 10–30 / warn / -10 баллов"],
+  ["1.3","Нельзя уходить от полиции на титульный (Blaine: на свой/союзный можно).","Деморган 120–240"],
+  ["1.4–1.5","Свержение лидера — по IC-причине с одобрением; 3 000$ за вступление, 5 000$ за повышение."],
+  ["1.6","Байт титульного мафии — только с лидером союзной мафии."],
+  ["1.7","В RP-день — всё, кроме PVP-событий и каптов."]]],
+ ["Территория",[
+  ["2.1","Титульный (череп) — заход чужака приравнивается к PG."],
+  ["2.2–2.3","Чужих прогоняют RP-путём; врагов и силовиков — огонь без предупреждения."],
+  ["2.4","Торговля на чужом титульном.","Деморган от 60"],
+  ["2.5","Нахождение на чужом титульном (кроме проезда мимо, союзников, сделок).","Деморган 60–120 / -10…-20 баллов"],
+  ["2.6","Похищенный лидер банды отдаёт одну территорию за срок."],
+  ["2.7","15 минут ответного пуша, если стреляли с титульного."]]],
+ ["RP-стрелы",[
+  ["3–4","Те же правила, что у мафий: 2 в неделю, 12:00–22:20, от 4 человек на забив, 60–90 минут, до 40 человек, минимум 15, отказ и повторный отказ."]]],
+ ["Проезд мимо",[
+  ["5.1–5.2","Только банды, нужен IC-мотив."],
+  ["5.3","Не чаще раза в сутки на одну фракцию.","-20 баллов"],
+  ["5.4–5.6","2–4 авто, 4–12 участников, минимум 2 в машине.","-20 баллов"],
+  ["5.7","Участвует лидер или заместитель.","-20 баллов"],
+  ["5.8–5.10","Скорость до 30 км/ч, цвета банды, фракционный транспорт."],
+  ["5.11","Только в Ghetto.","-40 баллов"],
+  ["5.12–5.13","Не на союзников и нейтралов, не вместе с другой бандой (на нейтралов — можно для объявления войны, 5.19).","-40 баллов"],
+  ["5.14–5.16","Без аптечек вне укрытий, без остановок, не больше 1 круга.","Деморган 60–120 / -20 баллов"],
+  ["5.17–5.18","Не за 25 минут до капта; водители пишут видео.","-20 баллов"]]]
+]},
+{k:"war",grp:"Криминал",sec:[
+ ["Общие",[
+  ["1.1","Капты — Пн, Ср, Пт, Вс; бизвары — Пн, Вт, Чт, Сб (иначе — по согласию лидеров)."],
+  ["1.2","До 3 атак и 3 защит в день.","-10 баллов"],
+  ["1.3","Нельзя убирать оружие, чтобы его сохранить.","Деморган 60–120 / -5 баллов"],
+  ["1.4","Продажа/покупка территорий и бизнесов.","-40 баллов / снятие"],
+  ["1.5","Цвета фракции: верх и низ.","-10 баллов"],
+  ["1.6","Стороннее ПО — откат; 3 пойманных за 14 дней — отстранение всех, кто был с ними, на 14 дней.","-10 баллов"],
+  ["1.7","Видео: 480p+, HUD, звук, войс; хранить 72 ч, выдать за 24 ч.","Warn / деморган 120–180 / -10 баллов"],
+  ["1.8","Заморозка для набора — до 2 дней в начале срока."],
+  ["1.10","Без оскорблений и Soundpad."]]],
+ ["Капт",[
+  ["2.1","Только соседние квадраты.","-10 баллов и откат"],
+  ["2.2","Квадраты замороженной банды — нейтральные."],
+  ["2.3","Без крыш.","Устный выговор и откат"]]],
+ ["Бизвар",[
+  ["3.1","«Порт» — без крыш.","Деморган 90 / -10 баллов"],
+  ["3.2–3.3","«Киностудия» — без крыш, промежутка у шоссе и шоссе.","-10 баллов и откат"]]],
+ ["Blaine",[
+  ["1.11","Откаты нельзя писать захватом игры в OBS (кроме стрима); без монтажа."],
+  ["1.12","Все в Discord фракции и в голосовом канале."],
+  ["1.13","На холодном оружии — не чаще раза в сутки."],
+  ["1.14","Администрация может назначить переигровку."],
+  ["1.15","Огонь — с 09:45 на таймере (кроме ответного)."]]]
+]},
+{k:"pvp",grp:"Криминал",sec:[
+ ["Правила",[
+  ["1.1","Только мафии и банды."],
+  ["1.2","Дресс-код фракции минимум на 70%."],
+  ["1.3","Союзы запрещены."],
+  ["1.4","Стрелять — после появления гангзоны."],
+  ["1.5","Без анимаций (кроме «присесть» и «свистеть»).","Деморган 30 / -5 баллов"],
+  ["1.6","Урон из-за пределов слоя по тем, кто тоже вне слоя (позже пункт изменён: нельзя приезжать безоружным).","Деморган 120–180 / -20 баллов"],
+  ["1.7","Без парашютов."],
+  ["1.8 (Blaine)","График: Пн — банды, Вт — мафии, Ср — банды, Чт — мафии, Пт–Вс — общий."]]],
+ ["Режимы (19:00, выбор в 18:50)",[
+  ["—","Война за хаммеры: 5 белых хаммеров вывезти из слоя, ~30 минут."],
+  ["—","Война за ресурсы: материалы пропорционально ресурсам, ~30 минут."],
+  ["—","Война за спасение: бомба на базу соперника, на выбывание, ~50 минут."],
+  ["—","Война за выживание: командный deathmatch с ограниченными жизнями, ~30 минут."]]]
+]},
+{k:"ammo",grp:"Криминал",sec:[
+ ["Ammunation",[
+  ["1.1","Не увозить грузовик во время перестрелки.","-20 баллов"],
+  ["1.2","Перехват — только силовики или мафия-крыша, перекрытием 2 авто и 3 человека.","Деморган 60–120 / Warn / -40 баллов"],
+  ["1.3","Не возвращаться после первого ящика или ухода фургона.","-40 баллов / откат"],
+  ["1.4","Не закрывать и не бросать фургон.","Деморган 120"],
+  ["1.6","Не грабить водителя и пассажиров.","Деморган 120 / Warn"],
+  ["1.7","Только крыши, куда можно забраться самому.","Деморган 60–120"],
+  ["1.8","Видео от каждой стороны, хранить 48 ч; водитель — полная запись.","-15 баллов"],
+  ["1.9","Не топить и не взрывать машины.","Деморган 120 / warn / -20 баллов"],
+  ["2.1","Из госов участвуют только FIB, LSPD, LSSD.","Деморган 30–90 / Warn"],
+  ["3.1","Фракционная одежда и маски (даже в гетто).","Деморган 30–60 / -10 баллов"],
+  ["3.2","Союзы запрещены.","-20 баллов"],
+  ["3.3","Ящики — только в матовозку.","-10 баллов / деморган 120"],
+  ["3.4","На грабящую банду нападает только мафия-крыша (или если банда стреляла первой).","-10 баллов"],
+  ["3.5","Задание — с 12:00 до 00:00; одна банда раз в 2 часа, разные — раз в 15 минут.","-20 баллов"],
+  ["3.7–3.8","Мафия-крыша может проследить фургон и потребовать: 15 000$ / 200 косяков / 45 бронежилетов / 500 материалов."],
+  ["3.9–3.11","Отказ — RP-стрела до 20 человек без союзов; победа мафии — все материалы; отказ от стрелы — пуш."],
+  ["3.12","Пуш — после одобрения, до 10 минут, не с 18:00 до 20:00.","-20 баллов"]]],
+ ["Поезд",[
+  ["4.1","IC-союзы разрешены."],
+  ["4.2","Не останавливать у ВЗХ во время события.","Деморган 120 / Warn / -40 баллов"],
+  ["4.3","Другие крайм-фракции не вмешиваются.","Деморган 60–120 / Warn / -40 баллов"],
+  ["4.4","Силовики могут перехватить машину (2 авто и 3 человека)."]]]
+]},
+{k:"graf",grp:"Криминал",sec:[
+ ["Война за граффити",[
+  ["1","IC-союзы запрещены.","-20 баллов"],
+  ["2","Все во фракционной одежде.","Деморган 30–60 / -20 баллов"],
+  ["3","Каждые 2 часа круглосуточно до PayDay; участвуют только банды."],
+  ["4","Можно убить члена другой банды без IC-причины (кроме зелёных зон и титульных)."],
+  ["5","Мафиям вмешиваться запрещено."]]]
+]},
+{k:"opas",grp:"Криминал",sec:[
+ ["Опасный район",[
+  ["1.1","Огонь без IC-причины на всей отмеченной территории."],
+  ["1.2–1.4","С 23:30 до 07:00 каждый день, для всех."],
+  ["1.5","Байт на въезд в гетто.","Деморган 10–30"],
+  ["1.6–1.7","Аптечки и наркотики можно в бою; лутерство не действует."],
+  ["1.8","Союзы запрещены.","Деморган 30–60 / -20 баллов"],
+  ["1.9","Нельзя убивать EMS, автобусы и такси, пожарных, дальнобойщиков, механиков."],
+  ["1.10–1.12","Добивать можно; SK и зелёные зоны — нельзя; PG, RK, MG не действуют."],
+  ["1.13","Госслужащим нельзя DM и добив.","Деморган 30–120"]]]
+]},
+{k:"blg",grp:"Blaine",sec:[
+ ["Госфракции",[
+  ["1.7","Нельзя на титульных районах. Исключения: рейд, штурм, GOV по веской причине, USSS с первыми лицами, приглашение члена крайма (с видео), EMS на вызове с сопровождением."],
+  ["1.22","Главный следящий может внести игрока в ЧС госфракций (на всех его персонажей)."],
+  ["3.15","При задержании разъяснить основания и права; дать адвоката/звонок."],
+  ["3.21","Нельзя штрафовать за парковку там, где виртуальная парковка."],
+  ["3.23","Личное ТС можно зарегистрировать: FIB 7+, LSPD 11+, LSSD 7+, NG 6+, USSS 14+; без тюнинга, чёрное (FIB/USSS/NG) или белое (LSPD/LSSD)."],
+  ["6.5","Военный билет — после 4 дней службы и 6 звания (после дня блата/перевода — через 7 дней)."],
+  ["7.8","Weazel News не публикует бесплатно рекламу бизнеса."],
+  ["8.12–8.13","Срок заключённого меняют не чаще раза в 15 минут; больше чем на 60 минут — с прокуратурой."]]],
+ ["Рейды",[
+  ["2.2","Руководят FIB/LSSD 9+, LSPD 13+."],
+  ["2.7","Дело с раскрытием лидера (счётчик ≥2) пишут агенты FIB."],
+  ["2.10","Следующий рейд — 5 суток после удачного, 3 суток после неудачного."],
+  ["2.11","Сообщить криминалу факт и время рейда может только причастный сотрудник CID; получатель записывает видео."]]],
+ ["Внешний вид",[
+  ["1.1","Свободная форма: GOV, FIB 7+, LSPD 11+, LSSD 7+."],
+  ["1.2","На поставках, поезде, air-drop, Ammunation, рейдах — функциональная форма."],
+  ["1.3","Маски можно спецотделам: GOV — SAD, UD; FIB — ATF, CID; LSPD — DB, SWAT; LSSD — DD, SR; NG — DF, USAF; SASPA — FAS."]]],
+ ["Штурм титульного района",[
+  ["1.1–1.2","Штурм — куда скрылись нарушители; начать в течение 90 минут после фиксации."],
+  ["1.3–1.4","Видео — на боди-камеру; лицензию у фракции не отзывать."],
+  ["1.5","Не за 30 минут до ВЗХ/капта/бизвара и не в течение 10 минут после."],
+  ["2.1–2.3","Минимум 12 человек, видео от 1 сотрудника, отчёт в канале ЧП и одобрение куратора."],
+  ["2.4","На титульном — не дольше 10 минут."],
+  ["2.5","Раз в сутки (при массовых нарушениях — дважды)."],
+  ["2.6","Обязательны FIB 8+, LSPD 12+, LSSD 8+."],
+  ["2.7–2.8","Авто на титульном не обыскивать; коды с планшета не отправлять."],
+  ["3.1","Отбивать помогает только союзник."],
+  ["Прил. 1","Причины: уход после массовой перестрелки (5+), теракт, неотмытые меченые купюры, раскрытие агента с угрозой ему, уход от погони, машина Humane Labs, сбитый вертолёт, массовая стрельба по силовикам (5+), GPS-трекер на машине."]]]
+]},
+{k:"blc",grp:"Blaine",sec:[
+ ["Банды и мафии",[
+  ["1.3","Можно уходить от погони на свой или союзный титульный район."],
+  ["1.10","Премии — по списку с суммами, с одобрения куратора."],
+  ["6.32","Лутерство багажников на титульных районах (кроме рейда и обмена с разрешения старших).","Деморган 120 / бан от 3 дней"]]],
+ ["Выкупы (Приложение #1)",[
+  ["GOV","16 р. — 50 000$; 17 — 55 000$; 18 — 65 000$; 19 — 80 000$; 20 — 110 000$; вице-губернатор — 120 000$ (2 заключённых); губернатор — 160 000$ (3 заключённых)."],
+  ["NG","Полковник — 50 000$; Генерал-Майор — 70 000$; Генерал-Лейтенант — 110 000$; Генерал Армии — 160 000$."],
+  ["LSPD","12 р. — 50 000$; 13 — 70 000$; Зам. шефа — 100 000$; Шеф — 150 000$."],
+  ["LSSD","8 р. — 50 000$; 9 — 70 000$; Зам. шерифа — 100 000$; Шериф — 150 000$."],
+  ["FIB","8 р. — 50 000$; 9 — 70 000$; Зам. директора — 110 000$; Директор — 160 000$."],
+  ["SASPA","10 р. — 50 000$; 11 — 70 000$; 12 — 100 000$; Начальник тюрьмы — 150 000$."],
+  ["EMS","11 р. — 40 000$; 12 — 50 000$; 13 — 75 000$; Главный врач — 100 000$. Администрацию больницы на срочном вызове не похищать."]]],
+ ["Капты и бизвары",[
+  ["1.11–1.15","Без записи через захват игры в OBS, все в голосовом канале фракции, холодное оружие — раз в сутки, переигровка по решению администрации, огонь с 09:45 на таймере."]]],
+ ["Форт-Занкудо и ФТ",[
+  ["1.1","Перед нападением — комплект ЭМИ.","Деморган от 120"],
+  ["1.2–1.6","Видео всего нападения; без перекрытия дорог и КПП; в /d — только после отключения света; щиток не блокировать; без транспорта на территории."],
+  ["2.1–2.2","FZ: от 20 человек; Пн, Вт, Ср, Пт, Сб, Вс с 15:00 до 21:00; не без лидера NG и не до рестарта после назначения нового."],
+  ["2.3–2.5","FZ: не больше 3 раз в неделю (через 48 ч), 1 IC-союз; другая фракция — через 180 минут."],
+  ["2.6–2.7","Бараки разгрузить и избавиться от них; интерьеры не захватывать."],
+  ["3.1","NG: бараки на месте спавна, заправлены, не блокировать."],
+  ["4.1–4.5","ФТ: от 10 человек, 13:00–23:00, Вт–Вс; другая фракция — через 60 минут; на территории не дольше 15 минут."],
+  ["5.1–5.2","SASPA может стрелять по помогающим заключённым и патрулировать 30 минут после отбития."]]]
+]}
+];
+
+</script>
+<script>
+const CATS={g:{n:"Госфракции",d:"LSPD, армия или FIB",i:"g"},m:{n:"Мафия",d:"Любая из пяти мафий",i:"m"},h:{n:"Гетто",d:"Любая из пяти банд",i:"h"}};
+const MODES={learn:{n:"Обучение",d:"Чаще дают твои ошибки, ошибся — сразу видишь пункт",i:"i-book"},rate:{n:"Рейтинг",d:"Случайные вопросы, только баллы",i:"i-cup"}};
+const COUNTS=[10,20,30,50,0];
+const st={cat:"g",mode:"learn",count:20};
+let run=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const n1=n%10;return n>10&&n<20?c:n1>1&&n1<5?b:n1==1?a:c};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- хранилище и профили ---------- */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const PREFIX="g5lt_";
+let profiles=LS.get(PREFIX+"profiles",["Игрок 1"]);
+let me=LS.get(PREFIX+"current",profiles[0]);
+if(!profiles.includes(me))me=profiles[0];
+const key=k=>PREFIX+"p:"+me+":"+k;
+let S={};               // статистика: {hash:{w:ошибок,c:верных,s:серия верных подряд,l:последний ответ 1/0,t:время}}
+function loadMe(){S=LS.get(key("stats"),{});}
+function saveS(){LS.set(key("stats"),S)}
+loadMe();
+
+/* стабильный id вопроса по тексту — не сбивается при добавлении новых вопросов */
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
+Q.forEach(q=>q.h=hash(q[1]+"|"+q[3]));
+const pool=c=>Q.filter(q=>q[0].includes(c));
+const isErr=q=>S[q.h]&&S[q.h].l===0;
+const isLearned=q=>S[q.h]&&S[q.h].s>=3;
+const errs=c=>pool(c).filter(isErr);
+
+/* вес вопроса для умного подбора */
+function weight(q){
+  const x=S[q.h];
+  if(!x)return 3;                       // новый
+  if(x.l===0)return 10+Math.min(x.w,5); // последний ответ неверный
+  const byStreak=[3,1.2,0.6,0.25,0.1][Math.min(x.s,4)];
+  return byStreak+0.3*Math.min(x.w,5);  // часто ошибался раньше — чуть чаще
+}
+/* взвешенная выборка без повторов (Efraimidis–Spirakis) */
+function smartPick(list,n){
+  if(n){ // до 40% теста — гарантированно вопросы с ошибками
+    const e=shuffle(list.filter(isErr)).slice(0,Math.ceil(n*0.4));
+    const rest=list.filter(q=>!e.includes(q));
+    return shuffle(e.concat(weighted(rest,n-e.length)));
+  }
+  return weighted(list,0);
+}
+function weighted(list,n){
+  const k=list.map(q=>({q,k:Math.pow(Math.random(),1/weight(q))}));
+  k.sort((a,b)=>b.k-a.k);
+  return (n?k.slice(0,n):k).map(o=>o.q);
+}
+function record(q,ok){
+  const x=S[q.h]||{w:0,c:0,s:0,l:1,t:0};
+  if(ok){x.c++;x.s++;x.l=1}else{x.w++;x.s=0;x.l=0}
+  x.t=Date.now();S[q.h]=x;saveS();
+}
+
+/* ---------- профили UI ---------- */
+function renderProfiles(){
+  $("pSel").innerHTML=profiles.map(p=>`<option ${p===me?"selected":""}>${esc(p)}</option>`).join("")+`<option value="__new">+ Новый игрок</option>`;
+}
+$("pSel").onchange=e=>{
+  let v=e.target.value;
+  if(v==="__new"){
+    const n=(prompt("Имя игрока (например, ник в игре):")||"").trim().slice(0,30);
+    if(!n||profiles.includes(n)){renderProfiles();return}
+    profiles.push(n);LS.set(PREFIX+"profiles",profiles);v=n;
+  }
+  me=v;LS.set(PREFIX+"current",me);loadMe();renderProfiles();renderMenu();
+};
+$("pDel").onclick=()=>{
+  if(profiles.length<2){alertBox("Это единственный профиль. Создайте ещё один, прежде чем удалять этот.");return}
+  if(!confirm(`Удалить профиль «${me}» и весь его прогресс? Это нельзя отменить.`))return;
+  ["stats","best_g","best_m","best_h"].forEach(k=>LS.del(key(k)));
+  profiles=profiles.filter(p=>p!==me);LS.set(PREFIX+"profiles",profiles);
+  me=profiles[0];LS.set(PREFIX+"current",me);loadMe();renderProfiles();renderMenu();
+};
+function alertBox(t){$("smartNote").innerHTML=`<span style="color:#ff8197">${esc(t)}</span>`}
+
+/* ---------- меню ---------- */
+function setCat(c){st.cat=c;document.body.dataset.cat=c;["qEmb","qWm"].forEach(id=>$(id).setAttribute("href","#i-"+c))}
+function show(id){["menu","quiz","result","rules"].forEach(s=>$(s).classList.toggle("hide",s!==id));$("hero").classList.toggle("hide",id!=="menu");window.scrollTo(0,0)}
+
+function renderMenu(){
+  $("cats").innerHTML=Object.entries(CATS).map(([k,c])=>`<button class="fac ${st.cat===k?"sel":""}" data-c="${k}"><span class="tick">✓</span><h3>${c.n}</h3><div class="who">${c.d}</div><span class="cnt">${pool(k).length} ${plural(pool(k).length,"вопрос","вопроса","вопросов")}</span><svg><use href="#i-${c.i}"/></svg></button>`).join("");
+  $("modes").innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode ${st.mode===k?"sel":""}" data-m="${k}"><span class="mi"><svg><use href="#${m.i}"/></svg></span><span><b>${m.n}</b><small>${m.d}</small></span></button>`).join("");
+  $("counts").innerHTML=COUNTS.map(n=>`<button class="chip ${st.count===n?"sel":""}" data-n="${n}">${n||"Все "+pool(st.cat).length}</button>`).join("");
+  const p=pool(st.cat),tot=p.length,learned=p.filter(isLearned).length,er=p.filter(isErr).length,seen=p.filter(q=>S[q.h]).length,mid=seen-learned-er;
+  const best=LS.get(key("best_"+st.cat),null);
+  $("catStats").innerHTML=`<div>Выучено<b>${learned} из ${tot}</b></div><div>Ошибок к повторению<b>${er}</b></div><div>Рекорд в рейтинге<b>${best?best.pct+"% · "+best.ok+" из "+best.total:"пока нет"}</b></div>`;
+  $("smartNote").innerHTML=`Прогресс игрока <b>${esc(me)}</b> по направлению «${CATS[st.cat].n}»
+    <div class="prog"><i class="p1" style="width:${learned/tot*100}%"></i><i class="p2" style="width:${mid/tot*100}%"></i><i class="p3" style="width:${er/tot*100}%"></i></div>
+    <div class="legend"><span class="l1">выучено ${learned}</span><span class="l2">в процессе ${mid}</span><span class="l3">ошибки ${er}</span><span class="l4">не встречались ${tot-seen}</span></div>`;
+  $("errBtn").disabled=!er;
+  $("errBtn").textContent=er?`Работа над ошибками (${er})`:"Работа над ошибками";
+}
+$("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(b){setCat(b.dataset.c);renderMenu()}};
+$("modes").onclick=e=>{const b=e.target.closest("[data-m]");if(b){st.mode=b.dataset.m;renderMenu()}};
+$("counts").onclick=e=>{const b=e.target.closest("[data-n]");if(b){st.count=+b.dataset.n;renderMenu()}};
+$("resetBtn").onclick=()=>{
+  if(!confirm(`Сбросить прогресс игрока «${me}» по направлению «${CATS[st.cat].n}»?`))return;
+  pool(st.cat).forEach(q=>delete S[q.h]);saveS();LS.del(key("best_"+st.cat));renderMenu();
+};
+
+/* ---------- тест ---------- */
+function start(list,mode,label){run={list,mode,label,i:0,ok:0,mist:[],t0:Date.now(),answered:false};show("quiz");renderQ()}
+$("startBtn").onclick=()=>{
+  const p=pool(st.cat);
+  const l=st.mode==="learn"?smartPick(p,st.count):(st.count?shuffle(p).slice(0,st.count):shuffle(p));
+  start(l,st.mode,MODES[st.mode].n);
+};
+$("errBtn").onclick=$("rErrBtn").onclick=()=>{const l=shuffle(errs(st.cat));if(!l.length){renderMenu();show("menu");return}start(l,"learn","Работа над ошибками")};
+
+function badge(q){
+  const x=S[q.h];
+  if(!x)return `<span class="qbadge new">Новый вопрос</span>`;
+  if(x.l===0)return `<span class="qbadge err">Ошибался ${x.w} ${plural(x.w,"раз","раза","раз")}</span>`;
+  if(x.s>=3)return `<span class="qbadge good">Выучен</span>`;
+  return x.w?`<span class="qbadge err">Ошибок раньше: ${x.w}</span>`:"";
+}
+function renderQ(){
+  const q=run.list[run.i];run.answered=false;
+  run.opts=shuffle(q[4].map((t,i)=>({t,ok:i===0})));
+  $("qTitle").textContent=CATS[st.cat].n;
+  $("qMeta").textContent=`${run.label} · вопрос ${run.i+1} из ${run.list.length}`;
+  $("qScore").textContent=run.ok;
+  $("qBar").style.width=(run.i/run.list.length*100)+"%";
+  $("qTag").innerHTML=esc(SRC[q[1]].t)+(run.mode==="learn"?badge(q):"");
+  $("qText").textContent=q[3];
+  $("qAns").innerHTML=run.opts.map((o,i)=>`<button class="a" data-i="${i}"><span class="k">${i+1}</span><span>${esc(o.t)}</span></button>`).join("");
+  $("qFb").className="fb";$("qFb").innerHTML="";
+  $("nextBtn").disabled=true;
+  $("nextBtn").textContent=run.i===run.list.length-1?"Показать результат":"Дальше";
+}
+function ruleHtml(q){const s=SRC[q[1]];const has=RULES.some(r=>r.k===q[1]);
+  return `<div class="rule"><div class="src">${esc(s.t)} · пункт ${esc(q[2])}</div>${esc(q[5])}<div style="margin-top:8px;display:flex;gap:16px;flex-wrap:wrap">${has?`<button class="linkbtn" data-doc="${q[1]}">Открыть в разделе правил</button>`:""}<a href="${s.u}" target="_blank" rel="noopener">Тема на форуме</a></div></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-doc]");if(b){openRules(b.dataset.doc)}});
+function answer(i){
+  if(run.answered)return;run.answered=true;
+  const q=run.list[run.i],o=run.opts[i],btns=$("qAns").querySelectorAll(".a");
+  btns.forEach((b,j)=>{b.disabled=true;if(run.opts[j].ok)b.classList.add("ok");else if(j!==i)b.classList.add("dim")});
+  record(q,o.ok);
+  if(o.ok)run.ok++;else{btns[i].classList.add("bad");run.mist.push({q,your:o.t})}
+  const fb=$("qFb");
+  if(run.mode==="learn"){
+    if(o.ok){const x=S[q.h];fb.className="fb show good";fb.innerHTML=`<div class="h">Верно${x.s>=3?" · вопрос выучен":x.s>1?` · ${x.s} подряд`:""}</div><button class="linkbtn" id="showRule">Показать пункт правил</button><div id="ruleBox"></div>`;
+      $("showRule").onclick=()=>{$("ruleBox").innerHTML=ruleHtml(q);$("showRule").remove()}}
+    else{fb.className="fb show wrong";fb.innerHTML=`<div class="h">Неверно</div>Правильный ответ: <b>${esc(q[4][0])}</b>${ruleHtml(q)}`}
+  }else{fb.className="fb show "+(o.ok?"good":"wrong");fb.innerHTML=`<div class="h">${o.ok?"Верно":"Неверно"}</div>`}
+  $("qScore").textContent=run.ok;
+  $("nextBtn").disabled=false;$("nextBtn").focus({preventScroll:true});
+}
+$("qAns").onclick=e=>{const b=e.target.closest(".a");if(b)answer(+b.dataset.i)};
+$("nextBtn").onclick=()=>{if(!run.answered)return;run.i++;if(run.i<run.list.length){renderQ();window.scrollTo({top:0})}else finish()};
+$("quitBtn").onclick=()=>{renderMenu();show("menu")};
+document.addEventListener("keydown",e=>{
+  if($("quiz").classList.contains("hide")||e.target.tagName==="INPUT")return;
+  if(/^[1-4]$/.test(e.key)&&!run.answered)answer(+e.key-1);
+  else if(e.key==="Enter"&&run.answered){e.preventDefault();$("nextBtn").click()}
+});
+
+function finish(){
+  const total=run.list.length,pct=Math.round(run.ok/total*100),sec=Math.round((Date.now()-run.t0)/1000);
+  let rec="";
+  if(run.mode==="rate"){const best=LS.get(key("best_"+st.cat),null);if(!best||pct>best.pct||(pct===best.pct&&total>best.total)){LS.set(key("best_"+st.cat),{pct,ok:run.ok,total});rec=" · новый рекорд"}}
+  $("rTitle").textContent=CATS[st.cat].n+" · "+run.label+rec;
+  $("rPct").textContent=pct+"%";
+  $("rGrade").textContent=pct>=90?"Готов к обзвону":pct>=75?"Почти готов, добей ошибки":pct>=50?"Нужно подучить":"Начни с текстов правил";
+  const er=errs(st.cat).length;
+  $("rStats").innerHTML=`Верно <b>${run.ok} из ${total}</b> · время <b>${Math.floor(sec/60)} мин ${sec%60} с</b> · ошибок к повторению <b>${er}</b>`;
+  const arc=$("ringArc");arc.style.strokeDashoffset=540.35;
+  const cs=getComputedStyle(document.body);
+  document.querySelector("#ringG .s1").setAttribute("stop-color",cs.getPropertyValue("--a1"));
+  document.querySelector("#ringG .s2").setAttribute("stop-color",cs.getPropertyValue("--a2"));
+  $("rMist").innerHTML=run.mist.length?`<h3>Разбор ошибок: ${run.mist.length}</h3>`+run.mist.map(m=>`<div class="item"><div class="q">${esc(m.q[3])}</div><div class="your">Ваш ответ: ${esc(m.your)}</div><div class="right">Правильно: ${esc(m.q[4][0])}</div>${ruleHtml(m.q)}</div>`).join(""):`<p style="color:var(--ok);font-weight:700">Ни одной ошибки.</p>`;
+  $("rErrBtn").disabled=!er;
+  show("result");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{arc.style.strokeDashoffset=540.35*(1-pct/100)}));
+}
+$("againBtn").onclick=()=>{const l=run.mode==="learn"&&run.label!=="Работа над ошибками"?smartPick(pool(st.cat),run.list.length):shuffle(run.list);start(l,run.mode,run.label)};
+$("menuBtn").onclick=()=>{renderMenu();show("menu")};
+
+/* ---------- тексты правил ---------- */
+let curDoc=RULES[0].k;
+function renderNav(){
+  const grps=[...new Set(RULES.map(r=>r.grp))];
+  $("rNav").innerHTML=grps.map(g=>`<h4>${esc(g)}</h4>`+RULES.filter(r=>r.grp===g).map(r=>`<button data-k="${r.k}" class="${r.k===curDoc&&!$("rSearch").value.trim()?"sel":""}">${esc((t=>t[0].toUpperCase()+t.slice(1))(SRC[r.k].t.replace(/^Blaine: /,"")))}</button>`).join("")).join("");
+}
+const hl=(t,f)=>{if(!f)return esc(t);const i=t.toLowerCase().indexOf(f);if(i<0)return esc(t);return esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+f.length))+"</mark>"+esc(t.slice(i+f.length))};
+function itemHtml(it,f){return `<div class="ri ${f?"hit":""}"><div class="n">${esc(it[0])}</div><div class="x">${hl(it[1],f)}${it[2]?`<br><span class="pun">${esc(it[2])}</span>`:""}</div></div>`}
+function renderDoc(){
+  const f=$("rSearch").value.trim().toLowerCase();
+  if(f.length>=2){
+    let out="",n=0;
+    RULES.forEach(r=>r.sec.forEach(([h,items])=>{const m=items.filter(it=>(it[1]+" "+(it[2]||"")).toLowerCase().includes(f));if(m.length){n+=m.length;out+=`<h3>${esc(SRC[r.k].t)} · ${esc(h)}</h3>`+m.map(it=>itemHtml(it,f)).join("")}}));
+    $("rDoc").innerHTML=`<h2>Поиск</h2><div class="rhint">Найдено пунктов: ${n}</div>`+(out||`<p class="rhint">Ничего не найдено. Попробуйте другое слово.</p>`);
+  }else{
+    const r=RULES.find(x=>x.k===curDoc);
+    $("rDoc").innerHTML=`<h2>${esc(SRC[r.k].t)}</h2><div class="src"><a href="${SRC[r.k].u}" target="_blank" rel="noopener">Оригинал на форуме</a></div>`+r.sec.map(([h,items])=>`<h3>${esc(h)}</h3>`+items.map(it=>itemHtml(it,"")).join("")).join("");
+  }
+  renderNav();
+}
+function openRules(k){if(k)curDoc=k;$("rSearch").value="";show("rules");renderDoc()}
+$("rNav").onclick=e=>{const b=e.target.closest("[data-k]");if(b){curDoc=b.dataset.k;$("rSearch").value="";renderDoc();if(innerWidth<760)$("rDoc").scrollIntoView({behavior:"smooth"})}};
+$("rSearch").oninput=renderDoc;
+$("rulesBtn").onclick=()=>openRules();
+$("rBack").onclick=()=>{renderMenu();show("menu")};
+
+/* ---------- перенос прогресса ---------- */
+$("syncBtn").onclick=()=>$("syncPanel").classList.toggle("hide");
+function packMe(){const best={};"gmh".split("").forEach(c=>{const b=LS.get(key("best_"+c),null);if(b)best[c]=b});return btoa(unescape(encodeURIComponent(JSON.stringify({v:1,n:me,s:S,b:best}))))}
+function mergeIn(d){
+  let n=0;for(const h in d.s){const a=S[h],b=d.s[h];if(!a||(b.t||0)>(a.t||0)){S[h]=b;n++}}saveS();
+  for(const c in (d.b||{})){const cur=LS.get(key("best_"+c),null),b=d.b[c];if(!cur||b.pct>cur.pct)LS.set(key("best_"+c),b)}
+  return n;
+}
+$("expBtn").onclick=async()=>{const code=packMe();$("syncText").value=code;$("syncText").select();
+  try{await navigator.clipboard.writeText(code);$("syncMsg").textContent="Код скопирован. Отправь его себе и вставь на другом устройстве."}catch(e){$("syncMsg").textContent="Код в поле выше — скопируй его вручную."}};
+$("impBtn").onclick=()=>{
+  try{const d=JSON.parse(decodeURIComponent(escape(atob($("syncText").value.trim()))));if(!d.s)throw 0;
+    const n=mergeIn(d);$("syncMsg").textContent=`Готово: обновлено вопросов — ${n}.`;renderMenu()}
+  catch(e){$("syncMsg").textContent="Код не распознан. Скопируй его целиком и попробуй ещё раз."}};
+/* старт */
+LS.del("err_g");LS.del("err_m");LS.del("err_h");LS.del("best_g");LS.del("best_m");LS.del("best_h");
+setCat("g");renderProfiles();renderMenu();
+
+</script>
+</body>
+</html>
