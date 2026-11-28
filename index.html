@@ -1445,8 +1445,7 @@ function answer(i){
   if(o.ok)run.ok++;else{btns[i].classList.add("bad");run.mist.push({q,your:o.t})}
   const fb=$("qFb");
   if(run.mode==="learn"){
-    if(o.ok){const x=S[q.h];fb.className="fb show good";fb.innerHTML=`<div class="h">Верно · ${x.s>=LEARN?"вопрос выучен":`${x.s} из ${LEARN} подряд до «Выучено»`}</div><button class="linkbtn" id="showRule">Показать пункт правил</button><div id="ruleBox"></div>`;
-      $("showRule").onclick=()=>{$("ruleBox").innerHTML=ruleHtml(q);$("showRule").remove()}}
+    if(o.ok){const x=S[q.h];fb.className="fb show good";fb.innerHTML=`<div class="h">Верно · ${x.s>=LEARN?"вопрос выучен":`${x.s} из ${LEARN} подряд до «Выучено»`}</div>${ruleHtml(q)}`}
     else{fb.className="fb show wrong";fb.innerHTML=`<div class="h">Неверно</div>Правильный ответ: <b>${esc(q[4][0])}</b>${ruleHtml(q)}`}
   }else{fb.className="fb show "+(o.ok?"good":"wrong");fb.innerHTML=`<div class="h">${o.ok?"Верно":"Неверно"}</div>`}
   $("qScore").textContent=run.ok;
