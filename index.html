@@ -1508,9 +1508,9 @@ $("rulesBtn").onclick=()=>openRules();
 $("rBack").onclick=()=>{renderMenu();show("menu")};
 
 /* ---------- облачная синхронизация (Firestore REST) ---------- */
-const FB={project:"__FB_PROJECT__",key:"__FB_KEY__"};
+const FB={project:"gta5rp-leader-trainer",key:"AIzaSyCwW-AVp2uMBH-PXZobO1YwQ9MOVJj3pnM"};
 const FB_URL=id=>`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/progress/${id}?key=${FB.key}`;
-const cloudOn=()=>FB.key.indexOf("__")!==0;
+const cloudOn=()=>!!FB.key;
 let cloud=null,pushT=null;
 function loadCloud(){cloud=LS.get(key("cloud"),null);renderCloud()}
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
