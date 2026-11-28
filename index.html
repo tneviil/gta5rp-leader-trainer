@@ -168,6 +168,10 @@ summary span{color:var(--mut);font-weight:600;font-size:13px;margin-left:auto}
 .pleft{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .plab{font:15px "Russo One",system-ui,sans-serif}
 .psel{background:rgba(0,0,0,.35);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:700 15px Manrope,system-ui,sans-serif}
+.cloud{font-size:13px;font-weight:700;color:var(--mut)}
+.cloud.on{color:var(--ok)}.cloud.err{color:#ff8197}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.cform{grid-template-columns:1fr}}
 /* SMART + RULES */
 .smart{margin-top:14px;font-size:13.5px;color:var(--mut)}
 .smart b{color:var(--txt)}
@@ -287,8 +291,21 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:34px}
 <!-- ===== MENU ===== -->
 <section id="menu">
   <div class="panel pbar">
-    <div class="pleft"><span class="plab">Игрок</span><select id="pSel" class="psel" aria-label="Профиль игрока"></select><button class="linkbtn" id="pDel">Удалить профиль</button></div>
-    <button class="btn ghost" id="syncBtn">Перенос прогресса</button>
+    <div class="pleft"><span class="plab">Твой прогресс</span><span class="cloud">сохраняется в этом браузере</span></div>
+    <div class="pleft"><span class="cloud" id="cloudState"></span><button class="btn ghost" id="cloudBtn">Синхронизация</button><button class="btn ghost" id="syncBtn">Перенос кодом</button></div>
+  </div>
+  <div class="panel hide" id="cloudPanel">
+    <h2 class="step"><b>☁</b>Синхронизация телефона и компьютера</h2>
+    <div id="cloudOut">
+      <p class="help" style="margin:0 0 12px">Придумай ник и PIN-код. Введи те же ник и PIN на любом устройстве — прогресс подтянется сам и будет сохраняться после каждого ответа. PIN никуда не отправляется в открытом виде, но не используй пароли от других сервисов.</p>
+      <div class="cform"><input class="search" id="cNick" placeholder="Ник (например, Lawrence_Coxjan)" maxlength="40" autocomplete="username"><input class="search" id="cPin" placeholder="PIN-код, 4–8 цифр" inputmode="numeric" maxlength="8" type="password" autocomplete="current-password"></div>
+      <div class="actions" style="margin-top:0"><button class="btn" id="cLogin">Включить синхронизацию</button></div>
+    </div>
+    <div id="cloudIn" class="hide">
+      <p class="help" style="margin:0 0 12px">Синхронизация включена для ника <b id="cNickShow"></b>. Ответы сохраняются в облако автоматически. Чтобы продолжить на другом устройстве, открой сайт там и введи тот же ник и PIN.</p>
+      <div class="actions" style="margin-top:0"><button class="btn ghost" id="cNow">Синхронизировать сейчас</button><button class="btn ghost" id="cLogout">Отключить на этом устройстве</button></div>
+    </div>
+    <div class="smart" id="cMsg"></div>
   </div>
   <div class="panel hide" id="syncPanel">
     <h2 class="step"><b>⇄</b>Перенос прогресса между устройствами</h2>
@@ -318,7 +335,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;margin-top:34px}
   </div>
   <div class="panel help">
     <b>Как работает память.</b> Сайт запоминает каждый твой ответ прямо в браузере. В режиме «Обучение» вопросы, где ты ошибся, выпадают чаще всего, новые — чуть чаще обычного, а те, на которые ты подряд отвечаешь правильно, — всё реже. Вопрос считается выученным после трёх верных ответов подряд. В «Рейтинге» вопросы случайные, чтобы результат был честным, но ответы тоже записываются. «Работа над ошибками» — все вопросы, где твой последний ответ был неверным. Клавиши: <kbd>1</kbd>–<kbd>4</kbd> выбрать ответ, <kbd>Enter</kbd> дальше.
-    <div style="margin-top:12px"><button class="linkbtn" id="resetBtn">Сбросить прогресс по этому направлению</button></div>
+    <div style="margin-top:12px"><button class="linkbtn" id="resetBtn">Сбросить мой прогресс по этому направлению</button></div>
   </div>
 </section>
 
@@ -1315,13 +1332,12 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 /* ---------- хранилище и профили ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const PREFIX="g5lt_";
-let profiles=LS.get(PREFIX+"profiles",["Игрок 1"]);
-let me=LS.get(PREFIX+"current",profiles[0]);
-if(!profiles.includes(me))me=profiles[0];
-const key=k=>PREFIX+"p:"+me+":"+k;
+const key=k=>PREFIX+k;
+/* перенос данных из старой версии с профилями */
+(()=>{const old=LS.get(PREFIX+"current",null)||"Игрок 1";if(LS.get(key("stats"),null)===null){["stats","best_g","best_m","best_h","cloud"].forEach(k=>{const v=LS.get(PREFIX+"p:"+old+":"+k,null);if(v!==null)LS.set(key(k),v)})}})();
 let S={};               // статистика: {hash:{w:ошибок,c:верных,s:серия верных подряд,l:последний ответ 1/0,t:время}}
 function loadMe(){S=LS.get(key("stats"),{});}
-function saveS(){LS.set(key("stats"),S)}
+function saveS(){LS.set(key("stats"),S);cloudPushSoon()}
 loadMe();
 
 /* стабильный id вопроса по тексту — не сбивается при добавлении новых вопросов */
@@ -1360,26 +1376,6 @@ function record(q,ok){
   x.t=Date.now();S[q.h]=x;saveS();
 }
 
-/* ---------- профили UI ---------- */
-function renderProfiles(){
-  $("pSel").innerHTML=profiles.map(p=>`<option ${p===me?"selected":""}>${esc(p)}</option>`).join("")+`<option value="__new">+ Новый игрок</option>`;
-}
-$("pSel").onchange=e=>{
-  let v=e.target.value;
-  if(v==="__new"){
-    const n=(prompt("Имя игрока (например, ник в игре):")||"").trim().slice(0,30);
-    if(!n||profiles.includes(n)){renderProfiles();return}
-    profiles.push(n);LS.set(PREFIX+"profiles",profiles);v=n;
-  }
-  me=v;LS.set(PREFIX+"current",me);loadMe();renderProfiles();renderMenu();
-};
-$("pDel").onclick=()=>{
-  if(profiles.length<2){alertBox("Это единственный профиль. Создайте ещё один, прежде чем удалять этот.");return}
-  if(!confirm(`Удалить профиль «${me}» и весь его прогресс? Это нельзя отменить.`))return;
-  ["stats","best_g","best_m","best_h"].forEach(k=>LS.del(key(k)));
-  profiles=profiles.filter(p=>p!==me);LS.set(PREFIX+"profiles",profiles);
-  me=profiles[0];LS.set(PREFIX+"current",me);loadMe();renderProfiles();renderMenu();
-};
 function alertBox(t){$("smartNote").innerHTML=`<span style="color:#ff8197">${esc(t)}</span>`}
 
 /* ---------- меню ---------- */
@@ -1393,7 +1389,7 @@ function renderMenu(){
   const p=pool(st.cat),tot=p.length,learned=p.filter(isLearned).length,er=p.filter(isErr).length,seen=p.filter(q=>S[q.h]).length,mid=seen-learned-er;
   const best=LS.get(key("best_"+st.cat),null);
   $("catStats").innerHTML=`<div>Выучено<b>${learned} из ${tot}</b></div><div>Ошибок к повторению<b>${er}</b></div><div>Рекорд в рейтинге<b>${best?best.pct+"% · "+best.ok+" из "+best.total:"пока нет"}</b></div>`;
-  $("smartNote").innerHTML=`Прогресс игрока <b>${esc(me)}</b> по направлению «${CATS[st.cat].n}»
+  $("smartNote").innerHTML=`Твой прогресс по направлению «${CATS[st.cat].n}»
     <div class="prog"><i class="p1" style="width:${learned/tot*100}%"></i><i class="p2" style="width:${mid/tot*100}%"></i><i class="p3" style="width:${er/tot*100}%"></i></div>
     <div class="legend"><span class="l1">выучено ${learned}</span><span class="l2">в процессе ${mid}</span><span class="l3">ошибки ${er}</span><span class="l4">не встречались ${tot-seen}</span></div>`;
   $("errBtn").disabled=!er;
@@ -1403,7 +1399,7 @@ $("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(b){setCat(b.datase
 $("modes").onclick=e=>{const b=e.target.closest("[data-m]");if(b){st.mode=b.dataset.m;renderMenu()}};
 $("counts").onclick=e=>{const b=e.target.closest("[data-n]");if(b){st.count=+b.dataset.n;renderMenu()}};
 $("resetBtn").onclick=()=>{
-  if(!confirm(`Сбросить прогресс игрока «${me}» по направлению «${CATS[st.cat].n}»?`))return;
+  if(!confirm(`Сбросить твой прогресс по направлению «${CATS[st.cat].n}»?`))return;
   pool(st.cat).forEach(q=>delete S[q.h]);saveS();LS.del(key("best_"+st.cat));renderMenu();
 };
 
@@ -1511,9 +1507,55 @@ $("rSearch").oninput=renderDoc;
 $("rulesBtn").onclick=()=>openRules();
 $("rBack").onclick=()=>{renderMenu();show("menu")};
 
+/* ---------- облачная синхронизация (Firestore REST) ---------- */
+const FB={project:"__FB_PROJECT__",key:"__FB_KEY__"};
+const FB_URL=id=>`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/progress/${id}?key=${FB.key}`;
+const cloudOn=()=>FB.key.indexOf("__")!==0;
+let cloud=null,pushT=null;
+function loadCloud(){cloud=LS.get(key("cloud"),null);renderCloud()}
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function bests(){const best={};"gmh".split("").forEach(c=>{const b=LS.get(key("best_"+c),null);if(b)best[c]=b});return best}
+function setCloudState(t,cls){const e=$("cloudState");e.textContent=t;e.className="cloud "+(cls||"")}
+function renderCloud(){
+  if(!cloudOn()){$("cloudBtn").classList.add("hide");setCloudState("");return}
+  $("cloudOut").classList.toggle("hide",!!cloud);$("cloudIn").classList.toggle("hide",!cloud);
+  if(cloud){$("cNickShow").textContent=cloud.nick;setCloudState("☁ "+cloud.nick,"on")}else setCloudState("☁ не подключено")
+}
+async function cloudPull(){
+  const r=await fetch(FB_URL(cloud.id));
+  if(r.status===404)return 0;
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const j=await r.json();const d=JSON.parse(j.fields.data.stringValue);
+  let n=0;for(const h in d.s){const x=S[h],y=d.s[h];if(!x||(y.t||0)>(x.t||0)){S[h]=y;n++}}LS.set(key("stats"),S);
+  for(const c in (d.b||{})){const cur=LS.get(key("best_"+c),null),b=d.b[c];if(!cur||b.pct>cur.pct)LS.set(key("best_"+c),b)}
+  return n;
+}
+async function cloudPush(){
+  if(!cloud||!cloudOn())return;
+  const body={fields:{data:{stringValue:JSON.stringify({v:1,n:cloud.nick,s:S,b:bests()})},updated:{integerValue:String(Date.now())}}};
+  const r=await fetch(FB_URL(cloud.id),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+}
+function cloudPushSoon(){if(!cloud)return;clearTimeout(pushT);setCloudState("☁ сохраняю…","on");pushT=setTimeout(async()=>{try{await cloudPush();setCloudState("☁ "+cloud.nick+" · сохранено","on")}catch(e){setCloudState("☁ нет связи, сохраню позже","err")}},1500)}
+async function cloudSync(silent){
+  if(!cloud)return;
+  try{setCloudState("☁ синхронизация…","on");const n=await cloudPull();await cloudPush();setCloudState("☁ "+cloud.nick+" · сохранено","on");if(!silent)$("cMsg").textContent=n?`Подтянуто ответов с других устройств: ${n}.`:"Всё уже синхронизировано.";renderMenu()}
+  catch(e){setCloudState("☁ нет связи","err");if(!silent)$("cMsg").textContent="Не удалось связаться с облаком. Проверь интернет и попробуй ещё раз."}
+}
+$("cloudBtn").onclick=()=>{$("cloudPanel").classList.toggle("hide");$("syncPanel").classList.add("hide")};
+$("cLogin").onclick=async()=>{
+  const nick=$("cNick").value.trim(),pin=$("cPin").value.trim();
+  if(nick.length<3){$("cMsg").textContent="Ник — минимум 3 символа.";return}
+  if(!/^\d{4,8}$/.test(pin)){$("cMsg").textContent="PIN — от 4 до 8 цифр.";return}
+  cloud={nick,id:await sha(nick.toLowerCase()+"|"+pin+"|g5lt-v1")};LS.set(key("cloud"),cloud);$("cPin").value="";
+  renderCloud();await cloudSync(false);
+};
+$("cNow").onclick=()=>cloudSync(false);
+$("cLogout").onclick=()=>{LS.del(key("cloud"));cloud=null;renderCloud();$("cMsg").textContent="Синхронизация на этом устройстве отключена. Прогресс в облаке сохранён."};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")cloudSync(true)});
 /* ---------- перенос прогресса ---------- */
-$("syncBtn").onclick=()=>$("syncPanel").classList.toggle("hide");
-function packMe(){const best={};"gmh".split("").forEach(c=>{const b=LS.get(key("best_"+c),null);if(b)best[c]=b});return btoa(unescape(encodeURIComponent(JSON.stringify({v:1,n:me,s:S,b:best}))))}
+$("syncBtn").onclick=()=>{$("syncPanel").classList.toggle("hide");$("cloudPanel").classList.add("hide")};
+function packMe(){const best={};"gmh".split("").forEach(c=>{const b=LS.get(key("best_"+c),null);if(b)best[c]=b});return btoa(unescape(encodeURIComponent(JSON.stringify({v:1,s:S,b:best}))))}
 function mergeIn(d){
   let n=0;for(const h in d.s){const a=S[h],b=d.s[h];if(!a||(b.t||0)>(a.t||0)){S[h]=b;n++}}saveS();
   for(const c in (d.b||{})){const cur=LS.get(key("best_"+c),null),b=d.b[c];if(!cur||b.pct>cur.pct)LS.set(key("best_"+c),b)}
@@ -1527,7 +1569,7 @@ $("impBtn").onclick=()=>{
   catch(e){$("syncMsg").textContent="Код не распознан. Скопируй его целиком и попробуй ещё раз."}};
 /* старт */
 LS.del("err_g");LS.del("err_m");LS.del("err_h");LS.del("best_g");LS.del("best_m");LS.del("best_h");
-setCat("g");renderProfiles();renderMenu();
+setCat("g");loadCloud();renderMenu();cloudSync(true);
 
 </script>
 </body>
